@@ -5962,6 +5962,53 @@ body.nav-open .mobile-cta-bar {
   display: none;
 }
 
+/* Contact card on the home page */
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.contact-card > * {
+  margin: 0;
+}
+
+.contact-number {
+  color: var(--color-text);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.contact-more a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+@media (min-width: 901px) {
+  #serviceArea .map-card {
+    height: 100%;
+  }
+
+  #serviceArea #contactMap {
+    flex: 1;
+    min-height: 360px;
+  }
+}
+
+body.dark .contact-card {
+  background: rgba(8, 32, 44, 0.95);
+  border-color: rgba(124, 201, 181, 0.25);
+}
+
 /* No step heading above the thank-you message */
 .wizard-progress[hidden] {
   display: none;
