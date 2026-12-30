@@ -1,547 +1,72 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <!-- Basic Meta -->
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>
-      Dustless Living | Premium Cleaning Service in Hamilton & Burlington
-    </title>
-    <meta
-      name="description"
-      content="Dustless Living delivers calm, detail-focused cleaning for homes, rentals, and small businesses in Hamilton & Burlington. Deep cleans, move-in/move-out, recurring care & more."
-    />
-    <meta
-      name="keywords"
-      content="Hamilton cleaning service, Burlington cleaning, Dustless Living, house cleaning Hamilton, commercial cleaning Burlington, deep cleaning, move out clean"
-    />
-    <meta name="author" content="Dustless Living" />
-
-    <!-- Open Graph -->
-    <meta
-      property="og:title"
-      content="Dustless Living | Premium Cleaning Services"
-    />
-    <meta
-      property="og:description"
-      content="A clean space. A clear mind. Premium home & business cleaning in Hamilton & Burlington."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://dustlessliving.com/" />
-    <meta
-      property="og:image"
-      content="https://dustlessliving.com/images/og-image.jpg"
-    />
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon.png" />
-    <link rel="icon" type="image/png" sizes="48x48" href="/images/favicon.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon.png" />
-    <link rel="apple-touch-icon" href="/images/favicon.png" />
-    <link rel="shortcut icon" href="/images/favicon.png" />
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
-      rel="stylesheet"
-    />
-
-    <link
-      href="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css"
-      rel="stylesheet"
-    />
-
-    <!-- Styles -->
-    <link rel="stylesheet" href="/styles.css" />
-  </head>
-  <body>
-    <!-- Floating Dust Particles Background -->
-    <div class="particles-layer" id="particlesLayer"></div>
-
-    <!-- Header -->
-    <header class="header" id="header">
-      <div class="container header-inner">
-        <div class="logo">
-          <img
-            src="/images/favicon.png"
-            alt="Dustless Living logo"
-            class="logo-icon"
-          />
-          <span class="logo-text">Dustless Living</span>
-          <span class="app-label" id="appLabel">Portal</span>
-        </div>
-        <nav class="nav nav-primary">
-          <a href="#home" class="nav-link">Home</a>
-          <a href="#services" class="nav-link">Services</a>
-          <a href="#serviceArea" class="nav-link">Service Area</a>
-          <a href="#reviews" class="nav-link">Reviews</a>
-          <a href="#faq" class="nav-link">FAQ</a>
-          <a href="#contact" class="nav-link">Contact</a>
-        </nav>
-        <div class="header-actions">
-          <a
-            class="btn btn-primary nav-cta"
-            href="quote.html"
-          >
-            Get My Free Quote
-          </a>
-          <div class="header-icons">
-            <button
-              class="icon-btn theme-toggle-btn"
-              id="themeToggle"
-              aria-label="Toggle dark mode"
-            >
-              <span class="theme-icon" aria-hidden="true">
-                <svg
-                  class="icon-svg theme-icon-svg theme-icon-sun"
-                  viewBox="0 0 24 24"
-                  role="presentation"
-                  focusable="false"
-                >
-                  <circle cx="12" cy="12" r="4.2"></circle>
-                  <line x1="12" y1="3" x2="12" y2="1"></line>
-                  <line x1="12" y1="23" x2="12" y2="21"></line>
-                  <line x1="4.2" y1="4.2" x2="2.8" y2="2.8"></line>
-                  <line x1="21.2" y1="21.2" x2="19.8" y2="19.8"></line>
-                  <line x1="3" y1="12" x2="1" y2="12"></line>
-                  <line x1="23" y1="12" x2="21" y2="12"></line>
-                  <line x1="4.2" y1="19.8" x2="2.8" y2="21.2"></line>
-                  <line x1="21.2" y1="4.2" x2="19.8" y2="2.8"></line>
-                </svg>
-<svg
-                  class="icon-svg theme-icon-svg theme-icon-moon"
-                  viewBox="0 0 24 24"
-                  role="presentation"
-                  focusable="false"
-                >
-                  <path d="M20.8 14.2A8.2 8.2 0 0 1 9.8 3.2a8.3 8.3 0 1 0 11 11z"></path>
-                </svg>
-              </span>
-            </button>
-          </div>
-        </div>
-        <button class="burger" id="burger" aria-label="Open navigation">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-      <nav class="nav-mobile" id="navMobile" aria-hidden="true">
-        <div class="nav-mobile-panel">
-          <div class="nav-mobile-top">
-            <div class="nav-mobile-brand">
-              <img
-                src="/images/favicon.png"
-                alt="Dustless Living logo"
-                class="logo-icon"
-              />
-              <span>Dustless Living</span>
-            </div>
-            <button
-              class="nav-mobile-close"
-              id="navClose"
-              aria-label="Close menu"
-            >
-              <span></span>
-              <span></span>
-            </button>
-          </div>
-          <div class="nav-mobile-links">
-            <a href="#home" class="nav-link">Home</a>
-            <a href="#services" class="nav-link">Services</a>
-            <a href="#serviceArea" class="nav-link">Service Area</a>
-            <a href="#reviews" class="nav-link">Reviews</a>
-            <a href="#faq" class="nav-link">FAQ</a>
-            <a href="#contact" class="nav-link">Contact</a>
-          </div>
-          <button
-            class="btn btn-primary btn-full"
-            onclick="window.location.href='quote.html'"
-          >
-            Get My Free Quote
-          </button>
-          <button
-            class="btn btn-outline btn-full"
-            onclick="window.location.href='#home'"
-          >
-            Home
-          </button>
-        </div>
-      </nav>
-    </header>
-
-    <!-- MAIN -->
-    <main id="home">
-      <div id="publicSite">
-        <!-- About -->
-        <section id="about" class="section section-soft-bg" data-reveal>
-          <div class="container about-layout">
-            <div class="about-text">
-              <h2>Why Dustless Living feels different</h2>
-              <p class="about-subheadline">
-                Owner-managed, steam-first, low-tox care for calm, respected
-                spaces.
-              </p>
-              <p>
-                Dustless Living began as a one-woman service founded by
-                <strong>Antonette</strong>, a detail-focused cleaner with a
-                background in tech support and a love for calm, organized
-                spaces. It remains owner-managed today, growing carefully.
-              </p>
-              <p>
-                I support homes, landlords, students, busy families, and small
-                businesses across Hamilton &amp; Burlington with careful,
-                respectful work and a clean space that feels safe, cared for,
-                and unrushed.
-              </p>
-              <div class="about-trust-chips" aria-label="Trust highlights">
-                <span class="about-trust-chip"
-                  >Locally owned &amp; woman-led</span
-                >
-                <span class="about-trust-chip"
-                  >Trusted in Hamilton &amp; Burlington</span
-                >
-                <span class="about-trust-chip"
-                  >Quiet, respectful service</span
-                >
-              </div>
-            </div>
-            <div class="about-visual" data-parallax>
-              <img
-                class="about-hero-image"
-                src="/images/antonette.JPG"
-                alt="Antonette, founder of Dustless Living"
-              />
-            </div>
-          </div>
-        </section>
-
-        <section class="section" data-reveal>
-          <div class="container">
-            <div class="section-header align-center">
-              <p class="eyebrow">Cleaning-first focus</p>
-              <h2>Every decision revolves around healthier homes.</h2>
-              <p>
-                From the products we choose to the schedule we keep, Dustless Living runs like a
-                boutique studio, not a gig marketplace. You know who’s arriving and the standards
-                they follow.
-              </p>
-            </div>
-            <div class="about-pillars-grid">
-              <article class="glass">
-                <span class="about-card-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M4 12h16" />
-                    <path d="M4 7h10" />
-                    <path d="M4 17h8" />
-                  </svg>
-                </span>
-                <h3>Personal routines</h3>
-                <p>
-                  Notes on pet names, nap windows, and finishes keep every visit
-                  familiar and respectful.
-                </p>
-              </article>
-              <article class="glass">
-                <span class="about-card-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M12 3c3 4 5 7 5 9a5 5 0 0 1-10 0c0-2 2-5 5-9z" />
-                  </svg>
-                </span>
-                <h3>Steam &amp; low-tox</h3>
-                <p>
-                  Pro-grade steam for grout and tile, plus plant-based
-                  concentrates for everyday care.
-                </p>
-              </article>
-              <article class="glass">
-                <span class="about-card-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M4 7h16" />
-                    <path d="M4 12h10" />
-                    <path d="M4 17h12" />
-                  </svg>
-                </span>
-                <h3>Calm communication</h3>
-                <p>
-                  Clear confirmations, arrival texts, and a short recap with
-                  photos after each visit.
-                </p>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section class="section about-supplies section-light" data-reveal>
-          <div class="container about-supplies-grid">
-            <div class="about-policy-card">
-              <p class="eyebrow">Supplies &amp; standards</p>
-              <h3>We arrive self-contained</h3>
-              <p class="muted">
-                You never have to stock specialty products. We bring
-                eco-friendly supplies and tools tailored to your space.
-              </p>
-              <p class="muted">
-                We restock the DL Clean Kit before every visit. For most
-                visits, we can use your vacuum to keep things consistent for
-                your floors and to avoid cross-home equipment issues. If you
-                don’t have one, let us know — we can bring an option when
-                needed.
-              </p>
-              <ul class="checklist">
-                <li><span class="check-icon" aria-hidden="true"></span>Sanitized tools between homes</li>
-                <li>
-                  <span class="check-icon" aria-hidden="true"></span>House-specific equipment to prevent cross-contamination
-                </li>
-                <li>
-                  <span class="check-icon" aria-hidden="true"></span>Steam-first, low-tox approach when possible
-                </li>
-              </ul>
-            </div>
-            <div class="about-supplies-card glass">
-              <h4>Visit rhythm</h4>
-              <p>
-                Each visit follows a calm, repeatable rhythm: walkthrough,
-                focused cleaning, final styling, and a concise recap so you
-                always know what was done.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section class="section about-service-area section-soft-bg" data-reveal>
-          <div class="container about-service-area-inner">
-            <div class="about-service-copy">
-              <p class="eyebrow">Service map</p>
-              <h3>Hamilton, Burlington, Stoney Creek &amp; nearby towns.</h3>
-              <p>
-                Condos, rentals, family homes, and boutique studios are all part
-                of our regular routes. Need occasional Airbnb flips or
-                realtor-ready cleans? We can help there, too.
-              </p>
-              <p class="about-service-note">
-                Flat-rate quotes by text or email
-              </p>
-              <div class="about-service-map">
-                <div
-                  id="aboutMap"
-                  aria-label="Map highlighting Hamilton and Burlington"
-                ></div>
-              </div>
-            </div>
-            <div class="about-service-card glass">
-              <h4>Availability</h4>
-              <p>Mon–Fri 8am–9pm</p>
-              <h4>Contact</h4>
-              <p>
-                <a href="tel:+12896989281">289-698-9281</a> •
-                hello@dustlessliving.com
-              </p>
-              <button
-                class="btn btn-primary btn-full"
-                onclick="window.location.href='quote.html'"
-              >
-                Get My Free Quote
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <section class="section section-light" data-reveal>
-          <div class="container">
-            <div class="cta-soft">
-              <h2>Ready for a calm, professional clean?</h2>
-              <p>
-                Share a few details and I’ll reply with a tailored estimate
-                within 12 hours.
-              </p>
-              <div class="cta-actions">
-                <button
-                  class="btn btn-primary"
-                  onclick="window.location.href='quote.html'"
-                >
-                  Get My Free Quote
-                </button>
-                <button
-                  class="btn btn-outline"
-                  onclick="window.location.href='index.html#services'"
-                >
-                  View Services
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer">
-      <div class="container footer-grid">
-        <div class="footer-column footer-brand">
-          <div class="footer-logo">
-            <img
-              src="/images/favicon.png"
-              alt="Dustless Living logo"
-              class="logo-icon"
-            />
-            <div>
-              <span class="logo-text">Dustless Living</span>
-              <p class="footer-tagline">
-                Boutique, eco-friendly cleaning care serving Hamilton &amp;
-                Burlington.
-              </p>
-            </div>
-          </div>
-        </div>
-        <div class="footer-column">
-          <h4>Services</h4>
-          <ul class="footer-list">
-            <li>
-              <a href="index.html#service-residential">Residential Cleaning</a>
-            </li>
-            <li><a href="index.html#service-deep">Deep Cleaning Reset</a></li>
-            <li><a href="index.html#service-move">Move-In / Move-Out</a></li>
-            <li>
-              <a href="index.html#service-commercial"
-                >Commercial &amp; Studio</a
-              >
-            </li>
-            <li><a href="index.html#service-addons">Thoughtful Add-Ons</a></li>
-          </ul>
-        </div>
-        <div class="footer-column">
-          <h4>Company</h4>
-          <ul class="footer-list">
-            <li><a href="about.html">About</a></li>
-            <li><a href="quote.html">Request a quote</a></li>
-            <li><a href="quote.html">Book a Visit</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="container footer-social-row">
-        <a
-          href="https://www.instagram.com/"
-          class="social-btn"
-          aria-label="Instagram"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="18" rx="5" />
-            <circle cx="12" cy="12" r="4" />
-            <circle cx="17" cy="7" r="1.2" />
-          </svg>
-        </a>
-        <a
-          href="https://www.linkedin.com/company/dustlessliving"
-          class="social-btn"
-          aria-label="LinkedIn"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 9h4v11H4z" />
-            <circle cx="6" cy="6" r="2" />
-            <path d="M14 9c2 0 4 1.5 4 4.5V20h-4v-6c0-1.2-.6-2-1.7-2-1 0-1.6.7-1.9 1.4V20H8V9h4v1.6C12.7 9.7 13.6 9 14 9z" />
-          </svg>
-        </a>
-        <a
-          href="https://www.facebook.com/dustlessliving"
-          class="social-btn"
-          aria-label="Facebook"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M14 8h3V4h-3c-2.2 0-4 1.8-4 4v3H7v4h3v8h4v-8h3l1-4h-4V8c0-.6.4-1 1-1z" />
-          </svg>
-        </a>
-        <a
-          href="https://www.tiktok.com/"
-          class="social-btn"
-          aria-label="TikTok"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M15 4c.6 1.8 2 3.2 4 3.6V11c-1.6-.1-3.1-.7-4-1.7v6.3a5 5 0 1 1-4-4.9v3.1a2 2 0 1 0 1.5 1.9V4h2.5z" />
-          </svg>
-        </a>
-      </div>
-      <div class="container footer-bottom">
-        <p>© 2025 Dustless Living - All Rights Reserved.</p>
-      </div>
-    </footer>
-
-
-    <!-- Lead Capture Widget -->
-    <div class="chatbot" id="chatbot">
-      <button
-        class="chatbot-toggle"
-        id="chatbotToggle"
-        aria-label="Open lead capture form"
-      >
-        <span class="chat-icon" aria-hidden="true"></span>
-      </button>
-        <div class="chatbot-window" id="chatbotWindow">
-        <div class="chatbot-header">
-          <h4>Quick Quote Assistant</h4>
-          <button class="chatbot-close" onclick="toggleChatbot(false)">
-            ×
-          </button>
-        </div>
-        <div class="chatbot-body">
-          <p>Tell me about your home for a flat-rate quote.</p>
-          <a class="btn btn-primary btn-full" href="quote.html">Request a quote</a>
-          <p>For office or rental inquiries, <a href="sms:+12896989281">text 289-698-9281</a>.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Scripts: Firebase (Compat) + Stripe -->
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
-    <script src="https://js.stripe.com/v3/"></script>
-
-    <script src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"></script>
-    <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        const mapEl = document.getElementById("aboutMap");
-        if (!mapEl || typeof mapboxgl === "undefined") {
-          return;
-        }
-
-        mapboxgl.accessToken =
-          "pk.eyJ1IjoienluZXR0ZSIsImEiOiJjbWo3cWg2cWowMWphM2pxMDlsbGF6eHNkIn0.q2gsEknPoRMoJkUvZD0g3A";
-
-        const map = new mapboxgl.Map({
-          container: mapEl,
-          style: "mapbox://styles/mapbox/streets-v12",
-          bounds: [
-            [-79.95, 43.22],
-            [-79.74, 43.35]
-          ],
-          fitBoundsOptions: { padding: 32 }
-        });
-
-        const zones = [
-          { title: "Hamilton", coords: [-79.866, 43.255] },
-          { title: "Burlington", coords: [-79.801, 43.325] }
-        ];
-
-        zones.forEach(({ coords, title }) => {
-          new mapboxgl.Marker({ color: "#c0392b", scale: 1.1 })
-            .setLngLat(coords)
-            .setPopup(new mapboxgl.Popup({ offset: 18 }).setText(title))
-            .addTo(map);
-        });
-      });
-    </script>
-
-    <!-- Main JS -->
-    <script src="/main.js"></script>
-  </body>
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>About Antonette | Dustless Living, Hamilton</title>
+<meta name="description" content="Antonette handles the quotes, the cleaning and the follow-up at Dustless Living, a residential cleaning business in Hamilton, Ontario.">
+<meta name="theme-color" content="#173f35">
+<link rel="canonical" href="https://dustless-living-site.vercel.app/about.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dustless Living Cleaning Services">
+<meta property="og:locale" content="en_CA">
+<meta property="og:title" content="About Antonette | Dustless Living, Hamilton">
+<meta property="og:description" content="Antonette handles the quotes, the cleaning and the follow-up at Dustless Living, a residential cleaning business in Hamilton, Ontario.">
+<meta property="og:url" content="https://dustless-living-site.vercel.app/about.html">
+<meta property="og:image" content="https://dustless-living-site.vercel.app/images/share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dustless Living. Flat-price home cleaning in Hamilton, Ontario.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
+<link rel="apple-touch-icon" href="/images/icon-180.png">
+<link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="/index.html"><img src="/images/logo-mark.webp" width="88" height="86" alt="">Dustless Living</a>
+<a class="btn btn-small" href="/quote.html">Get a flat quote</a>
+<nav class="site-nav" aria-label="Main">
+<a href="/index.html#services">Services</a>
+<a href="/about.html" aria-current="page">About</a>
+<a href="/index.html#faq">FAQs</a>
+</nav>
+</div></header>
+<main id="main" class="reading">
+<h1>I’m Antonette. I’m the one who comes to clean.</h1>
+<p class="lede">I run Dustless Living in Hamilton. The person who answers your message is the person who shows up at your door.</p>
+<p>I do the quotes, the cleaning and the checking myself, so what you tell me doesn’t get lost between people. If a larger job needs help, I may bring a trusted assistant. They work under my supervision, and I’ll let you know ahead of time.</p>
+<h2>Your home doesn’t need to be ready for me</h2>
+<p>Dishes in the sink, laundry on the chair and a shower that’s gotten away from you are all normal. Tell me what it’s like so I can plan enough time. I keep what I see to myself.</p>
+<h2>What I bring</h2>
+<p>I bring standard cleaning products and equipment, including a vacuum and mop. If you have allergies, a sensitive surface or a product you prefer, tell me before the visit and we’ll work out what to use.</p>
+<h2>What I’ll tell you up front</h2>
+<ul>
+<li>What’s included, in writing, with one flat price.</li>
+<li>If I need photos or a short walkthrough before I can quote.</li>
+<li>If a job isn’t right for me, or isn’t safe to do.</li>
+</ul>
+<div class="actions">
+<a class="btn" href="/quote.html" data-hero-actions>Get a flat quote</a>
+<a class="text-link" href="sms:+12896989281">Text Antonette</a>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div>
+<p><strong>Dustless Living Cleaning Services</strong><br>Hamilton, Ontario</p>
+<p><a class="text-link" href="tel:+12896989281">Call or text 289-698-9281</a></p>
+</div>
+<nav aria-label="Footer">
+<a href="/quote.html">Get a flat quote</a>
+<a href="/policies.html">Policies</a>
+<a href="/terms.html">Terms</a>
+<a href="/privacy.html">Privacy</a>
+</nav>
+<p class="small muted">© <span data-year>2026</span> Dustless Living</p>
+</div></footer>
+<script src="/main.js" defer></script>
+</body>
 </html>
