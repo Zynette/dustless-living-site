@@ -134,7 +134,6 @@
             class="logo-icon"
           />
           <span class="logo-text">Dustless Living</span>
-          <span class="app-label" id="appLabel">Portal</span>
         </div>
         <nav class="nav nav-primary">
           <a href="#home" class="nav-link">Home</a>
@@ -449,54 +448,6 @@
             <p class="muted prose service-after-note">
               Not sure which one fits? Tell me what’s bothering you most and I’ll suggest one.
             </p>
-          </div>
-        </section>
-
-        <section
-          id="growth"
-          class="section section--sage growth-section growth-section--spacious desktop-only"
-          data-reveal
-        >
-          <div class="growth-bg" aria-hidden="true">
-            <video autoplay muted loop playsinline>
-              <source src="/videos/clean_transition.mp4" type="video/mp4" />
-            </video>
-          </div>
-          <div class="container">
-            <div class="growth-block">
-              <div class="growth-grid">
-                <div class="growth-card">
-                  <h2>Growing Carefully, Same Standards</h2>
-                  <p class="growth-subhead">
-                    Dustless Living stays intentionally small to keep standards
-                    consistent. Every booking includes:
-                  </p>
-                  <ul class="growth-list">
-                    <li>Care notes reviewed before each visit</li>
-                    <li>A written list of what’s included</li>
-                    <li>My own supplies, vacuum and mop</li>
-                    <li>Calm, respectful visits</li>
-                    <li>
-                      You’ll know who’s coming and what to expect before your
-                      appointment.
-                    </li>
-                  </ul>
-                </div>
-                <div class="growth-card">
-                  <h2>What You Can Count On</h2>
-                  <p class="growth-subhead">Clear standards, calmer visits</p>
-                  <ul class="growth-list">
-                    <li>Consistent standards at every visit.</li>
-                    <li>Visits are calm, unrushed, and detail-focused.</li>
-                    <li>One flat price, confirmed in writing.</li>
-                    <li>Clear care notes and checklists guide every clean.</li>
-                    <li>
-                      I ask first if the scope or price needs to change.
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
           </div>
         </section>
 
@@ -1230,63 +1181,6 @@
                       <small class="field-error" aria-live="polite"></small>
                     </div>
                   </fieldset>
-
-                  <fieldset class="field">
-                    <legend>
-                      <strong>How long has the space been in use?</strong>
-                    </legend>
-                    <div class="pill-group pill-group-wrap">
-                      <label class="pill-option">
-                        <input
-                          type="radio"
-                          name="livingLength"
-                          value="New space / first clean"
-                        />
-                        <span>New space / first clean</span>
-                      </label>
-                      <label class="pill-option">
-                        <input
-                          type="radio"
-                          name="livingLength"
-                          value="< 1 year in use"
-                        />
-                        <span>&lt; 1 year in use</span>
-                      </label>
-                      <label class="pill-option">
-                        <input
-                          type="radio"
-                          name="livingLength"
-                          value="1–3 years in use"
-                        />
-                        <span>1–3 years in use</span>
-                      </label>
-                      <label class="pill-option">
-                        <input
-                          type="radio"
-                          name="livingLength"
-                          value="> 3 years in use"
-                        />
-                        <span>&gt; 3 years in use</span>
-                      </label>
-                      <label class="pill-option">
-                        <input
-                          type="radio"
-                          name="livingLength"
-                          value="Recent move-out / turnover"
-                        />
-                        <span>Recent move-out / turnover</span>
-                      </label>
-                      <label class="pill-option">
-                        <input
-                          type="radio"
-                          name="livingLength"
-                          value="Preparing for guests or sale"
-                        />
-                        <span>Preparing for guests or sale</span>
-                      </label>
-                    </div>
-                    <small class="field-error" aria-live="polite"></small>
-                  </fieldset>
                 </div>
 
                 <!-- Step 3 -->
@@ -1640,22 +1534,22 @@
                       I may want to see the space before I confirm the price, by photos, a short video or a quick 5–10 minute walkthrough (your choice). You can reply to my email with photos after submitting.
                     </p>
                   </div>
+                  <div class="terms-notice terms-notice--subtle" role="note">
+                    <h4>Booking &amp; Deposit Policy</h4>
+                    <p>
+                      A small deposit may be required to reserve your time and is
+                      applied to your final invoice; reschedules or cancellations
+                      with at least 48 hours’ notice receive a full refund, and
+                      those with less notice retain the deposit to cover reserved
+                      time.
+                    </p>
+                  </div>
                   <button type="button" class="link-btn" id="reviewBackLink">
                     Back and edit
                   </button>
                 </div>
 
                 <p class="wizard-reassurance"></p>
-                <div class="terms-notice terms-notice--subtle" role="note">
-                  <h4>Booking &amp; Deposit Policy</h4>
-                  <p>
-                    A small deposit may be required to reserve your time and is
-                    applied to your final invoice; reschedules or cancellations
-                    with at least 48 hours’ notice receive a full refund, and
-                    those with less notice retain the deposit to cover reserved
-                    time.
-                  </p>
-                </div>
                 <div class="wizard-controls">
                   <button
                     type="button"
@@ -1836,101 +1730,7 @@
         </section>
       </div>
 
-      <!-- Employee Dashboard (Private) -->
-      <section id="employeeDashboard" class="section dashboard hidden">
-        <div class="container">
-          <div class="section-header prose">
-            <h2>Team Dashboard</h2>
-            <p class="section-subtitle prose">
-              View your assigned jobs, update statuses, and upload before/after
-              photos.
-            </p>
-          </div>
-          <div class="dashboard-card glass">
-            <div class="dashboard-header">
-              <p id="employeeWelcome"></p>
-              <button class="btn btn-sm btn-outline" id="logoutBtnEmp">
-                Logout
-              </button>
-            </div>
-            <div id="employeeJobsList" class="jobs-list"></div>
-            <p class="dashboard-note">
-              Please mark jobs accurately and upload photos only with client
-              consent.
-            </p>
-          </div>
-        </div>
-      </section>
 
-      <!-- Admin Dashboard (Private) -->
-      <section id="adminDashboard" class="section dashboard hidden">
-        <div class="container">
-          <div class="section-header prose">
-            <h2>
-              Admin Control Panel
-              <button
-                class="btn btn-sm btn-outline"
-                id="logoutBtnAdmin"
-                style="display: inline"
-              >
-                Logout
-              </button>
-            </h2>
-            <p class="section-subtitle prose">
-              Centralize bookings, assignments, job tracking, deposits,
-              products, and calendar sync for Dustless Living.
-            </p>
-          </div>
-
-          <!-- Top grid -->
-          <div class="dashboard-grid">
-            <div class="dashboard-card glass">
-              <div class="dashboard-header">
-                <h3>Bookings Overview</h3>
-              </div>
-              <div id="adminBookings"></div>
-            </div>
-
-            <div class="dashboard-card glass">
-              <h3>Team &amp; Roles</h3>
-              <div id="adminEmployees"></div>
-            </div>
-
-            <div class="dashboard-card glass">
-              <h3>Completed Jobs</h3>
-              <div id="adminCompletedJobs"></div>
-            </div>
-
-            <div class="dashboard-card glass">
-              <h3>Revenue Snapshot</h3>
-              <div id="adminRevenueSummary"></div>
-            </div>
-            <!-- DUSTLESS ASSISTANT: Leads -->
-            <div class="dashboard-card glass">
-              <div class="dashboard-header">
-                <h3>New Leads</h3>
-                <p class="admin-subtitle">
-                  Captured from quote + contact forms. Update status as you
-                  follow up.
-                </p>
-              </div>
-              <div id="adminLeads"></div>
-            </div>
-
-            <!-- DUSTLESS ASSISTANT: Clients -->
-            <div class="dashboard-card glass">
-              <div class="dashboard-header">
-                <h3>Clients</h3>
-                <p class="admin-subtitle">
-                  Quick view of people who have booked with you or were
-                  converted from leads.
-                </p>
-              </div>
-              <div id="adminClients"></div>
-            </div>
-          </div>
-        </div>
-      </section>
     </main>
 
     <!-- Mobile Sticky CTA Bar -->
@@ -2103,12 +1903,6 @@
       </div>
     </div>
 
-    <!-- Scripts: Firebase (Compat) + Stripe -->
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
-    <script src="https://js.stripe.com/v3/"></script>
     <script src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"></script>
     <script>
       document.addEventListener("DOMContentLoaded", () => {

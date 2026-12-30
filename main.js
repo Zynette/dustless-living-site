@@ -811,7 +811,6 @@
           halfBaths: getValue("halfBaths"),
           commonAreas: commonAreas.join(", "),
           commonAreaOther: otherCommonArea,
-          livingLength: getChecked("livingLength"),
           mediaOption: getChecked("mediaOption"),
           mediaDescription: getValue("mediaDescription"),
           conditionLevel: getValue("conditionLevel"),
@@ -843,7 +842,6 @@
           `Full bathrooms: ${data.fullBaths}`,
           `Half bathrooms: ${data.halfBaths}`,
           `Common areas: ${data.commonAreas}`,
-          `How long here: ${data.livingLength}`,
           `Media option: ${data.mediaOption}`,
           `Media description: ${data.mediaDescription}`,
           `Condition level: ${data.conditionLevel}`,
@@ -920,12 +918,6 @@
         );
         summaryParts.push(
           populate("Half bathrooms", wizardForm.elements.halfBaths?.value)
-        );
-        summaryParts.push(
-          populate(
-            "How long here",
-            wizardForm.querySelector('input[name="livingLength"]:checked')?.value
-          )
         );
         const mediaSelection = wizardForm.querySelector(
           'input[name="mediaOption"]:checked'
