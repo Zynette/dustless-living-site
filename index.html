@@ -326,6 +326,7 @@
                   We read your notes before each visit, so your priorities come first.
                 </li>
                 <li>We ask you before doing any extra work.</li>
+                <li>You get a short recap with photos after every visit.</li>
               </ul>
               <div class="meet-actions">
                 <button class="btn btn-primary" data-scroll-target="bookingForm">
@@ -513,7 +514,7 @@
                 </div>
                 <h3>Final Walkthrough &amp; Care Tips</h3>
                 <p>
-                  We check the work against your quote, and we plan the next visit if you’d like one.
+                  We check the work against your quote, send you a short recap with photos, and plan the next visit if you’d like one.
                 </p>
               </article>
             </div>
@@ -596,8 +597,8 @@
               <h4>3) Before/After Photos &amp; Documentation</h4>
               <ul>
                 <li>
-                  We may take before-and-after photos for quality checks,
-                  training, and dispute resolution.
+                  We may take before-and-after photos for your visit recap,
+                  quality checks, training, and dispute resolution.
                 </li>
                 <li>
                   We avoid personal or identifying items as much as possible.
@@ -615,8 +616,8 @@
                   short video clips during cleaning.
                 </li>
                 <li>
-                  Documentation is limited to quality assurance, training, and
-                  dispute resolution.
+                  Documentation is limited to your visit recap, quality
+                  assurance, training, and dispute resolution.
                 </li>
                 <li>
                   We do not intentionally capture faces, personal photos, mail,
@@ -777,7 +778,7 @@
           <div class="container section-header prose">
             <h2>SmartQuote™ Guided Cleaning Estimate</h2>
             <p class="smartquote-reassurance">
-              Takes about <strong>2–3 minutes</strong> <br />
+              Takes about <strong>2–3 minutes</strong>. <span class="reply-time">We reply within 12 hours.</span><br />
               Your photos/videos stay private and are never shared without
               permission.
             </p>
@@ -1225,7 +1226,7 @@
                     <p>
                       To protect both you and Dustless Living, we may take limited before-and-after photos or
                       short video clips of cleaned areas. Documentation is used
-                      strictly for service records and dispute resolution, and
+                      strictly for your visit recap, service records and dispute resolution, and
                       is never used for marketing without your permission.
                     </p>
                   </div>
@@ -1634,7 +1635,7 @@
               <div class="wizard-thankyou" id="smartquoteThankYou" hidden>
                 <h3>Thank you!</h3>
                 <p>
-                  We’ve got your details and we’ll reply with a flat price. If we need photos or a quick 5–10 minute visit first, we’ll ask. Nothing is booked until we agree on the price and a date.
+                  We’ve got your details and we’ll reply within 12 hours with a flat price. If we need photos or a quick 5–10 minute visit first, we’ll ask. Nothing is booked until we agree on the price and a date.
                 </p>
                 <button class="btn btn-soft" data-scroll-target="services">
                   Browse services
@@ -1652,18 +1653,18 @@
         >
           <div class="container testimonials-faq-layout">
             <div class="testimonials-block">
-              <h2>A Note From Us</h2>
-              <div class="testimonial-card glass">
+              <h2>What Clients Around Hamilton &amp; Burlington Are Saying</h2>
+              <div class="testimonial-card glass" id="testimonialCard">
                 <p id="testimonialText">
-                  Dishes in the sink, laundry on the chair and a shower that’s
-                  gotten away from you are all normal. Tell us what it’s like so
-                  we can plan enough time. You don’t need to clean before we come.
+                  “I was overwhelmed by the renovation mess and embarrassed to show anyone. [Dustless Living] made it easy and didn’t judge.”
                 </p>
                 <div class="testimonial-meta">
-                  <p class="testimonial-name">Dustless Living</p>
-                  <p class="testimonial-service">Hamilton, Ontario</p>
+                  <p class="testimonial-service" id="testimonialService">3-bedroom condo · Deep Clean Reset + Laundry Fold</p>
+                  <p class="testimonial-location" id="testimonialLocation">West Harbour (Hamilton)</p>
+                  <p class="testimonial-name" id="testimonialName">Alyssa</p>
                 </div>
               </div>
+              <div class="testimonial-dots" id="testimonialDots"></div>
             </div>
 
             <div id="faq">
@@ -1690,7 +1691,7 @@
                     What if I’m not home during the clean?
                   </button>
                   <div class="accordion-body">
-                    That’s perfectly fine. We can arrange a lockbox, concierge or another way in once the visit is booked. Please don’t put door codes in the quote form.
+                    That’s perfectly fine. We can arrange a lockbox, concierge or another way in once the visit is booked. Please don’t put door codes in the quote form. We’ll send you a recap with photos when we’re done.
                   </div>
                 </div>
                 <div class="accordion-item">
@@ -1961,7 +1962,7 @@
               Send details
             </button>
             <p class="chatbot-hint">
-              We’ll get back to you with next steps.
+              You’ll hear back within 12 hours with next steps.
             </p>
             <p id="chatbotLeadStatus" class="chatbot-status"></p>
           </form>

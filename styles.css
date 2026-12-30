@@ -4277,6 +4277,31 @@ body.dark .testimonial-name {
   line-height: 1.5;
 }
 
+.smartquote-reassurance .reply-time {
+  display: inline-block;
+}
+
+/* Room for the longest review, so the page doesn't jump between them */
+#testimonialCard {
+  min-height: 17.5rem;
+}
+
+@media (max-width: 480px) {
+  #testimonialCard {
+    min-height: 20.5rem;
+  }
+}
+
+@media (max-width: 380px) {
+  #testimonialCard {
+    min-height: 23.5rem;
+  }
+}
+
+#testimonialCard .testimonial-meta {
+  margin-top: auto;
+}
+
 .testimonial-meta {
   display: flex;
   flex-direction: column;
@@ -4320,24 +4345,44 @@ body.dark .testimonial-name {
 
 .testimonial-dots {
   display: flex;
-  gap: 0.35rem;
-  margin-top: 0.6rem;
+  margin-top: 0.3rem;
 }
 
+/* The dot is small, the area you can tap is not */
 .testimonial-dots button {
+  display: flex;
+  align-items: center;
   border: none;
-  background: rgba(148,163,253,0.4);
+  background: none;
+  height: 28px;
+  padding: 0 4px;
+  cursor: pointer;
+}
+
+.testimonial-dots button::before {
+  content: "";
   width: 7px;
   height: 7px;
   border-radius: 999px;
-  cursor: pointer;
+  background: rgba(78, 124, 115, 0.45);
   transition: var(--transition-base);
-  padding: 0;
 }
 
-.testimonial-dots button.active {
+.testimonial-dots button.active::before {
   width: 18px;
-  background: linear-gradient(to right, var(--color-primary), var(--color-accent));
+  background: var(--color-brand-dark);
+}
+
+body.dark .testimonial-dots button::before {
+  background: rgba(191, 227, 214, 0.35);
+}
+
+body.dark .testimonial-dots button.active::before {
+  background: #bfe3d6;
+}
+
+.testimonials-faq-layout h2 {
+  margin-bottom: 0.8rem;
 }
 
 .accordion {
@@ -5451,10 +5496,6 @@ body.dark #process {
     display: grid;
     gap: 0.8rem;
     margin-top: 1rem;
-  }
-
-  .testimonials-block {
-    display: none;
   }
 
   #faq .accordion-item:nth-child(n + 5) {

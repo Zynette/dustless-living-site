@@ -494,7 +494,7 @@
         "Walls, trim, switches, and vents dusted or spot-cleaned",
         "Floors vacuumed and mopped",
       ],
-      note: "Need photos after the clean or help with a key handoff? Add it to your notes.",
+      note: "Need help with a key handoff? Add it to your notes.",
       bestFor: "transitions & staging",
       typicalTime: "4–6 hrs",
     },
@@ -620,7 +620,166 @@
   }
 
   // ===============================
-  // 7. Accordion controls
+  // 7. Client reviews
+  // ===============================
+
+  const testimonialsData = [
+    {
+      text:
+        "I was overwhelmed by the renovation mess and embarrassed to show anyone. [Dustless Living] made it easy and didn’t judge.",
+      name: "Alyssa, West Harbour (Hamilton)",
+      service: "3-bedroom condo · Deep Clean Reset + Laundry Fold",
+    },
+    {
+      text:
+        "We were exhausted with the twins. She handled the bathrooms and floors so I could breathe again.",
+      name: "Priya, Orchard Community (Burlington)",
+      service: "Townhome · Maintenance Cleaning",
+    },
+    {
+      text:
+        "I was behind on everything and didn’t know where to start. She reset the loft without making me feel messy.",
+      name: "Marcus, Locke Street (Hamilton)",
+      service: "Loft space · Artful Reset",
+    },
+    {
+      text:
+        "We were under a deadline moving Mom in. She handled the deep clean so we could focus on the move.",
+      name: "Danielle, Waterdown",
+      service: "Bungalow · Pre-move Deep Clean",
+    },
+    {
+      text:
+        "Turnovers are tight and I don’t have time to redo anything. She gets it guest-ready without stress.",
+      name: "Emily, Downtown Burlington Host",
+      service: "Airbnb studio · Weekly Turnover",
+    },
+    {
+      text:
+        "We have pet fur everywhere and it was getting embarrassing. She got it under control fast.",
+      name: "Sam & Jordan, Stoney Creek",
+      service: "Split-level home · Pet-hair Focus Clean",
+    },
+    {
+      text:
+        "After ER shifts, I’m spent. Coming home to a clean kitchen is real relief.",
+      name: "Dr. Nguyen, Crown Point (Hamilton)",
+      service: "Detached home · Weekly Reset",
+    },
+    {
+      text:
+        "Guests were arriving fast and I was stressed. She handled the condo before they got here.",
+      name: "Colin, Lakeshore Rd. (Burlington)",
+      service: "Lakeshore condo · Seasonal Refresh",
+    },
+    {
+      text:
+        "I needed a discreet evening clean before client meetings. She handled it without disrupting our work.",
+      name: "Rachel, Gore Park (Hamilton)",
+      service: "Law office · After-hours Care",
+    },
+    {
+      text:
+        "After big family dinners we’re wiped out. She resets the house so we can rest the next day.",
+      name: "The Martins, Ancaster",
+      service: "Family home · Post-event Reset",
+    },
+    {
+      text:
+        "I was anxious about products with our baby. She checked labels before touching the nursery.",
+      name: "Lina, Aldershot (Burlington)",
+      service: "Semi-detached · Fragrance-free Clean",
+    },
+    {
+      text:
+        "My studio gets sweaty and I was stressed before classes. She handled floors and props without harsh smells.",
+      name: "Jess, James North (Hamilton)",
+      service: "Pilates studio · Nightly Studio Reset",
+    },
+    {
+      text:
+        "Move-out was a deadline and I was exhausted. She handled my daughter’s rental without the drama.",
+      name: "Sandra, Westdale (Hamilton)",
+      service: "Student rental · Move-out Detail",
+    },
+    {
+      text:
+        "After events the shop is a mess and we’re on the clock. She resets it before opening.",
+      name: "Omar, Village Square (Burlington)",
+      service: "Retail shop · After-hours Reset",
+    },
+    {
+      text:
+        "Client visits pop up fast and the studio gets chaotic. She resets it so we’re ready.",
+      name: "Nadia, King Street (Hamilton)",
+      service: "Creative agency · Commercial Reset",
+    },
+    {
+      text:
+        "By Friday I don’t want to think about chores. She keeps the bungalow in shape and even flags little issues.",
+      name: "Graham, Mount Hope (Hamilton)",
+      service: "Bungalow · Weekly Maintenance Clean",
+    },
+  ];
+
+  const testimonialCard = document.getElementById("testimonialCard");
+  const testimonialTextEl = document.getElementById("testimonialText");
+  const testimonialNameEl = document.getElementById("testimonialName");
+  const testimonialServiceEl = document.getElementById("testimonialService");
+  const testimonialLocationEl = document.getElementById("testimonialLocation");
+  const testimonialDotsEl = document.getElementById("testimonialDots");
+
+  if (testimonialCard && testimonialDotsEl) {
+    const block = testimonialCard.parentElement;
+    let testimonialIndex = 0;
+    let testimonialTimer = null;
+
+    const renderTestimonial = (index) => {
+      const item = testimonialsData[index];
+      const [namePart, ...locationParts] = item.name.split(",");
+      testimonialTextEl.textContent = `“${item.text}”`;
+      testimonialNameEl.textContent = namePart.trim();
+      testimonialLocationEl.textContent = locationParts.join(",").trim();
+      testimonialServiceEl.textContent = item.service;
+      [...testimonialDotsEl.children].forEach((dot, dotIndex) => {
+        dot.classList.toggle("active", dotIndex === index);
+        dot.setAttribute("aria-current", dotIndex === index ? "true" : "false");
+      });
+      testimonialIndex = index;
+    };
+
+    const stopTestimonials = () => window.clearInterval(testimonialTimer);
+    const startTestimonials = () => {
+      stopTestimonials();
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      testimonialTimer = window.setInterval(() => {
+        renderTestimonial((testimonialIndex + 1) % testimonialsData.length);
+      }, 6000);
+    };
+
+    testimonialsData.forEach((_, idx) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.setAttribute(
+        "aria-label",
+        `Show review ${idx + 1} of ${testimonialsData.length}`
+      );
+      dot.addEventListener("click", () => renderTestimonial(idx));
+      testimonialDotsEl.appendChild(dot);
+    });
+
+    // Hold still while someone is reading or choosing a review
+    block.addEventListener("pointerenter", stopTestimonials);
+    block.addEventListener("pointerleave", startTestimonials);
+    block.addEventListener("focusin", stopTestimonials);
+    block.addEventListener("focusout", startTestimonials);
+
+    renderTestimonial(0);
+    startTestimonials();
+  }
+
+  // ===============================
+  // 8. Accordion controls
   // ===============================
 
   const accordions = document.querySelectorAll("[data-accordion]");
