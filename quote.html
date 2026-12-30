@@ -64,19 +64,16 @@
           />
           <span class="logo-text">Dustless Living</span>
         </div>
-        <nav class="nav nav-primary">
-          <a href="index.html#home" class="nav-link">Home</a>
-          <a href="index.html#services" class="nav-link">Services</a>
-          <a href="index.html#serviceArea" class="nav-link">Service Area</a>
+        <nav class="nav nav-primary" aria-label="Main">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="services.html" class="nav-link">Services</a>
+          <a href="gallery.html" class="nav-link">Gallery</a>
           <a href="about.html" class="nav-link">About</a>
-          <a href="index.html#faq" class="nav-link">FAQ</a>
-          <a href="index.html#contact" class="nav-link">Contact</a>
+          <a href="faq.html" class="nav-link">FAQ</a>
+          <a href="index.html#serviceArea" class="nav-link">Contact</a>
         </nav>
         <div class="header-actions">
-          <a
-            class="btn btn-primary nav-cta"
-            href="#smartquote"
-          >
+          <a class="btn btn-primary nav-cta" href="#smartquote">
             Get My Free Quote
           </a>
           <div class="header-icons">
@@ -102,62 +99,65 @@
                   <line x1="4.2" y1="19.8" x2="2.8" y2="21.2"></line>
                   <line x1="21.2" y1="4.2" x2="19.8" y2="2.8"></line>
                 </svg>
-<svg
+                <svg
                   class="icon-svg theme-icon-svg theme-icon-moon"
                   viewBox="0 0 24 24"
                   role="presentation"
                   focusable="false"
                 >
-                  <path d="M20.8 14.2A8.2 8.2 0 0 1 9.8 3.2a8.3 8.3 0 1 0 11 11z"></path>
+                  <path
+                    d="M20.8 14.2A8.2 8.2 0 0 1 9.8 3.2a8.3 8.3 0 1 0 11 11z"
+                  ></path>
                 </svg>
               </span>
             </button>
           </div>
         </div>
-        <button class="burger" id="burger" aria-label="Open navigation">
+        <button
+          class="burger"
+          id="burger"
+          aria-label="Open navigation"
+          aria-controls="navMobile"
+          aria-expanded="false"
+        >
           <span></span><span></span><span></span>
         </button>
       </div>
-      <nav class="nav-mobile" id="navMobile" aria-hidden="true">
-        <div class="nav-mobile-panel">
-          <div class="nav-mobile-top">
-            <div class="nav-mobile-brand">
-              <img
-                src="/images/favicon.png"
-                alt="Dustless Living logo"
-                class="logo-icon"
-              />
-              <span>Dustless Living</span>
-            </div>
-            <button
-              class="nav-mobile-close"
-              id="navClose"
-              aria-label="Close menu"
-            >
-              <span></span>
-              <span></span>
-            </button>
+    </header>
+    <nav class="nav-mobile" id="navMobile" aria-hidden="true" aria-label="Menu">
+      <div class="nav-mobile-panel">
+        <div class="nav-mobile-top">
+          <div class="nav-mobile-brand">
+            <img
+              src="/images/favicon.png"
+              alt="Dustless Living logo"
+              class="logo-icon"
+            />
+            <span>Dustless Living</span>
           </div>
-          <div class="nav-mobile-links">
-            <a href="index.html#home" class="nav-link">Home</a>
-            <a href="index.html#services" class="nav-link">Services</a>
-            <a href="index.html#serviceArea" class="nav-link">Service Area</a>
-            <a href="about.html" class="nav-link">About</a>
-            <a href="index.html#faq" class="nav-link">FAQ</a>
-            <a href="index.html#contact" class="nav-link">Contact</a>
-          </div>
-          <a class="btn btn-primary btn-full" href="#smartquote">
-            Get My Free Quote
-          </a>
           <button
-            class="btn btn-outline btn-full"
-            onclick="window.location.href='index.html'"
+            class="nav-mobile-close"
+            id="navClose"
+            aria-label="Close menu"
           >
-            Home
+            <span></span>
+            <span></span>
           </button>
         </div>
-      </nav>
-    </header>
+        <div class="nav-mobile-links">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="services.html" class="nav-link">Services</a>
+          <a href="gallery.html" class="nav-link">Gallery</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="faq.html" class="nav-link">FAQ</a>
+          <a href="index.html#serviceArea" class="nav-link">Contact</a>
+        </div>
+        <a class="btn btn-primary btn-full" href="#smartquote">Get My Free Quote</a>
+        <a class="btn btn-outline btn-full" href="tel:+12896989281">
+          Call or text 289-698-9281
+        </a>
+      </div>
+    </nav>
 
     <!-- MAIN -->
     <main id="home">
@@ -263,31 +263,43 @@
                       />
                       <small class="field-error" aria-live="polite"></small>
                     </div>
-                    <div class="field required">
-                      <label for="clientEmail">Email *</label>
-                      <input
-                        type="email"
-                        id="clientEmail"
-                        name="email"
-                        placeholder="you@email.com"
-                        required
-                      />
-                      <small class="field-error" aria-live="polite"></small>
-                    </div>
-                    <div class="field required">
-                      <label for="clientPhone">Phone *</label>
+                    <div class="field">
+                      <label for="clientPhone">Phone</label>
                       <input
                         type="tel"
                         id="clientPhone"
                         name="phone"
                         placeholder="Phone number"
-                        required
+                        autocomplete="tel"
                       />
+                      <small class="field-error" aria-live="polite"></small>
+                    </div>
+                    <div class="field">
+                      <label for="clientEmail">Email</label>
+                      <input
+                        type="email"
+                        id="clientEmail"
+                        name="email"
+                        placeholder="you@email.com"
+                        autocomplete="email"
+                        aria-describedby="clientEmailHint"
+                      />
+                      <small class="field-hint" id="clientEmailHint"
+                        >Optional if you leave a phone number.</small
+                      >
                       <small class="field-error" aria-live="polite"></small>
                     </div>
                     <div class="field required" data-contact-preference>
                       <label>Preferred contact method *</label>
                       <div class="pill-group">
+                        <label class="pill-option">
+                          <input
+                            type="checkbox"
+                            name="contactPreference"
+                            value="Text"
+                          />
+                          <span>Text</span>
+                        </label>
                         <label class="pill-option">
                           <input
                             type="checkbox"
@@ -302,21 +314,29 @@
                             name="contactPreference"
                             value="Phone"
                           />
-                          <span>Phone</span>
+                          <span>Call</span>
                         </label>
                       </div>
                       <small class="field-error" aria-live="polite"></small>
                     </div>
-                    <div class="field">
-                      <label for="clientAddress">Full Address</label>
-                      <input
-                        type="text"
-                        id="clientAddress"
-                        name="address"
-                        placeholder="Street, city, postal"
-                      />
-                      <small class="field-error" aria-live="polite"></small>
-                    </div>
+                  </div>
+
+                  <div class="field address-field">
+                    <label for="clientAddress">Full address</label>
+                    <input
+                      type="text"
+                      id="clientAddress"
+                      name="address"
+                      placeholder="Start typing your street address"
+                      autocomplete="street-address"
+                      aria-describedby="clientAddressHint"
+                    />
+                    <small class="field-hint" id="clientAddressHint"
+                      >Pick your address from the list to see it on the map, or
+                      just type it in.</small
+                    >
+                    <div class="address-map" id="addressMap" hidden></div>
+                    <small class="field-error" aria-live="polite"></small>
                   </div>
 
                   <div class="form-grid">
@@ -339,19 +359,15 @@
                     <div class="field">
                       <label for="serviceType">Service type</label>
                       <select id="serviceType" name="serviceType">
-                        <option value="Residential">
-                          Residential cleaning
-                        </option>
+                        <option value="Regular cleaning">Regular cleaning</option>
                         <option value="Deep clean">Deep cleaning reset</option>
-                        <option value="Office">Office / studio</option>
+                        <option value="Move-in / move-out">
+                          Move-in / move-out
+                        </option>
                         <option value="Airbnb">
                           Airbnb / short-term rental
                         </option>
                         <option value="Rental">Rental turnover</option>
-                        <option value="Small business">Small business</option>
-                        <option value="Apartment/studio">
-                          Apartment / studio
-                        </option>
                       </select>
                       <small class="field-error" aria-live="polite"></small>
                     </div>
@@ -364,6 +380,57 @@
                       />
                       <small class="field-error" aria-live="polite"></small>
                     </div>
+                  </div>
+
+                  <div class="field">
+                    <label id="frequencyLabel">How often? *</label>
+                    <div
+                      class="pill-group pill-group-wrap"
+                      role="radiogroup"
+                      aria-labelledby="frequencyLabel"
+                    >
+                      <label class="pill-option">
+                        <input
+                          type="radio"
+                          name="frequency"
+                          value="One time" required
+                        />
+                        <span>One time</span>
+                      </label>
+                      <label class="pill-option">
+                        <input
+                          type="radio"
+                          name="frequency"
+                          value="Weekly"
+                        />
+                        <span>Weekly</span>
+                      </label>
+                      <label class="pill-option">
+                        <input
+                          type="radio"
+                          name="frequency"
+                          value="Every two weeks"
+                        />
+                        <span>Every two weeks</span>
+                      </label>
+                      <label class="pill-option">
+                        <input
+                          type="radio"
+                          name="frequency"
+                          value="Monthly"
+                        />
+                        <span>Monthly</span>
+                      </label>
+                      <label class="pill-option">
+                        <input
+                          type="radio"
+                          name="frequency"
+                          value="Not sure yet"
+                        />
+                        <span>Not sure yet</span>
+                      </label>
+                    </div>
+                    <small class="field-error" aria-live="polite"></small>
                   </div>
 
                   <div class="field">
@@ -635,15 +702,13 @@
                     aria-live="polite"
                   >
                     <p class="media-helper">
-                      Photos help me provide the most accurate quote. You can
-                      reply to my email with photos after submitting this form.
+                      Photos help me provide the most accurate quote. You can text them to 289-698-9281 or send them when I reply.
                     </p>
                   </div>
 
                   <div class="media-block hidden" id="videoUploadSection">
                     <p class="media-helper">
-                      A short walkthrough video is also perfect. You can reply
-                      to my email with a short clip after submitting.
+                      A short walkthrough video is also perfect. You can text it to 289-698-9281 or send it when I reply.
                     </p>
                   </div>
 
@@ -901,17 +966,17 @@
                   <div class="review-note">
                     <h4>Photos or Quick Visit</h4>
                     <p>
-                      I may want to see the space before I confirm the price, by photos, a short video or a quick 5–10 minute walkthrough (your choice). You can reply to my email with photos after submitting.
+                      I may want to see the space before I confirm the price, by photos, a short video or a quick 5–10 minute walkthrough (your choice). You can text photos to 289-698-9281 or send them when I reply.
                     </p>
                   </div>
                   <div class="terms-notice terms-notice--subtle" role="note">
                     <h4>Booking &amp; Deposit Policy</h4>
                     <p>
-                      A small deposit may be required to reserve your time and is
-                      applied to your final invoice; reschedules or cancellations
-                      with at least 48 hours’ notice receive a full refund, and
-                      those with less notice retain the deposit to cover reserved
-                      time.
+                      A small deposit secures your booking and is applied to
+                      your final invoice. Reschedule or cancel with at least 48
+                      hours’ notice and you get it back in full. With less
+                      notice, it’s kept to cover the reserved time. Cash is
+                      preferred, and e-transfer is fine too.
                     </p>
                   </div>
                   <button type="button" class="link-btn" id="reviewBackLink">

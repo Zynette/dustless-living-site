@@ -46,10 +46,6 @@
       rel="stylesheet"
     />
 
-    <link
-      href="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css"
-      rel="stylesheet"
-    />
 
     <!-- Styles -->
     <link rel="stylesheet" href="/styles.css" />
@@ -69,19 +65,16 @@
           />
           <span class="logo-text">Dustless Living</span>
         </div>
-        <nav class="nav nav-primary">
-          <a href="index.html#home" class="nav-link">Home</a>
-          <a href="index.html#services" class="nav-link">Services</a>
-          <a href="index.html#serviceArea" class="nav-link">Service Area</a>
-          <a href="about.html" class="nav-link">About</a>
-          <a href="index.html#faq" class="nav-link">FAQ</a>
-          <a href="index.html#contact" class="nav-link">Contact</a>
+        <nav class="nav nav-primary" aria-label="Main">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="services.html" class="nav-link">Services</a>
+          <a href="gallery.html" class="nav-link">Gallery</a>
+          <a href="about.html" class="nav-link" aria-current="page">About</a>
+          <a href="faq.html" class="nav-link">FAQ</a>
+          <a href="index.html#serviceArea" class="nav-link">Contact</a>
         </nav>
         <div class="header-actions">
-          <a
-            class="btn btn-primary nav-cta"
-            href="quote.html"
-          >
+          <a class="btn btn-primary nav-cta" href="quote.html">
             Get My Free Quote
           </a>
           <div class="header-icons">
@@ -107,65 +100,65 @@
                   <line x1="4.2" y1="19.8" x2="2.8" y2="21.2"></line>
                   <line x1="21.2" y1="4.2" x2="19.8" y2="2.8"></line>
                 </svg>
-<svg
+                <svg
                   class="icon-svg theme-icon-svg theme-icon-moon"
                   viewBox="0 0 24 24"
                   role="presentation"
                   focusable="false"
                 >
-                  <path d="M20.8 14.2A8.2 8.2 0 0 1 9.8 3.2a8.3 8.3 0 1 0 11 11z"></path>
+                  <path
+                    d="M20.8 14.2A8.2 8.2 0 0 1 9.8 3.2a8.3 8.3 0 1 0 11 11z"
+                  ></path>
                 </svg>
               </span>
             </button>
           </div>
         </div>
-        <button class="burger" id="burger" aria-label="Open navigation">
+        <button
+          class="burger"
+          id="burger"
+          aria-label="Open navigation"
+          aria-controls="navMobile"
+          aria-expanded="false"
+        >
           <span></span><span></span><span></span>
         </button>
       </div>
-      <nav class="nav-mobile" id="navMobile" aria-hidden="true">
-        <div class="nav-mobile-panel">
-          <div class="nav-mobile-top">
-            <div class="nav-mobile-brand">
-              <img
-                src="/images/favicon.png"
-                alt="Dustless Living logo"
-                class="logo-icon"
-              />
-              <span>Dustless Living</span>
-            </div>
-            <button
-              class="nav-mobile-close"
-              id="navClose"
-              aria-label="Close menu"
-            >
-              <span></span>
-              <span></span>
-            </button>
-          </div>
-          <div class="nav-mobile-links">
-            <a href="index.html#home" class="nav-link">Home</a>
-            <a href="index.html#services" class="nav-link">Services</a>
-            <a href="index.html#serviceArea" class="nav-link">Service Area</a>
-            <a href="about.html" class="nav-link">About</a>
-            <a href="index.html#faq" class="nav-link">FAQ</a>
-            <a href="index.html#contact" class="nav-link">Contact</a>
+    </header>
+    <nav class="nav-mobile" id="navMobile" aria-hidden="true" aria-label="Menu">
+      <div class="nav-mobile-panel">
+        <div class="nav-mobile-top">
+          <div class="nav-mobile-brand">
+            <img
+              src="/images/favicon.png"
+              alt="Dustless Living logo"
+              class="logo-icon"
+            />
+            <span>Dustless Living</span>
           </div>
           <button
-            class="btn btn-primary btn-full"
-            onclick="window.location.href='quote.html'"
+            class="nav-mobile-close"
+            id="navClose"
+            aria-label="Close menu"
           >
-            Get My Free Quote
-          </button>
-          <button
-            class="btn btn-outline btn-full"
-            onclick="window.location.href='index.html'"
-          >
-            Home
+            <span></span>
+            <span></span>
           </button>
         </div>
-      </nav>
-    </header>
+        <div class="nav-mobile-links">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="services.html" class="nav-link">Services</a>
+          <a href="gallery.html" class="nav-link">Gallery</a>
+          <a href="about.html" class="nav-link" aria-current="page">About</a>
+          <a href="faq.html" class="nav-link">FAQ</a>
+          <a href="index.html#serviceArea" class="nav-link">Contact</a>
+        </div>
+        <a class="btn btn-primary btn-full" href="quote.html">Get My Free Quote</a>
+        <a class="btn btn-outline btn-full" href="tel:+12896989281">
+          Call or text 289-698-9281
+        </a>
+      </div>
+    </nav>
 
     <!-- MAIN -->
     <main id="home">
@@ -207,6 +200,7 @@
               <img
                 class="about-hero-image"
                 src="/images/deepclean.jpg"
+                loading="lazy"
                 alt="A bright, clean bathroom"
               />
             </div>
@@ -507,37 +501,34 @@
     </div>
 
 
-    <script src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"></script>
     <script>
       document.addEventListener("DOMContentLoaded", () => {
         const mapEl = document.getElementById("aboutMap");
-        if (!mapEl || typeof mapboxgl === "undefined") {
-          return;
-        }
+        window.whenMapIsNear?.(mapEl, () => {
+          mapboxgl.accessToken =
+            "pk.eyJ1IjoienluZXR0ZSIsImEiOiJjbWo3cWg2cWowMWphM2pxMDlsbGF6eHNkIn0.q2gsEknPoRMoJkUvZD0g3A";
 
-        mapboxgl.accessToken =
-          "pk.eyJ1IjoienluZXR0ZSIsImEiOiJjbWo3cWg2cWowMWphM2pxMDlsbGF6eHNkIn0.q2gsEknPoRMoJkUvZD0g3A";
+          const map = new mapboxgl.Map({
+            container: mapEl,
+            style: "mapbox://styles/mapbox/streets-v12",
+            bounds: [
+              [-79.95, 43.22],
+              [-79.74, 43.35]
+            ],
+            fitBoundsOptions: { padding: 32 }
+          });
 
-        const map = new mapboxgl.Map({
-          container: mapEl,
-          style: "mapbox://styles/mapbox/streets-v12",
-          bounds: [
-            [-79.95, 43.22],
-            [-79.74, 43.35]
-          ],
-          fitBoundsOptions: { padding: 32 }
-        });
+          const zones = [
+            { title: "Hamilton", coords: [-79.866, 43.255] },
+            { title: "Burlington", coords: [-79.801, 43.325] }
+          ];
 
-        const zones = [
-          { title: "Hamilton", coords: [-79.866, 43.255] },
-          { title: "Burlington", coords: [-79.801, 43.325] }
-        ];
-
-        zones.forEach(({ coords, title }) => {
-          new mapboxgl.Marker({ color: "#c0392b", scale: 1.1 })
-            .setLngLat(coords)
-            .setPopup(new mapboxgl.Popup({ offset: 18 }).setText(title))
-            .addTo(map);
+          zones.forEach(({ coords, title }) => {
+            new mapboxgl.Marker({ color: "#c0392b", scale: 1.1 })
+              .setLngLat(coords)
+              .setPopup(new mapboxgl.Popup({ offset: 18 }).setText(title))
+              .addTo(map);
+          });
         });
       });
     </script>

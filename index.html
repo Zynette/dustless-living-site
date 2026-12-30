@@ -63,10 +63,6 @@
       rel="stylesheet"
     />
 
-    <link
-      href="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css"
-      rel="stylesheet"
-    />
 
     <!-- Styles -->
     <link rel="stylesheet" href="/styles.css" />
@@ -135,17 +131,17 @@
           />
           <span class="logo-text">Dustless Living</span>
         </div>
-        <nav class="nav nav-primary">
-          <a href="#home" class="nav-link">Home</a>
-          <a href="#services" class="nav-link">Services</a>
-          <a href="#serviceArea" class="nav-link">Service Area</a>
+        <nav class="nav nav-primary" aria-label="Main">
+          <a href="#home" class="nav-link" aria-current="page">Home</a>
+          <a href="services.html" class="nav-link">Services</a>
+          <a href="gallery.html" class="nav-link">Gallery</a>
           <a href="about.html" class="nav-link">About</a>
-          <a href="#faq" class="nav-link">FAQ</a>
-          <a href="#contact" class="nav-link">Contact</a>
+          <a href="faq.html" class="nav-link">FAQ</a>
+          <a href="#serviceArea" class="nav-link">Contact</a>
         </nav>
         <div class="header-actions">
-          <a class="btn btn-primary nav-cta" href="tel:+1-289-698-9281">
-            +1 (289) 698-9281
+          <a class="btn btn-primary nav-cta" href="#bookingForm">
+            Get My Free Quote
           </a>
           <div class="header-icons">
             <button
@@ -195,7 +191,7 @@
         </button>
       </div>
     </header>
-    <nav class="nav-mobile" id="navMobile" aria-hidden="true">
+    <nav class="nav-mobile" id="navMobile" aria-hidden="true" aria-label="Menu">
       <div class="nav-mobile-panel">
         <div class="nav-mobile-top">
           <div class="nav-mobile-brand">
@@ -215,22 +211,18 @@
             <span></span>
           </button>
         </div>
-        <div class="nav-mobile-cta">
-          <a class="btn btn-outline btn-full" href="tel:+1-289-698-9281">
-            Call Now
-          </a>
-        </div>
         <div class="nav-mobile-links">
-          <a href="#home" class="nav-link">Home</a>
-          <a href="#services" class="nav-link">Services</a>
-          <a href="#about" class="nav-link">About</a>
-          <a href="#process" class="nav-link">Our Process</a>
-          <a href="#service-addons" class="nav-link">Add-Ons</a>
-          <a href="#serviceArea" class="nav-link">Service Area</a>
-          <a href="#faq" class="nav-link">FAQs</a>
+          <a href="#home" class="nav-link" aria-current="page">Home</a>
+          <a href="services.html" class="nav-link">Services</a>
+          <a href="gallery.html" class="nav-link">Gallery</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="faq.html" class="nav-link">FAQ</a>
           <a href="#serviceArea" class="nav-link">Contact</a>
         </div>
-        <a class="btn btn-outline btn-full" href="#home">Back to top</a>
+        <a class="btn btn-primary btn-full" href="#bookingForm">Get My Free Quote</a>
+        <a class="btn btn-outline btn-full" href="tel:+12896989281">
+          Call or text 289-698-9281
+        </a>
       </div>
     </nav>
 
@@ -248,10 +240,14 @@
               muted
               loop
               playsinline
-              preload="auto"
+              preload="metadata"
               poster="/images/about-bg.jpg"
             >
-              <!--<source src="/videos/cleanarea.mp4" type="video/mp4" />-->
+              <source
+                src="/videos/cleaningvideo-small.mp4"
+                type="video/mp4"
+                media="(max-width: 768px)"
+              />
               <source src="/videos/cleaningvideo.mp4" type="video/mp4" />
               Your browser does not support the video tag.
             </video>
@@ -296,6 +292,7 @@
             <div class="meet-cleaner-media">
               <img
                 src="/images/residential.jpg"
+                  loading="lazy"
                 alt="A bright, clean kitchen"
               />
               <span class="meet-tag"
@@ -360,6 +357,7 @@
                 <img
                   class="service-thumb"
                   src="/images/residential.jpg"
+                  loading="lazy"
                   alt="Residential cleaning refresh"
                 />
                 <h3>Residential Cleaning</h3>
@@ -375,6 +373,7 @@
                 <img
                   class="service-thumb"
                   src="/images/deepclean.jpg"
+                  loading="lazy"
                   alt="Deep clean reset detail"
                 />
                 <h3>Deep Clean Reset</h3>
@@ -387,6 +386,7 @@
                 <img
                   class="service-thumb"
                   src="/images/moving.jpg"
+                  loading="lazy"
                   alt="Move-in or move-out prep"
                 />
                 <h3>Move-In / Move-Out</h3>
@@ -402,6 +402,7 @@
                 <img
                   class="service-thumb"
                   src="/images/office.jpg"
+                  loading="lazy"
                   alt="Office and studio cleaning"
                 />
                 <h3>Office &amp; Studio</h3>
@@ -419,6 +420,7 @@
                 <img
                   class="service-thumb"
                   src="/images/airbnb.jpg"
+                  loading="lazy"
                   alt="Short-term rental refresh"
                 />
                 <h3>Airbnb / Short-Term Rental</h3>
@@ -436,6 +438,7 @@
                 <img
                   class="service-thumb"
                   src="/images/ovenclean.jpg"
+                  loading="lazy"
                   alt="Add-on and specialty care"
                 />
                 <h3>Add-Ons &amp; Specialty Care</h3>
@@ -534,7 +537,7 @@
               <div>
                 <p class="terms-modal-eyebrow">Service Agreement</p>
                 <h3 id="termsModalTitle">Terms &amp; Conditions</h3>
-                <p class="terms-modal-updated">Last updated: January 2, 2026</p>
+                <p class="terms-modal-updated">Last updated: December 30, 2026</p>
               </div>
               <button
                 class="terms-modal-close"
@@ -686,21 +689,7 @@
               <ul>
                 <li>Appointment windows and arrival times may vary.</li>
                 <li>
-                  A small deposit may be required to reserve your time. Deposits
-                  apply to your final invoice.
-                </li>
-                <li>
-                  Reschedule/cancel with 48 hours’ notice: full deposit refund.
-                </li>
-                <li>
-                  Less than 48 hours: deposit is kept to cover reserved time.
-                </li>
-              </ul>
-
-              <h4>Deposits, Cancellations, and Rescheduling</h4>
-              <ul>
-                <li>
-                  A small deposit may be required to reserve your time. Deposits
+                  A small deposit is required to reserve your time. Deposits
                   apply to your final invoice.
                 </li>
                 <li>
@@ -730,14 +719,12 @@
 
               <h4>10) Payment</h4>
               <ul>
-                <li>Deposits are paid by e-transfer to reserve your time.</li>
                 <li>
-                  The remaining balance is invoiced after service with online
-                  payment options, including debit and credit.
+                  Cash is preferred. E-transfer is also accepted, including for
+                  deposits.
                 </li>
                 <li>
-                  Recurring clients can opt into recurring invoicing or
-                  auto-pay.
+                  Payment is due at the end of service unless agreed in writing.
                 </li>
                 <li>
                   Late payment may pause future bookings until the balance is
@@ -893,31 +880,43 @@
                       />
                       <small class="field-error" aria-live="polite"></small>
                     </div>
-                    <div class="field required">
-                      <label for="clientEmail">Email *</label>
-                      <input
-                        type="email"
-                        id="clientEmail"
-                        name="email"
-                        placeholder="you@email.com"
-                        required
-                      />
-                      <small class="field-error" aria-live="polite"></small>
-                    </div>
-                    <div class="field required">
-                      <label for="clientPhone">Phone *</label>
+                    <div class="field">
+                      <label for="clientPhone">Phone</label>
                       <input
                         type="tel"
                         id="clientPhone"
                         name="phone"
                         placeholder="Phone number"
-                        required
+                        autocomplete="tel"
                       />
+                      <small class="field-error" aria-live="polite"></small>
+                    </div>
+                    <div class="field">
+                      <label for="clientEmail">Email</label>
+                      <input
+                        type="email"
+                        id="clientEmail"
+                        name="email"
+                        placeholder="you@email.com"
+                        autocomplete="email"
+                        aria-describedby="clientEmailHint"
+                      />
+                      <small class="field-hint" id="clientEmailHint"
+                        >Optional if you leave a phone number.</small
+                      >
                       <small class="field-error" aria-live="polite"></small>
                     </div>
                     <div class="field required" data-contact-preference>
                       <label>Preferred contact method *</label>
                       <div class="pill-group">
+                        <label class="pill-option">
+                          <input
+                            type="checkbox"
+                            name="contactPreference"
+                            value="Text"
+                          />
+                          <span>Text</span>
+                        </label>
                         <label class="pill-option">
                           <input
                             type="checkbox"
@@ -932,21 +931,29 @@
                             name="contactPreference"
                             value="Phone"
                           />
-                          <span>Phone</span>
+                          <span>Call</span>
                         </label>
                       </div>
                       <small class="field-error" aria-live="polite"></small>
                     </div>
-                    <div class="field">
-                      <label for="clientAddress">Full Address</label>
-                      <input
-                        type="text"
-                        id="clientAddress"
-                        name="address"
-                        placeholder="Street, city, postal"
-                      />
-                      <small class="field-error" aria-live="polite"></small>
-                    </div>
+                  </div>
+
+                  <div class="field address-field">
+                    <label for="clientAddress">Full address</label>
+                    <input
+                      type="text"
+                      id="clientAddress"
+                      name="address"
+                      placeholder="Start typing your street address"
+                      autocomplete="street-address"
+                      aria-describedby="clientAddressHint"
+                    />
+                    <small class="field-hint" id="clientAddressHint"
+                      >Pick your address from the list to see it on the map, or
+                      just type it in.</small
+                    >
+                    <div class="address-map" id="addressMap" hidden></div>
+                    <small class="field-error" aria-live="polite"></small>
                   </div>
 
                   <div class="form-grid">
@@ -969,19 +976,15 @@
                     <div class="field">
                       <label for="serviceType">Service type</label>
                       <select id="serviceType" name="serviceType">
-                        <option value="Residential">
-                          Residential cleaning
-                        </option>
+                        <option value="Regular cleaning">Regular cleaning</option>
                         <option value="Deep clean">Deep cleaning reset</option>
-                        <option value="Office">Office / studio</option>
+                        <option value="Move-in / move-out">
+                          Move-in / move-out
+                        </option>
                         <option value="Airbnb">
                           Airbnb / short-term rental
                         </option>
                         <option value="Rental">Rental turnover</option>
-                        <option value="Small business">Small business</option>
-                        <option value="Apartment/studio">
-                          Apartment / studio
-                        </option>
                       </select>
                       <small class="field-error" aria-live="polite"></small>
                     </div>
@@ -994,6 +997,57 @@
                       />
                       <small class="field-error" aria-live="polite"></small>
                     </div>
+                  </div>
+
+                  <div class="field">
+                    <label id="frequencyLabel">How often? *</label>
+                    <div
+                      class="pill-group pill-group-wrap"
+                      role="radiogroup"
+                      aria-labelledby="frequencyLabel"
+                    >
+                      <label class="pill-option">
+                        <input
+                          type="radio"
+                          name="frequency"
+                          value="One time" required
+                        />
+                        <span>One time</span>
+                      </label>
+                      <label class="pill-option">
+                        <input
+                          type="radio"
+                          name="frequency"
+                          value="Weekly"
+                        />
+                        <span>Weekly</span>
+                      </label>
+                      <label class="pill-option">
+                        <input
+                          type="radio"
+                          name="frequency"
+                          value="Every two weeks"
+                        />
+                        <span>Every two weeks</span>
+                      </label>
+                      <label class="pill-option">
+                        <input
+                          type="radio"
+                          name="frequency"
+                          value="Monthly"
+                        />
+                        <span>Monthly</span>
+                      </label>
+                      <label class="pill-option">
+                        <input
+                          type="radio"
+                          name="frequency"
+                          value="Not sure yet"
+                        />
+                        <span>Not sure yet</span>
+                      </label>
+                    </div>
+                    <small class="field-error" aria-live="polite"></small>
                   </div>
 
                   <div class="field">
@@ -1265,15 +1319,13 @@
                     aria-live="polite"
                   >
                     <p class="media-helper">
-                      Photos help me provide the most accurate quote. You can
-                      reply to my email with photos after submitting this form.
+                      Photos help me provide the most accurate quote. You can text them to 289-698-9281 or send them when I reply.
                     </p>
                   </div>
 
                   <div class="media-block hidden" id="videoUploadSection">
                     <p class="media-helper">
-                      A short walkthrough video is also perfect. You can reply
-                      to my email with a short clip after submitting.
+                      A short walkthrough video is also perfect. You can text it to 289-698-9281 or send it when I reply.
                     </p>
                   </div>
 
@@ -1531,17 +1583,17 @@
                   <div class="review-note">
                     <h4>Photos or Quick Visit</h4>
                     <p>
-                      I may want to see the space before I confirm the price, by photos, a short video or a quick 5–10 minute walkthrough (your choice). You can reply to my email with photos after submitting.
+                      I may want to see the space before I confirm the price, by photos, a short video or a quick 5–10 minute walkthrough (your choice). You can text photos to 289-698-9281 or send them when I reply.
                     </p>
                   </div>
                   <div class="terms-notice terms-notice--subtle" role="note">
                     <h4>Booking &amp; Deposit Policy</h4>
                     <p>
-                      A small deposit may be required to reserve your time and is
-                      applied to your final invoice; reschedules or cancellations
-                      with at least 48 hours’ notice receive a full refund, and
-                      those with less notice retain the deposit to cover reserved
-                      time.
+                      A small deposit secures your booking and is applied to
+                      your final invoice. Reschedule or cancel with at least 48
+                      hours’ notice and you get it back in full. With less
+                      notice, it’s kept to cover the reserved time. Cash is
+                      preferred, and e-transfer is fine too.
                     </p>
                   </div>
                   <button type="button" class="link-btn" id="reviewBackLink">
@@ -1674,7 +1726,7 @@
                     How do reschedules or cancellations work?
                   </button>
                   <div class="accordion-body">
-                    I may ask for a small deposit to reserve your time.
+                    A small deposit is required to reserve your time.
                     Deposits apply to your final invoice. Reschedule/cancel with
                     48 hours’ notice: full deposit refund. Less than 48 hours:
                     deposit is kept to cover reserved time.
@@ -1712,6 +1764,7 @@
                   frameborder="0"
                   allowfullscreen
                   title="Dustless Living Contact Zoho Form"
+                  loading="lazy"
                 ></iframe>
               </div>
             </div>
@@ -1903,7 +1956,6 @@
       </div>
     </div>
 
-    <script src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"></script>
     <script>
       document.addEventListener("DOMContentLoaded", () => {
         const visitToggleButtons = document.querySelectorAll(".visit-toggle");
@@ -1927,48 +1979,46 @@
     <script>
       document.addEventListener("DOMContentLoaded", () => {
         const mapEl = document.getElementById("contactMap");
-        if (!mapEl || typeof mapboxgl === "undefined") {
-          return;
-        }
+        window.whenMapIsNear?.(mapEl, () => {
+          mapboxgl.accessToken =
+            "pk.eyJ1IjoienluZXR0ZSIsImEiOiJjbWo3cWg2cWowMWphM2pxMDlsbGF6eHNkIn0.q2gsEknPoRMoJkUvZD0g3A";
 
-        mapboxgl.accessToken =
-          "pk.eyJ1IjoienluZXR0ZSIsImEiOiJjbWo3cWg2cWowMWphM2pxMDlsbGF6eHNkIn0.q2gsEknPoRMoJkUvZD0g3A";
+          const mapBounds = [
+            [-79.95, 43.22],
+            [-79.74, 43.35],
+          ];
+          const getMapPadding = () => (window.innerWidth <= 768 ? 18 : 32);
 
-        const mapBounds = [
-          [-79.95, 43.22],
-          [-79.74, 43.35],
-        ];
-        const getMapPadding = () => (window.innerWidth <= 768 ? 18 : 32);
+          const map = new mapboxgl.Map({
+            container: mapEl,
+            style: "mapbox://styles/mapbox/streets-v12",
+            bounds: mapBounds,
+            fitBoundsOptions: { padding: getMapPadding() },
+            maxBounds: mapBounds,
+          });
 
-        const map = new mapboxgl.Map({
-          container: mapEl,
-          style: "mapbox://styles/mapbox/streets-v12",
-          bounds: mapBounds,
-          fitBoundsOptions: { padding: getMapPadding() },
-          maxBounds: mapBounds,
-        });
+          const fitMapToBounds = () => {
+            map.fitBounds(mapBounds, { padding: getMapPadding() });
+          };
 
-        const fitMapToBounds = () => {
-          map.fitBounds(mapBounds, { padding: getMapPadding() });
-        };
+          map.on("load", fitMapToBounds);
 
-        map.on("load", fitMapToBounds);
+          window.resizeContactMap = () => {
+            map.resize();
+            fitMapToBounds();
+          };
 
-        window.resizeContactMap = () => {
-          map.resize();
-          fitMapToBounds();
-        };
+          const zones = [
+            { title: "Hamilton", coords: [-79.866, 43.255] },
+            { title: "Burlington", coords: [-79.801, 43.325] },
+          ];
 
-        const zones = [
-          { title: "Hamilton", coords: [-79.866, 43.255] },
-          { title: "Burlington", coords: [-79.801, 43.325] },
-        ];
-
-        zones.forEach(({ coords, title }) => {
-          new mapboxgl.Marker({ color: "#c0392b", scale: 1.1 })
-            .setLngLat(coords)
-            .setPopup(new mapboxgl.Popup({ offset: 18 }).setText(title))
-            .addTo(map);
+          zones.forEach(({ coords, title }) => {
+            new mapboxgl.Marker({ color: "#c0392b", scale: 1.1 })
+              .setLngLat(coords)
+              .setPopup(new mapboxgl.Popup({ offset: 18 }).setText(title))
+              .addTo(map);
+          });
         });
       });
     </script>
@@ -1978,7 +2028,7 @@
       <div class="cookie-consent-content">
         <div>
           <p class="cookie-consent-text">
-            <strong>Privacy &amp; Cookies:</strong> We use cookies to enhance your experience and understand how you use our site. Our service providers (Google Fonts, Stripe, Firebase) may also collect data. By continuing to use our site, you consent to our
+            <strong>Privacy &amp; Cookies:</strong> We use cookies to enhance your experience and understand how you use our site. Our service providers (Google Fonts, Mapbox, Zoho) may also collect data. By continuing to use our site, you consent to our
             <a href="/privacy.html" target="_blank">Privacy Policy</a>
             and cookie usage.
           </p>

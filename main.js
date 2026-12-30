@@ -4,6 +4,40 @@
 (() => {
   const body = document.body;
 
+  // Maps load only when someone gets near them, to keep pages light on phones
+  const MAPBOX_TOKEN =
+    "pk.eyJ1IjoienluZXR0ZSIsImEiOiJjbWo3cWg2cWowMWphM2pxMDlsbGF6eHNkIn0.q2gsEknPoRMoJkUvZD0g3A";
+  const loadScript = (src) =>
+    new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = src;
+      script.onload = resolve;
+      script.onerror = () => reject(new Error(`Could not load ${src}`));
+      document.head.append(script);
+    });
+  window.whenMapIsNear = (el, showMap) => {
+    if (!el) return;
+    const base = "https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl";
+    const observer = new IntersectionObserver(
+      async (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        try {
+          const styles = document.createElement("link");
+          styles.rel = "stylesheet";
+          styles.href = `${base}.css`;
+          document.head.append(styles);
+          await loadScript(`${base}.js`);
+          showMap();
+        } catch (err) {
+          console.warn("The map is not available:", err);
+        }
+      },
+      { rootMargin: "400px" }
+    );
+    observer.observe(el);
+  };
+
   // ===============================
   // 1. Navigation & Smooth Scroll
   // ===============================
@@ -801,9 +835,11 @@
           privacyConsent: privacyConsent
             ? isChecked("privacy_consent") ? "Yes" : "No"
             : "",
-          address: getValue("address"),
+          // Read by id: the address search renames this field
+          address: document.getElementById("clientAddress")?.value.trim() || "",
           homeType: getValue("homeType"),
           serviceType: getValue("serviceType"),
+          frequency: getChecked("frequency"),
           preferredDate: formatDateValue(getValue("preferredDate")),
           urgency: getChecked("urgency"),
           bedrooms: getValue("bedrooms"),
@@ -836,6 +872,7 @@
           `Address: ${data.address}`,
           `Space type: ${data.homeType}`,
           `Service type: ${data.serviceType}`,
+          `How often: ${data.frequency}`,
           `Preferred date: ${data.preferredDate}`,
           `Urgency: ${data.urgency}`,
           `Bedrooms: ${data.bedrooms}`,
@@ -893,10 +930,19 @@
           }</p>`
         );
         summaryParts.push(
-          populate("Address", wizardForm.elements.address?.value)
+          populate("Address", document.getElementById("clientAddress")?.value)
         );
         summaryParts.push(
           populate("Space type", wizardForm.elements.homeType?.value)
+        );
+        summaryParts.push(
+          populate("Service type", wizardForm.elements.serviceType?.value)
+        );
+        summaryParts.push(
+          populate(
+            "How often",
+            wizardForm.querySelector('input[name="frequency"]:checked')?.value
+          )
         );
         summaryParts.push(
           populate(
@@ -1099,6 +1145,56 @@
         syncConditionValue();
       }
 
+      // Address suggestions and a small map. The field still works as plain
+      // text if this can't load.
+      const addressInput = document.getElementById("clientAddress");
+      const addressMap = document.getElementById("addressMap");
+      if (addressInput && addressMap) {
+        const hideAddressMap = () => {
+          addressMap.hidden = true;
+          addressMap.replaceChildren();
+        };
+        const setUpAddress = async () => {
+          try {
+            await loadScript(
+              "https://api.mapbox.com/search-js/v1.6.0/web.js"
+            );
+            const collection = window.mapboxsearch.autofill({
+              accessToken: MAPBOX_TOKEN,
+              options: {
+                country: "ca",
+                language: "en",
+                proximity: [-79.87, 43.24],
+              },
+            });
+            collection.addEventListener("retrieve", (event) => {
+              const feature = event.detail?.features?.[0];
+              if (!feature) return;
+              const address = feature.properties?.full_address;
+              // The library fills in the street first, so set the full address after it
+              if (address) {
+                setTimeout(() => {
+                  addressInput.value = address;
+                }, 0);
+              }
+              const map = new window.mapboxsearch.MapboxAddressMinimap();
+              map.accessToken = MAPBOX_TOKEN;
+              map.satelliteToggle = true;
+              // The map has to be on the page before it gets the address
+              addressMap.hidden = false;
+              addressMap.replaceChildren(map);
+              map.feature = feature;
+            });
+          } catch (err) {
+            console.warn("Address suggestions are not available:", err);
+          }
+        };
+        addressInput.addEventListener("focus", setUpAddress, { once: true });
+        addressInput.addEventListener("input", (event) => {
+          if (event.isTrusted) hideAddressMap();
+        });
+      }
+
       if (contactPreferenceInputs.length && contactPreferenceField) {
         const errorEl = contactPreferenceField.querySelector(".field-error");
         contactPreferenceInputs.forEach((input) => {
@@ -1296,6 +1392,43 @@
           }
         }
         
+        // A phone number or an email is enough, as long as I can reply their way
+        const phoneInput = wizardForm.elements.phone;
+        const emailInput = wizardForm.elements.email;
+        if (activeStep.contains(phoneInput)) {
+          const prefers = (value) =>
+            contactPreferenceInputs.some(
+              (input) => input.value === value && input.checked
+            );
+          const hasPhone = Boolean(phoneInput.value.trim());
+          const hasEmail = Boolean(emailInput.value.trim());
+          let phoneError = "";
+          let emailError = "";
+          if (!hasPhone && !hasEmail) {
+            phoneError = "Please leave a phone number or an email.";
+          } else if (!hasPhone && (prefers("Text") || prefers("Phone"))) {
+            phoneError = "Please add your phone number so I can reach you.";
+          } else if (hasPhone && phoneInput.value.replace(/\D/g, "").length < 10) {
+            phoneError = "Please enter your full phone number with the area code.";
+          } else if (!hasEmail && prefers("Email")) {
+            emailError = "Please add your email so I can reply there.";
+          } else if (hasEmail && !emailInput.validity.valid) {
+            emailError = "Please enter a valid email address.";
+          }
+          [
+            [phoneInput, phoneError],
+            [emailInput, emailError],
+          ].forEach(([input, message]) => {
+            const field = input.closest(".field");
+            field.classList.toggle("has-error", Boolean(message));
+            field.querySelector(".field-error").textContent = message;
+          });
+          if (phoneError || emailError) {
+            (phoneError ? phoneInput : emailInput).focus();
+            return false;
+          }
+        }
+
         // Anything else the browser would reject, such as a number out of range
         const invalidField = activeStep.querySelector(
           "input:invalid, select:invalid, textarea:invalid"
@@ -1402,9 +1535,10 @@
             const summaryMessage = buildSummaryMessage(data);
             const formData = new FormData();
             Object.entries(data).forEach(([key, value]) => {
+              if (key === "email" && !value) return;
               formData.append(key, value);
             });
-            formData.append("_replyto", data.email);
+            if (data.email) formData.append("_replyto", data.email);
             formData.append("summary_message", summaryMessage);
             formData.append("message", summaryMessage);
 

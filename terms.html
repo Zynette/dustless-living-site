@@ -20,16 +20,114 @@
     <link rel="stylesheet" href="/css/terms.css" />
   </head>
   <body>
-    <header class="terms-header">
-      <div class="terms-header-inner">
-        <a href="index.html" class="terms-brand">Dustless Living</a>
-        <a href="index.html#contact" class="terms-contact">Contact</a>
+    <header class="header" id="header">
+      <div class="container header-inner">
+        <div class="logo">
+          <img
+            src="/images/favicon.png"
+            alt="Dustless Living logo"
+            class="logo-icon"
+          />
+          <span class="logo-text">Dustless Living</span>
+        </div>
+        <nav class="nav nav-primary" aria-label="Main">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="services.html" class="nav-link">Services</a>
+          <a href="gallery.html" class="nav-link">Gallery</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="faq.html" class="nav-link">FAQ</a>
+          <a href="index.html#serviceArea" class="nav-link">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <a class="btn btn-primary nav-cta" href="quote.html">
+            Get My Free Quote
+          </a>
+          <div class="header-icons">
+            <button
+              class="icon-btn theme-toggle-btn"
+              id="themeToggle"
+              aria-label="Toggle dark mode"
+            >
+              <span class="theme-icon" aria-hidden="true">
+                <svg
+                  class="icon-svg theme-icon-svg theme-icon-sun"
+                  viewBox="0 0 24 24"
+                  role="presentation"
+                  focusable="false"
+                >
+                  <circle cx="12" cy="12" r="4.2"></circle>
+                  <line x1="12" y1="3" x2="12" y2="1"></line>
+                  <line x1="12" y1="23" x2="12" y2="21"></line>
+                  <line x1="4.2" y1="4.2" x2="2.8" y2="2.8"></line>
+                  <line x1="21.2" y1="21.2" x2="19.8" y2="19.8"></line>
+                  <line x1="3" y1="12" x2="1" y2="12"></line>
+                  <line x1="23" y1="12" x2="21" y2="12"></line>
+                  <line x1="4.2" y1="19.8" x2="2.8" y2="21.2"></line>
+                  <line x1="21.2" y1="4.2" x2="19.8" y2="2.8"></line>
+                </svg>
+                <svg
+                  class="icon-svg theme-icon-svg theme-icon-moon"
+                  viewBox="0 0 24 24"
+                  role="presentation"
+                  focusable="false"
+                >
+                  <path
+                    d="M20.8 14.2A8.2 8.2 0 0 1 9.8 3.2a8.3 8.3 0 1 0 11 11z"
+                  ></path>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+        <button
+          class="burger"
+          id="burger"
+          aria-label="Open navigation"
+          aria-controls="navMobile"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </header>
+    <nav class="nav-mobile" id="navMobile" aria-hidden="true" aria-label="Menu">
+      <div class="nav-mobile-panel">
+        <div class="nav-mobile-top">
+          <div class="nav-mobile-brand">
+            <img
+              src="/images/favicon.png"
+              alt="Dustless Living logo"
+              class="logo-icon"
+            />
+            <span>Dustless Living</span>
+          </div>
+          <button
+            class="nav-mobile-close"
+            id="navClose"
+            aria-label="Close menu"
+          >
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+        <div class="nav-mobile-links">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="services.html" class="nav-link">Services</a>
+          <a href="gallery.html" class="nav-link">Gallery</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="faq.html" class="nav-link">FAQ</a>
+          <a href="index.html#serviceArea" class="nav-link">Contact</a>
+        </div>
+        <a class="btn btn-primary btn-full" href="quote.html">Get My Free Quote</a>
+        <a class="btn btn-outline btn-full" href="tel:+12896989281">
+          Call or text 289-698-9281
+        </a>
+      </div>
+    </nav>
 
     <main class="terms-page">
       <section class="terms-content">
-        <p class="terms-updated">Last updated: January 2, 2026</p>
+        <p class="terms-updated">Last updated: December 30, 2026</p>
         <h1>Terms &amp; Conditions</h1>
         <p class="terms-intro">
           These terms apply to all Dustless Living services and bookings for
@@ -169,21 +267,7 @@
         <ul>
           <li>Appointment windows and arrival times may vary.</li>
           <li>
-            A small deposit may be required to reserve your time. Deposits
-            apply to your final invoice.
-          </li>
-          <li>
-            Reschedule/cancel with 48 hours’ notice: full deposit refund.
-          </li>
-          <li>
-            Less than 48 hours: deposit is kept to cover reserved time.
-          </li>
-        </ul>
-
-        <h2>Deposits, Cancellations, and Rescheduling</h2>
-        <ul>
-          <li>
-            A small deposit may be required to reserve your time. Deposits
+            A small deposit is required to reserve your time. Deposits
             apply to your final invoice.
           </li>
           <li>
@@ -212,7 +296,10 @@
 
         <h2>10) Payment</h2>
         <ul>
-          <li>Payment methods are e-transfer or cash.</li>
+          <li>
+            Cash is preferred. E-transfer is also accepted, including for
+            deposits.
+          </li>
           <li>Payment is due at the end of service unless agreed in writing.</li>
           <li>
             Late payment may pause future bookings until the balance is paid.
@@ -243,5 +330,6 @@
         </p>
       </section>
     </main>
+    <script src="/main.js"></script>
   </body>
 </html>

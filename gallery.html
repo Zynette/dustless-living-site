@@ -54,155 +54,161 @@
         <header class="header" id="header">
       <div class="container header-inner">
         <div class="logo">
-          <img src="/images/favicon.png" alt="Dustless Living logo" class="logo-icon" />
+          <img
+            src="/images/favicon.png"
+            alt="Dustless Living logo"
+            class="logo-icon"
+          />
           <span class="logo-text">Dustless Living</span>
         </div>
-        <nav class="nav nav-primary">
-          <a href="index.html#home" class="nav-link">Home</a>
+        <nav class="nav nav-primary" aria-label="Main">
+          <a href="index.html" class="nav-link">Home</a>
           <a href="services.html" class="nav-link">Services</a>
-          <a href="quote.html" class="nav-link">Pricing</a>
-          <a href="gallery.html" class="nav-link">Gallery</a>
+          <a href="gallery.html" class="nav-link" aria-current="page">Gallery</a>
+          <a href="about.html" class="nav-link">About</a>
           <a href="faq.html" class="nav-link">FAQ</a>
+          <a href="index.html#serviceArea" class="nav-link">Contact</a>
         </nav>
         <div class="header-actions">
-          <button
-            class="btn btn-primary nav-cta"
-            onclick="window.location.href='quote.html#smartquote'"
-          >
+          <a class="btn btn-primary nav-cta" href="quote.html">
             Get My Free Quote
-          </button>
+          </a>
           <div class="header-icons">
-            <button class="icon-btn" id="headerChatToggle" aria-label="Open chat">
-              <svg class="icon-svg" viewBox="0 0 24 24" role="presentation">
-                <path d="M4 6.5A4.5 4.5 0 0 1 8.5 2h7A4.5 4.5 0 0 1 20 6.5v4a4.5 4.5 0 0 1-4.5 4.5H12l-3.5 3.5V15H8.5A4.5 4.5 0 0 1 4 10.5z" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
-              </svg>
-            </button>
-            <button class="icon-btn theme-toggle-btn" id="themeToggle" aria-label="Toggle dark mode">
-              <span class="theme-icon">☀️</span>
+            <button
+              class="icon-btn theme-toggle-btn"
+              id="themeToggle"
+              aria-label="Toggle dark mode"
+            >
+              <span class="theme-icon" aria-hidden="true">
+                <svg
+                  class="icon-svg theme-icon-svg theme-icon-sun"
+                  viewBox="0 0 24 24"
+                  role="presentation"
+                  focusable="false"
+                >
+                  <circle cx="12" cy="12" r="4.2"></circle>
+                  <line x1="12" y1="3" x2="12" y2="1"></line>
+                  <line x1="12" y1="23" x2="12" y2="21"></line>
+                  <line x1="4.2" y1="4.2" x2="2.8" y2="2.8"></line>
+                  <line x1="21.2" y1="21.2" x2="19.8" y2="19.8"></line>
+                  <line x1="3" y1="12" x2="1" y2="12"></line>
+                  <line x1="23" y1="12" x2="21" y2="12"></line>
+                  <line x1="4.2" y1="19.8" x2="2.8" y2="21.2"></line>
+                  <line x1="21.2" y1="4.2" x2="19.8" y2="2.8"></line>
+                </svg>
+                <svg
+                  class="icon-svg theme-icon-svg theme-icon-moon"
+                  viewBox="0 0 24 24"
+                  role="presentation"
+                  focusable="false"
+                >
+                  <path
+                    d="M20.8 14.2A8.2 8.2 0 0 1 9.8 3.2a8.3 8.3 0 1 0 11 11z"
+                  ></path>
+                </svg>
+              </span>
             </button>
           </div>
         </div>
-        <button class="burger" id="burger" aria-label="Open navigation">
+        <button
+          class="burger"
+          id="burger"
+          aria-label="Open navigation"
+          aria-controls="navMobile"
+          aria-expanded="false"
+        >
           <span></span><span></span><span></span>
         </button>
       </div>
-      <nav class="nav-mobile" id="navMobile" aria-hidden="true">
-        <div class="nav-mobile-panel">
-          <div class="nav-mobile-top">
-            <div class="nav-mobile-brand">
-              <img
-                src="/images/favicon.png"
-                alt="Dustless Living logo"
-                class="logo-icon"
-              />
-              <span>Dustless Living</span>
-            </div>
-            <button
-              class="nav-mobile-close"
-              id="navClose"
-              aria-label="Close menu"
-            >
-              <span></span>
-              <span></span>
-            </button>
-          </div>
-          <div class="nav-mobile-links">
-            <a href="index.html#home" class="nav-link">Home</a>
-            <a href="services.html" class="nav-link">Services</a>
-            <a href="quote.html" class="nav-link">Pricing</a>
-            <a href="gallery.html" class="nav-link">Gallery</a>
-            <a href="faq.html" class="nav-link">FAQ</a>
-          </div>
-          <a class="btn btn-primary btn-full" href="quote.html#smartquote">
-            Get My Free Quote
-          </a>
-        </div>
-      </nav>
     </header>
+    <nav class="nav-mobile" id="navMobile" aria-hidden="true" aria-label="Menu">
+      <div class="nav-mobile-panel">
+        <div class="nav-mobile-top">
+          <div class="nav-mobile-brand">
+            <img
+              src="/images/favicon.png"
+              alt="Dustless Living logo"
+              class="logo-icon"
+            />
+            <span>Dustless Living</span>
+          </div>
+          <button
+            class="nav-mobile-close"
+            id="navClose"
+            aria-label="Close menu"
+          >
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+        <div class="nav-mobile-links">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="services.html" class="nav-link">Services</a>
+          <a href="gallery.html" class="nav-link" aria-current="page">Gallery</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="faq.html" class="nav-link">FAQ</a>
+          <a href="index.html#serviceArea" class="nav-link">Contact</a>
+        </div>
+        <a class="btn btn-primary btn-full" href="quote.html">Get My Free Quote</a>
+        <a class="btn btn-outline btn-full" href="tel:+12896989281">
+          Call or text 289-698-9281
+        </a>
+      </div>
+    </nav>
 
     <!-- MAIN -->
     <main id="home">
       <div id="publicSite">
-        <!-- Results / Before & After Slider -->
-        <section id="results" class="section section-soft-bg" data-reveal>
+        <!-- Before and after photos -->
+        <section id="gallery" class="section section-soft-bg" data-reveal>
           <div class="container">
             <div class="section-header">
               <h2>See the Dustless Difference</h2>
-              <p>
-                Slide to compare before and after.
-              </p>
+              <p>Before and after, side by side.</p>
             </div>
-
-            <div class="before-after glass">
-              <div class="before-after-inner">
-                <img
-                  src="/images/before1.jpg"
-                  alt="Before cleaning – cluttered room"
-                  class="before-after-img before-after-img-before"
-                />
-                <img
-                  src="/images/after1.jpg"
-                  alt="After cleaning – calm, reset room"
-                  class="before-after-img before-after-img-after"
-                  id="beforeAfterAfterImg"
-                />
+            <div class="gallery-pairs">
+              <div class="gallery-pair card">
+                <h3>Kitchen</h3>
+                <div class="gallery-pair-photos">
+                  <figure>
+                    <img
+                      src="/images/before1.jpg"
+                      alt="Kitchen before cleaning, with crowded counters"
+                      loading="lazy"
+                    />
+                    <figcaption>Before</figcaption>
+                  </figure>
+                  <figure>
+                    <img
+                      src="/images/after1.jpg"
+                      alt="The same kitchen after cleaning, with clear counters"
+                      loading="lazy"
+                    />
+                    <figcaption>After</figcaption>
+                  </figure>
+                </div>
               </div>
-
-              <input
-                type="range"
-                min="0"
-                max="100"
-                value="50"
-                id="beforeAfterSlider"
-                aria-label="Slide to compare before and after"
-                class="before-after-slider"
-              />
-
-              <div class="before-after-label before-after-label-left">
-                Before
+              <div class="gallery-pair card">
+                <h3>Office and storage room</h3>
+                <div class="gallery-pair-photos">
+                  <figure>
+                    <img
+                      src="/images/before2.jpg"
+                      alt="Room before cleaning, with boxes and papers across the floor"
+                      loading="lazy"
+                    />
+                    <figcaption>Before</figcaption>
+                  </figure>
+                  <figure>
+                    <img
+                      src="/images/after2.jpg"
+                      alt="The same room after cleaning, with a clear floor"
+                      loading="lazy"
+                    />
+                    <figcaption>After</figcaption>
+                  </figure>
+                </div>
               </div>
-              <div class="before-after-label before-after-label-right">
-                After
-              </div>
-            </div>
-          </div>
-        </section>
-        <!-- Gallery -->
-        <section id="gallery" class="section" data-reveal>
-          <div class="container">
-            <div class="section-header">
-              <h2>Before &amp; After Highlights</h2>
-              <p>A closer look at the details.</p>
-            </div>
-            <div class="gallery-grid">
-              <img
-                src="/images/before1.jpg"
-                alt="Before clean"
-                class="gallery-item"
-              />
-              <img
-                src="/images/after1.jpg"
-                alt="After clean"
-                class="gallery-item"
-              />
-              <img
-                src="/images/before2.jpg"
-                alt="Before clean"
-                class="gallery-item"
-              />
-              <img
-                src="/images/after2.jpg"
-                alt="After clean"
-                class="gallery-item"
-              />
-            </div>
-          </div>
-          <div class="lightbox" id="lightbox">
-            <div class="lightbox-content">
-              <button class="lightbox-close" onclick="closeLightbox()">
-                ×
-              </button>
-              <img id="lightboxImg" src="" alt="Preview" />
             </div>
           </div>
         </section>
