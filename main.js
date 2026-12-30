@@ -593,9 +593,13 @@
   };
   const chooseQuoteService = (key) => {
     if (!Object.hasOwn(quoteChoices, key || "")) return;
-    Object.entries(quoteChoices[key]).forEach(([id, value]) => {
-      const select = document.getElementById(id);
-      if (select) select.value = value;
+    Object.entries(quoteChoices[key]).forEach(([name, value]) => {
+      const choice = document.querySelector(
+        `#smartquoteForm input[name="${name}"][value="${value}"]`
+      );
+      if (!choice) return;
+      choice.checked = true;
+      choice.dispatchEvent(new Event("change", { bubbles: true }));
     });
   };
   chooseQuoteService(new URLSearchParams(window.location.search).get("service"));
@@ -856,52 +860,17 @@
   const FORM_ENDPOINT = "https://formspree.io/f/xlgdjnzn";
     const wizardForm = document.getElementById("smartquoteForm");
     if (wizardForm) {
-      const extrasLabelMap = {
-        windows: "Windows (interior)",
-        baseboards: "Baseboards",
-        spotWalls: "Spot clean walls / doors",
-        dishes: "Dishes",
-        changeBedding: "Change bedding",
-        petHair: "Pet hair focus",
-        fragranceFree: "Fragrance-free / allergy friendly",
-        petSafeProducts: "Pet-safe products only",
-        fragranceSensitive: "Fragrance-sensitive / low-odor",
-      };
-      const normalizeExtras = (values) =>
-        values.map((value) => extrasLabelMap[value] || value);
       const steps = Array.from(wizardForm.querySelectorAll(".wizard-step"));
       const progressFill = document.getElementById("wizardProgressFill");
       const stepLabel = document.getElementById("wizardStepLabel");
     const stepTitle = document.getElementById("wizardStepTitle");
     const backBtn = document.getElementById("wizardBackBtn");
     const nextBtn = document.getElementById("wizardNextBtn");
-    const reviewBackLink = document.getElementById("reviewBackLink");
     const thankYouCard = document.getElementById("smartquoteThankYou");
     const summaryTarget = document.getElementById("smartquoteSummary");
     const errorTarget = document.getElementById("smartquoteError");
-    const mediaOptions = Array.from(
-      wizardForm.querySelectorAll('input[name="mediaOption"]')
-    );
-    const photoUploadSection = document.getElementById("photoUploadSection");
-    const videoUploadSection = document.getElementById("videoUploadSection");
-    const descriptionSection = document.getElementById("descriptionSection");
-    const inPersonSection = document.getElementById("inPersonSection");
-    const describeSection = document.getElementById("describeSection");
-    const photoRoomUploads = document.getElementById("photoRoomUploads");
-    const conditionSlider = document.getElementById("conditionLevel");
-    const conditionValue = document.getElementById("conditionValue");
-    const roomCountInputs = Array.from(
-      wizardForm.querySelectorAll("[data-room-count]")
-    );
-    const commonAreaInputs = Array.from(
-      wizardForm.querySelectorAll('input[name="commonAreas"]')
-    );
-    const commonAreaOther = wizardForm.querySelector("#commonAreaOther");
     const contactPreferenceInputs = Array.from(
       wizardForm.querySelectorAll('input[name="contactPreference"]')
-    );
-    const contactPreferenceField = wizardForm.querySelector(
-      "[data-contact-preference]"
     );
     const termsAgree = wizardForm.querySelector("#termsAgree");
     const termsAgreeError = document.getElementById("termsAgreeError");
@@ -910,23 +879,16 @@
 
     if (steps.length) {
       const defaultNextLabel =
-        nextBtn?.textContent?.trim() || "Next step";
+        nextBtn?.textContent?.trim() || "Next";
       let currentStepIndex = -1;
       let hasSubmitted = false;
       let isSubmitting = false;
-
-      const escapeText = (value) => {
-        if (value === null || value === undefined) return "";
-        return String(value)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      };
+      let isEditing = false;
 
       const formatDateValue = (value) => {
         if (!value) return "";
-        const parsed = new Date(value);
+        // Without a time, the date is read as UTC and lands a day early here
+        const parsed = new Date(`${value}T00:00`);
         if (Number.isNaN(parsed.getTime())) {
           return value;
         }
@@ -984,9 +946,6 @@
         if (backBtn) {
           backBtn.disabled = submitting || currentStepIndex === 0 || hasSubmitted;
         }
-        if (reviewBackLink) {
-          reviewBackLink.disabled = submitting;
-        }
       };
 
       const collectSmartQuoteData = () => {
@@ -996,26 +955,24 @@
           wizardForm.querySelector(`input[name="${name}"]:checked`)?.value || "";
         const isChecked = (name) =>
           Boolean(wizardForm.querySelector(`input[name="${name}"]:checked`));
-        const commonAreas = Array.from(
-          wizardForm.querySelectorAll('input[name="commonAreas"]:checked')
-        ).map((input) => input.value);
-        const extras = Array.from(
-          wizardForm.querySelectorAll('input[name="extras"]:checked')
-        ).map((input) => input.value);
-        const normalizedExtras = normalizeExtras(extras);
-        const contactPreference = Array.from(
-          wizardForm.querySelectorAll('input[name="contactPreference"]:checked')
-        ).map((input) => input.value);
-        const otherCommonArea = commonAreaOther?.value?.trim() || "";
-        if (otherCommonArea) {
-          commonAreas.push(otherCommonArea);
-        }
+        const getAll = (name) =>
+          Array.from(
+            wizardForm.querySelectorAll(`input[name="${name}"]:checked`)
+          ).map((input) => input.value);
+        const areaScope = getChecked("areaScope");
+        const areas =
+          areaScope === "some"
+            ? [...getAll("commonAreas"), getValue("commonAreaOther")]
+                .filter(Boolean)
+                .join(", ")
+            : areaScope;
+        const urgency = getChecked("urgency");
 
         return {
           name: getValue("name"),
           email: getValue("email"),
           phone: getValue("phone"),
-          contactPreference: contactPreference.join(", "),
+          contactPreference: getChecked("contactPreference"),
           marketingConsent: isChecked("marketing_consent") ? "Yes" : "No",
           offersOptIn: isChecked("promo_opt_in") ? "Yes" : "No",
           privacyConsent: privacyConsent
@@ -1023,24 +980,28 @@
             : "",
           // Read by id: the address search renames this field
           address: document.getElementById("clientAddress")?.value.trim() || "",
-          homeType: getValue("homeType"),
-          serviceType: getValue("serviceType"),
+          homeType: getChecked("homeType"),
+          serviceType: getChecked("serviceType"),
           frequency: getChecked("frequency"),
-          preferredDate: formatDateValue(getValue("preferredDate")),
-          urgency: getChecked("urgency"),
+          preferredDate:
+            urgency === "On a date"
+              ? formatDateValue(getValue("preferredDate"))
+              : "",
+          urgency: urgency === "On a date" ? "" : urgency,
           bedrooms: getValue("bedrooms"),
           fullBaths: getValue("fullBaths"),
           halfBaths: getValue("halfBaths"),
-          commonAreas: commonAreas.join(", "),
-          commonAreaOther: otherCommonArea,
-          mediaOption: getChecked("mediaOption"),
-          mediaDescription: getValue("mediaDescription"),
-          conditionLevel: getValue("conditionLevel"),
-          extras: normalizedExtras.join(", "),
+          commonAreas: areas,
+          conditionLevel: getChecked("conditionLevel"),
+          condition:
+            wizardForm
+              .querySelector('input[name="conditionLevel"]:checked')
+              ?.closest("label")
+              .querySelector("strong").textContent || "",
+          extras: getAll("extras").join(", "),
           hasPets: getChecked("hasPets"),
           petCount: getChecked("hasPets") === "yes" ? getValue("petCount") : "",
           petType: getChecked("hasPets") === "yes" ? getValue("petType") : "",
-          hasKids: getChecked("hasKids"),
           referral_code: getValue("referral_code"),
           quote_notes: getValue("quote_notes"),
         };
@@ -1065,14 +1026,12 @@
           `Full bathrooms: ${data.fullBaths}`,
           `Half bathrooms: ${data.halfBaths}`,
           `Common areas: ${data.commonAreas}`,
-          `Media option: ${data.mediaOption}`,
-          `Media description: ${data.mediaDescription}`,
           `Condition level: ${data.conditionLevel}`,
+          `Condition: ${data.condition}`,
           `Extras: ${data.extras}`,
           `Pets on site: ${data.hasPets}`,
           `How many pets: ${data.petCount}`,
           `Type of pets: ${data.petType}`,
-          `Kids/guests on site: ${data.hasKids}`,
           `Referral code: ${data.referral_code}`,
           `Notes: ${data.quote_notes}`,
           
@@ -1083,253 +1042,144 @@
 
       const updateSummary = () => {
         if (!summaryTarget) return;
-        const populate = (label, rawValue) => {
-          if (
-            rawValue === null ||
-            rawValue === undefined ||
-            (typeof rawValue === "string" && rawValue.trim() === "")
-          ) {
-            return null;
-          }
-          return `<p><strong>${label}:</strong> ${escapeText(rawValue)}</p>`;
-        };
-
-        const summaryParts = [];
-        summaryParts.push(populate("Name", wizardForm.elements.name?.value));
-        summaryParts.push(populate("Email", wizardForm.elements.email?.value));
-        summaryParts.push(populate("Phone", wizardForm.elements.phone?.value));
-        const contactPrefs = Array.from(
-          wizardForm.querySelectorAll('input[name="contactPreference"]:checked')
-        ).map((input) => input.value);
-        if (contactPrefs.length) {
-          summaryParts.push(
-            `<p><strong>Contact preference:</strong> ${escapeText(
-              contactPrefs.join(", ")
-            )}</p>`
-          );
-        }
-        summaryParts.push(
-          `<p><strong>Photos for marketing:</strong> ${
-            wizardForm.querySelector('input[name="marketing_consent"]:checked')
-              ? "Yes"
-              : "No"
-          }</p>`
+        const data = collectSmartQuoteData();
+        const count = (value, one, many) =>
+          Number(value) ? `${Number(value)} ${Number(value) === 1 ? one : many}` : "";
+        const join = (parts) => parts.filter(Boolean).join(" · ");
+        const pets =
+          data.hasPets === "yes"
+            ? `${count(data.petCount, "pet", "pets") || "Pets"}${
+                data.petType ? ` (${data.petType})` : ""
+              }`
+            : "No pets";
+        const rows = [
+          ["Clean", join([data.serviceType, data.frequency])],
+          [
+            "Place",
+            join([
+              checkedLabel("homeType"),
+              count(data.bedrooms, bedroomWord(), `${bedroomWord()}s`),
+              count(data.fullBaths, "bathroom", "bathrooms"),
+              count(data.halfBaths, "half bathroom", "half bathrooms"),
+              data.commonAreas === "Whole home" ? "" : data.commonAreas,
+            ]),
+          ],
+          ["Condition", join([data.condition, pets])],
+          [
+            "Timing and extras",
+            join([
+              data.preferredDate || checkedLabel("urgency"),
+              data.extras,
+              data.quote_notes ? `“${data.quote_notes}”` : "",
+            ]) || "Nothing added",
+          ],
+        ];
+        summaryTarget.replaceChildren(
+          ...rows.map(([label, value], index) => {
+            const row = document.createElement("div");
+            const term = document.createElement("dt");
+            const detail = document.createElement("dd");
+            const edit = document.createElement("button");
+            term.textContent = label;
+            detail.textContent = value;
+            edit.type = "button";
+            edit.textContent = "Edit";
+            edit.setAttribute("aria-label", `Edit ${label.toLowerCase()}`);
+            edit.addEventListener("click", () => {
+              isEditing = true;
+              goToStep(index);
+            });
+            row.append(term, detail, edit);
+            return row;
+          })
         );
-        summaryParts.push(
-          populate("Address", document.getElementById("clientAddress")?.value)
-        );
-        summaryParts.push(
-          populate("Space type", wizardForm.elements.homeType?.value)
-        );
-        summaryParts.push(
-          populate("Service type", wizardForm.elements.serviceType?.value)
-        );
-        summaryParts.push(
-          populate(
-            "How often",
-            wizardForm.querySelector('input[name="frequency"]:checked')?.value
-          )
-        );
-        summaryParts.push(
-          populate(
-            "Preferred date",
-            formatDateValue(wizardForm.elements.preferredDate?.value)
-          )
-        );
-        summaryParts.push(
-          populate(
-            "Urgency",
-            wizardForm.querySelector('input[name="urgency"]:checked')?.value
-          )
-        );
-        summaryParts.push(
-          populate("Bedrooms", wizardForm.elements.bedrooms?.value)
-        );
-        summaryParts.push(
-          populate("Full bathrooms", wizardForm.elements.fullBaths?.value)
-        );
-        summaryParts.push(
-          populate("Half bathrooms", wizardForm.elements.halfBaths?.value)
-        );
-        const mediaSelection = wizardForm.querySelector(
-          'input[name="mediaOption"]:checked'
-        )?.value;
-        const mediaLabelMap = {
-          photos: "I’ll send photos",
-          video: "I’ll send a short video",
-          "in-person": "In-person check for estimate",
-          describe: "Skip — describe in detail",
-        };
-        summaryParts.push(
-          populate("Media option", mediaLabelMap[mediaSelection] || mediaSelection)
-        );
-        summaryParts.push(
-          populate("Condition level", wizardForm.elements.conditionLevel?.value)
-        );
-        const commonAreas = Array.from(
-          wizardForm.querySelectorAll('input[name="commonAreas"]:checked')
-        ).map((input) => input.value);
-        if (commonAreas.length) {
-          summaryParts.push(
-            `<p><strong>Common areas:</strong> ${escapeText(
-              commonAreas.join(", ")
-            )}</p>`
-          );
-        }
-        const extras = Array.from(
-          wizardForm.querySelectorAll('input[name="extras"]:checked')
-        ).map((input) => input.value);
-        if (extras.length) {
-          const normalizedExtras = normalizeExtras(extras);
-          summaryParts.push(
-            `<p><strong>Extras:</strong> ${escapeText(
-              normalizedExtras.slice(0, 5).join(", ")
-            )}${normalizedExtras.length > 5 ? "..." : ""}</p>`
-          );
-        }
-        summaryParts.push(
-          populate("Referral code", wizardForm.elements.referral_code?.value)
-        );
-        summaryParts.push(
-          populate("Notes", wizardForm.elements.quote_notes?.value)
-        );
-
-        const filtered = summaryParts.filter(Boolean);
-        if (!filtered.length) {
-          summaryTarget.innerHTML =
-            '<p class="muted">We’ll summarize your details here when you reach this step.</p>';
-        } else {
-          summaryTarget.innerHTML = filtered.join("");
-        }
       };
 
-      const updateMediaVisibility = () => {
-        const selected =
-          wizardForm.querySelector('input[name="mediaOption"]:checked')?.value ||
-          "photos";
-        if (photoUploadSection) {
-          photoUploadSection.classList.toggle(
-            "hidden",
-            selected !== "photos"
-          );
-        }
-        if (videoUploadSection) {
-          videoUploadSection.classList.toggle(
-            "hidden",
-            selected !== "video"
-          );
-        }
-        if (inPersonSection) {
-          inPersonSection.classList.toggle(
-            "hidden",
-            selected !== "in-person"
-          );
-        }
-        if (describeSection) {
-          describeSection.classList.toggle(
-            "hidden",
-            selected !== "describe"
-          );
-        }
+      const checkedInput = (name) =>
+        wizardForm.querySelector(`input[name="${name}"]:checked`);
+      const checkedLabel = (name) =>
+        checkedInput(name)?.closest("label").textContent.trim() || "";
+      const isWorkplace = () =>
+        ["Office", "Small business"].includes(checkedInput("homeType")?.value);
+      const bedroomWord = () => (isWorkplace() ? "room" : "bedroom");
+
+      // Show only the questions that fit the answers so far
+      const showField = (id, visible) => {
+        const field = document.getElementById(id);
+        if (field) field.hidden = !visible;
       };
-
-      const buildRoomUploads = () => {
-        if (!photoRoomUploads) return;
-        const rooms = [];
-        const toNumber = (value) => {
-          const parsed = Number.parseInt(value, 10);
-          return Number.isNaN(parsed) ? 0 : parsed;
-        };
-        const addNumbered = (label, count) => {
-          for (let i = 1; i <= count; i += 1) {
-            rooms.push(`${label} ${i}`);
-          }
-        };
-        addNumbered("Bedroom", toNumber(wizardForm.elements.bedrooms?.value));
-        addNumbered(
-          "Full bath",
-          toNumber(wizardForm.elements.fullBaths?.value)
+      const syncQuestions = () => {
+        // An empty home is cleaned once, so there's no "how often"
+        const isMove =
+          checkedInput("serviceType")?.value === "Move-in / move-out";
+        const once = wizardForm.querySelector(
+          'input[name="frequency"][value="One time"]'
         );
-        addNumbered(
-          "Half bath",
-          toNumber(wizardForm.elements.halfBaths?.value)
-        );
-        const commonAreas = commonAreaInputs
-          .filter((input) => input.checked)
-          .map((input) => input.value);
-        rooms.push(...commonAreas);
-        const otherValue = commonAreaOther?.value?.trim();
-        if (otherValue) {
-          rooms.push(otherValue);
-        }
+        if (isMove) once.checked = true;
+        showField("frequencyField", !isMove);
 
-        if (!rooms.length) {
-          photoRoomUploads.innerHTML =
-            '<p class="muted">Add rooms and common areas to create upload slots.</p>';
-          return;
+        const work = isWorkplace();
+        const home = checkedInput("homeType")?.value;
+        const hasBasement = ["Townhouse", "Detached", "Bungalow"].includes(home);
+        document.getElementById("bedroomLabel").textContent = work
+          ? "Rooms"
+          : "Bedrooms";
+        showField("basementChoice", hasBasement);
+        if (!hasBasement && checkedInput("areaScope")?.value.includes("basement")) {
+          wizardForm.querySelector('input[name="areaScope"]').checked = true;
         }
+        showField("areasField", checkedInput("areaScope")?.value === "some");
+        wizardForm.querySelectorAll("[data-place]").forEach((chip) => {
+          chip.hidden = (chip.dataset.place === "work") !== work;
+          if (chip.hidden) chip.querySelector("input").checked = false;
+        });
 
-        photoRoomUploads.innerHTML = rooms
-          .map(
-            (room, idx) => `
-              <div class="room-upload">
-                <h4>${escapeText(room)}</h4>
-                <label class="field">
-                  <span>Photos (optional)</span>
-                  <input
-                    type="file"
-                    id="roomPhoto${idx}"
-                    name="roomPhoto${idx}"
-                    accept="image/*"
-                    multiple
-                  />
-                </label>
-                <label class="field">
-                  <span>Notes for this area</span>
-                  <textarea
-                    name="roomNote${idx}"
-                    rows="2"
-                    placeholder="Optional notes for this area"
-                  ></textarea>
-                </label>
-              </div>
-            `
-          )
-          .join("");
+        showField("petDetails", checkedInput("hasPets")?.value === "yes");
+
+        const onDate = checkedInput("urgency")?.value === "On a date";
+        showField("dateField", onDate);
+        wizardForm.elements.preferredDate.required = onDate;
+
+        const reply = checkedInput("contactPreference")?.value;
+        showField("phoneOptional", reply === "Email");
+        showField("emailOptional", reply === "Text" || reply === "Phone");
       };
-
-      if (mediaOptions.length) {
-        mediaOptions.forEach((option) => {
-          option.addEventListener("change", updateMediaVisibility);
-        });
-        updateMediaVisibility();
-      }
-
-      if (roomCountInputs.length || commonAreaInputs.length || commonAreaOther) {
-        const handleRoomChange = () => {
-          buildRoomUploads();
-        };
-        roomCountInputs.forEach((input) => {
-          input.addEventListener("input", handleRoomChange);
-          input.addEventListener("change", handleRoomChange);
-        });
-        commonAreaInputs.forEach((input) => {
-          input.addEventListener("change", handleRoomChange);
-        });
-        if (commonAreaOther) {
-          commonAreaOther.addEventListener("input", handleRoomChange);
+      wizardForm.addEventListener("change", (event) => {
+        syncQuestions();
+        // Clear the message once the question is answered
+        const field = event.target.closest(".field");
+        if (field?.classList.contains("has-error") && event.target.checked) {
+          field.classList.remove("has-error");
+          field.querySelector(".field-error").textContent = "";
         }
-        buildRoomUploads();
-      }
+      });
 
-      if (conditionSlider && conditionValue) {
-        const syncConditionValue = () => {
-          conditionValue.textContent = conditionSlider.value;
-        };
-        conditionSlider.addEventListener("input", syncConditionValue);
-        conditionSlider.addEventListener("change", syncConditionValue);
-        syncConditionValue();
-      }
+      // Plus and minus buttons for the room counts
+      const syncCounters = () => {
+        wizardForm.querySelectorAll("[data-count-for]").forEach((button) => {
+          const input = document.getElementById(button.dataset.countFor);
+          const next = Number(input.value) + Number(button.dataset.by);
+          button.disabled = next < Number(input.min) || next > Number(input.max);
+        });
+      };
+      wizardForm.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-count-for]");
+        if (!button) return;
+        const input = document.getElementById(button.dataset.countFor);
+        const next = Number(input.value) + Number(button.dataset.by);
+        input.value = Math.min(Math.max(next, input.min), input.max);
+        syncCounters();
+      });
+      wizardForm.addEventListener("input", syncCounters);
+
+      const now = new Date();
+      wizardForm.elements.preferredDate.min = [
+        now.getFullYear(),
+        String(now.getMonth() + 1).padStart(2, "0"),
+        String(now.getDate()).padStart(2, "0"),
+      ].join("-");
+      syncQuestions();
+      syncCounters();
 
       // Address suggestions and a small map. The field still works as plain
       // text if this can't load.
@@ -1381,35 +1231,6 @@
         });
       }
 
-      if (contactPreferenceInputs.length && contactPreferenceField) {
-        const errorEl = contactPreferenceField.querySelector(".field-error");
-        contactPreferenceInputs.forEach((input) => {
-          input.addEventListener("change", () => {
-            const hasPreference = contactPreferenceInputs.some(
-              (item) => item.checked
-            );
-            if (hasPreference) {
-              contactPreferenceField.classList.remove("has-error");
-              if (errorEl) errorEl.textContent = "";
-            }
-          });
-        });
-      }
-
-            const petDetails = document.getElementById("petDetails");
-      if (petDetails) {
-        wizardForm
-          .querySelectorAll('input[name="hasPets"]')
-          .forEach((input) =>
-            input.addEventListener("change", () => {
-              petDetails.classList.toggle(
-                "hidden",
-                input.value !== "yes" || !input.checked
-              );
-            })
-          );
-      }
-
       if (termsAgree) {
         termsAgree.addEventListener("change", () => {
           setTermsError("");
@@ -1426,25 +1247,21 @@
 
       const updateProgress = (index) => {
         if (!progressFill) return;
-        const ratio =
-          steps.length > 1
-            ? index / (steps.length - 1)
-            : index === 0
-            ? 0
-            : 1;
+        const ratio = (index + 1) / steps.length;
         progressFill.style.width = `${(ratio * 100).toFixed(2)}%`;
       };
 
       const refreshNavigation = () => {
         if (backBtn) {
+          backBtn.hidden = currentStepIndex === 0;
           backBtn.disabled = currentStepIndex === 0 || hasSubmitted;
         }
         if (nextBtn) {
           if (currentStepIndex === steps.length - 1) {
-            nextBtn.textContent = "Submit request";
+            nextBtn.textContent = "Send my request";
             nextBtn.disabled = hasSubmitted || isSubmitting;
           } else {
-            nextBtn.textContent = defaultNextLabel;
+            nextBtn.textContent = isEditing ? "Done" : defaultNextLabel;
             nextBtn.disabled = hasSubmitted || isSubmitting;
           }
         }
@@ -1458,6 +1275,7 @@
         if (nextIndex === currentStepIndex) return;
         const isFirstRender = currentStepIndex === -1;
         currentStepIndex = nextIndex;
+        if (nextIndex === steps.length - 1) isEditing = false;
         setTermsError("");
         steps.forEach((step, idx) =>
           step.classList.toggle("active", idx === currentStepIndex)
@@ -1475,10 +1293,14 @@
         if (!isFirstRender && card && card.getBoundingClientRect().top < 0) {
           card.scrollIntoView({ block: "start" });
         }
+        // Start each step at its question, for screen readers too
+        if (!isFirstRender) stepTitle?.focus({ preventScroll: true });
         updateProgress(currentStepIndex);
         refreshNavigation();
         if (currentStepIndex === steps.length - 1) {
           updateSummary();
+          document.getElementById("answersBlock").open =
+            window.matchMedia("(min-width: 769px)").matches;
         }
       };
 
@@ -1486,30 +1308,14 @@
         const activeStep = steps[currentStepIndex];
         if (!activeStep) return true;
         
-        // Check Terms
-        if (activeStep.contains(termsAgree) && !isTermsAccepted()) {
-          setTermsError("Please agree to the Terms & Conditions to continue.");
-          termsAgree?.focus();
-          return false;
-        }
-        setTermsError("");
-        
-        // Check Privacy Consent
-        if (activeStep.contains(privacyConsent) && !isPrivacyConsented()) {
-          setPrivacyError("Please consent to the Privacy Policy to continue.");
-          privacyConsent?.focus();
-          return false;
-        }
-        setPrivacyError("");
-        
         // Check all required fields in the active step
         const requiredFields = activeStep.querySelectorAll("[required]");
         for (const field of requiredFields) {
-          // Skip terms and privacy checkboxes as they're handled above
+          // Skip terms and privacy checkboxes as they're handled below
           if (field.id === "termsAgree" || field.id === "privacyConsent") continue;
           
           // Get the field container
-          const fieldContainer = field.closest(".field, .toggle-field");
+          const fieldContainer = field.closest(".field");
           if (!fieldContainer) continue;
           
           const errorEl = fieldContainer.querySelector(".field-error");
@@ -1569,6 +1375,10 @@
               errorEl.textContent = errorMsg;
             }
             field.focus();
+            // Bring the question and its message into view, not just the choice
+            if (field.type === "radio") {
+              fieldContainer.scrollIntoView({ block: "start" });
+            }
             return false;
           } else {
             fieldContainer.classList.remove("has-error");
@@ -1578,6 +1388,47 @@
           }
         }
         
+        const areasField = document.getElementById("areasField");
+        if (activeStep.contains(areasField) && !areasField.hidden) {
+          const hasArea = Boolean(
+            areasField.querySelector("input:checked") ||
+              wizardForm.elements.commonAreaOther.value.trim()
+          );
+          areasField.classList.toggle("has-error", !hasArea);
+          areasField.querySelector(".field-error").textContent = hasArea
+            ? ""
+            : "Please choose at least one area.";
+          if (!hasArea) {
+            areasField.querySelector("label:not([hidden]) input").focus();
+            return false;
+          }
+        }
+
+        // Check contact preference if in this step
+        const contactPrefField = activeStep.querySelector(
+          "[data-contact-preference]"
+        );
+        if (contactPrefField) {
+          const contactChecks = Array.from(
+            contactPrefField.querySelectorAll(
+              'input[name="contactPreference"]'
+            )
+          );
+          const hasPreference = contactChecks.some((input) => input.checked);
+          const errorEl = contactPrefField.querySelector(".field-error");
+          if (!hasPreference) {
+            contactPrefField.classList.add("has-error");
+            if (errorEl) {
+              errorEl.textContent = "Please choose how you’d like us to reply.";
+            }
+            contactChecks[0]?.focus();
+            contactPrefField.scrollIntoView({ block: "start" });
+            return false;
+          }
+          contactPrefField.classList.remove("has-error");
+          if (errorEl) errorEl.textContent = "";
+        }
+
         // A phone number or an email is enough, as long as we can reply their way
         const phoneInput = wizardForm.elements.phone;
         const emailInput = wizardForm.elements.email;
@@ -1615,6 +1466,22 @@
           }
         }
 
+        // Check Terms
+        if (activeStep.contains(termsAgree) && !isTermsAccepted()) {
+          setTermsError("Please agree to the Terms & Conditions to continue.");
+          termsAgree?.focus();
+          return false;
+        }
+        setTermsError("");
+        
+        // Check Privacy Consent
+        if (activeStep.contains(privacyConsent) && !isPrivacyConsented()) {
+          setPrivacyError("Please consent to the Privacy Policy to continue.");
+          privacyConsent?.focus();
+          return false;
+        }
+        setPrivacyError("");
+
         // Anything else the browser would reject, such as a number out of range
         const invalidField = activeStep.querySelector(
           "input:invalid, select:invalid, textarea:invalid"
@@ -1624,29 +1491,6 @@
           return false;
         }
 
-        // Check contact preference if in this step
-        const contactPrefField = activeStep.querySelector(
-          "[data-contact-preference]"
-        );
-        if (contactPrefField) {
-          const contactChecks = Array.from(
-            contactPrefField.querySelectorAll(
-              'input[name="contactPreference"]'
-            )
-          );
-          const hasPreference = contactChecks.some((input) => input.checked);
-          const errorEl = contactPrefField.querySelector(".field-error");
-          if (!hasPreference) {
-            contactPrefField.classList.add("has-error");
-            if (errorEl) {
-              errorEl.textContent = "Please choose at least one contact method.";
-            }
-            contactChecks[0]?.focus();
-            return false;
-          }
-          contactPrefField.classList.remove("has-error");
-          if (errorEl) errorEl.textContent = "";
-        }
         return true;
       };
 
@@ -1744,8 +1588,6 @@
 
             hasSubmitted = true;
             wizardForm.reset();
-            updateMediaVisibility();
-            buildRoomUploads();
             goToStep(0);
             wizardForm.hidden = true;
             wizardForm.setAttribute("aria-hidden", "true");
@@ -1758,6 +1600,9 @@
               (
                 thankYouCard.closest(".smartquote-card") || thankYouCard
               ).scrollIntoView({ block: "start" });
+              document
+                .getElementById("smartquoteThanksTitle")
+                ?.focus({ preventScroll: true });
             }
           } catch (err) {
             console.warn("SmartQuote was not sent:", err);
@@ -1787,7 +1632,8 @@
           await handleFormSubmit();
           return;
         }
-        goToStep(currentStepIndex + 1);
+        // After an edit, go straight back to the last step
+        goToStep(isEditing ? steps.length - 1 : currentStepIndex + 1);
       };
 
       goToStep(0);
@@ -1809,12 +1655,6 @@
         nextBtn.addEventListener("click", (event) => {
           event.preventDefault();
           handleNext();
-        });
-      }
-      if (reviewBackLink) {
-        reviewBackLink.addEventListener("click", (event) => {
-          event.preventDefault();
-          handleBack();
         });
       }
     }
