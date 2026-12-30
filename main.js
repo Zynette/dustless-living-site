@@ -439,14 +439,14 @@
       intro:
         "Weekly, every two weeks, monthly or one time, for homes that are lived in.",
       subcopy:
-        "I bring the supplies and equipment, including a vacuum and mop.",
+        "We bring the supplies and equipment, including a vacuum and mop.",
       bullets: [
         "Beds made and play areas tidied as requested",
         "Kitchen counters, sink, stovetop and appliance fronts",
         "Toilet, sink, tub or shower, and mirrors",
         "Dusting, vacuuming and mopping",
       ],
-      note: "Have products you prefer? Tell me before the visit.",
+      note: "Have products you prefer? Tell us before the visit.",
       bestFor: "busy households",
       typicalTime: "2–4 hrs",
     },
@@ -455,7 +455,7 @@
       intro:
         "After-hours or early-morning cleaning for small offices, studios and shops.",
       subcopy:
-        "Tell me the type of space, the size and how often you need it.",
+        "Tell us the type of space, the size and how often you need it.",
       bullets: [
         "Reception, display, and waiting areas reset and polished",
         "Washrooms cleaned and restocked with your supplies",
@@ -478,7 +478,7 @@
         "Doors, trim, vents, and baseboards wiped clean",
         "Inside the fridge or oven, quoted separately",
       ],
-      note: "Some stains and mineral marks are permanent. I’ll tell you when I think that’s the case.",
+      note: "Some stains and mineral marks are permanent. We’ll tell you when we think that’s the case.",
       bestFor: "seasonal deep resets",
       typicalTime: "3–5 hrs",
     },
@@ -503,14 +503,14 @@
       intro:
         "Turnovers between guest stays, depending on timing.",
       subcopy:
-        "For hosts who want the same person each time.",
+        "For hosts who need the place ready for the next guest.",
       bullets: [
         "Kitchen and bathroom cleaned between guests",
         "Beds made, linens refreshed, and surfaces reset",
         "Floors vacuumed and mopped",
         "A final check before the next arrival",
       ],
-      note: "Share check-in windows and host notes so I can plan around them.",
+      note: "Share check-in windows and host notes so we can plan around them.",
       bestFor: "short-term rentals",
       typicalTime: "1–2.5 hrs",
     },
@@ -525,7 +525,7 @@
         "Inside the fridge, oven and cabinets",
         "Fragrance-free products on request",
       ],
-      note: "Don’t see what you need? Ask me in your notes.",
+      note: "Don’t see what you need? Ask us in your notes.",
       bestFor: "targeted refreshes",
       typicalTime: "0.5–2 hrs per add-on",
     },
@@ -1011,7 +1011,7 @@
         const filtered = summaryParts.filter(Boolean);
         if (!filtered.length) {
           summaryTarget.innerHTML =
-            '<p class="muted">I’ll summarize your details here when you reach this step.</p>';
+            '<p class="muted">We’ll summarize your details here when you reach this step.</p>';
         } else {
           summaryTarget.innerHTML = filtered.join("");
         }
@@ -1392,7 +1392,7 @@
           }
         }
         
-        // A phone number or an email is enough, as long as I can reply their way
+        // A phone number or an email is enough, as long as we can reply their way
         const phoneInput = wizardForm.elements.phone;
         const emailInput = wizardForm.elements.email;
         if (activeStep.contains(phoneInput)) {
@@ -1407,11 +1407,11 @@
           if (!hasPhone && !hasEmail) {
             phoneError = "Please leave a phone number or an email.";
           } else if (!hasPhone && (prefers("Text") || prefers("Phone"))) {
-            phoneError = "Please add your phone number so I can reach you.";
+            phoneError = "Please add your phone number so we can reach you.";
           } else if (hasPhone && phoneInput.value.replace(/\D/g, "").length < 10) {
             phoneError = "Please enter your full phone number with the area code.";
           } else if (!hasEmail && prefers("Email")) {
-            emailError = "Please add your email so I can reply there.";
+            emailError = "Please add your email so we can reply there.";
           } else if (hasEmail && !emailInput.validity.valid) {
             emailError = "Please enter a valid email address.";
           }
