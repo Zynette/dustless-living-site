@@ -6009,6 +6009,23 @@ body.dark .contact-card {
   border-color: rgba(124, 201, 181, 0.25);
 }
 
+/* Quote button in the service pop-ups */
+#serviceModalContent .btn {
+  margin-top: 0.6rem;
+}
+
+/* Pop-ups cover the chat button instead of sitting under it */
+body.modal-open .chatbot {
+  display: none;
+}
+
+/* Keep the chat button above the bottom bar on phones */
+@media (max-width: 768px) {
+  body:has(.mobile-cta-bar) .chatbot {
+    bottom: 6.4rem;
+  }
+}
+
 /* No step heading above the thank-you message */
 .wizard-progress[hidden] {
   display: none;

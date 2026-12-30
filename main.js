@@ -567,6 +567,7 @@
       ${service.subcopy ? `<p class="muted">${service.subcopy}</p>` : ""}
       ${bulletsMarkup}
       ${service.note ? `<p class="modal-note">${service.note}</p>` : ""}
+      <a class="btn btn-primary" href="quote.html?service=${key}" data-quote-service="${key}">Get My Free Quote</a>
     `;
 
     serviceModal.classList.add("is-visible");
@@ -580,6 +581,32 @@
     serviceModal.setAttribute("aria-hidden", "true");
     document.body.classList.remove("modal-open");
   };
+
+  // "Get My Free Quote" in a service pop-up opens the form with that service
+  // already chosen
+  const quoteChoices = {
+    residential: { serviceType: "Regular cleaning" },
+    commercial: { homeType: "Office", serviceType: "Regular cleaning" },
+    deep: { serviceType: "Deep clean" },
+    move: { serviceType: "Move-in / move-out" },
+    airbnb: { serviceType: "Airbnb" },
+  };
+  const chooseQuoteService = (key) => {
+    if (!Object.hasOwn(quoteChoices, key || "")) return;
+    Object.entries(quoteChoices[key]).forEach(([id, value]) => {
+      const select = document.getElementById(id);
+      if (select) select.value = value;
+    });
+  };
+  chooseQuoteService(new URLSearchParams(window.location.search).get("service"));
+  serviceModalContent?.addEventListener("click", (event) => {
+    const link = event.target.closest("[data-quote-service]");
+    if (!link || !document.getElementById("smartquoteForm")) return;
+    event.preventDefault();
+    closeServiceModal();
+    chooseQuoteService(link.dataset.quoteService);
+    handleTargetScroll(link, "bookingForm");
+  });
 
   window.openServiceModal = openServiceModal;
   window.closeServiceModal = closeServiceModal;
@@ -1256,7 +1283,7 @@
         if (nextBtn) {
           if (currentStepIndex === steps.length - 1) {
             nextBtn.textContent = "Submit request";
-            nextBtn.disabled = hasSubmitted || isSubmitting || !isTermsAccepted();
+            nextBtn.disabled = hasSubmitted || isSubmitting;
           } else {
             nextBtn.textContent = defaultNextLabel;
             nextBtn.disabled = hasSubmitted || isSubmitting;

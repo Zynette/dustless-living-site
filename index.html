@@ -73,7 +73,12 @@
         "@type": "LocalBusiness",
         "name": "Dustless Living Cleaning Services",
         "telephone": "+1-289-698-9281",
-        
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "10:00",
+          "closes": "19:00"
+        },
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Hamilton",
@@ -832,130 +837,6 @@
                   data-step="1"
                   data-title="Basic Info"
                 >
-                  <div class="field terms-agreement">
-                    <label class="checkbox-label" for="termsAgree">
-                      <input
-                        type="checkbox"
-                        id="termsAgree"
-                        name="terms_agree"
-                        required
-                      />
-                      <span>
-                        I agree to the
-                        <a href="/terms.html" data-terms-modal>
-                          Terms &amp; Conditions
-                        </a>
-                        *
-                      </span>
-                    </label>
-                    <small
-                      class="field-error"
-                      id="termsAgreeError"
-                      aria-live="polite"
-                    ></small>
-                  </div>
-                  <div class="field">
-                    <label class="checkbox-label" for="promoOptIn">
-                      <input
-                        type="checkbox"
-                        id="promoOptIn"
-                        name="promo_opt_in"
-                        value="yes"
-                      />
-                      <span>
-                        Send me seasonal offers and updates by email/SMS. I can
-                        unsubscribe anytime.
-                      </span>
-                    </label>
-                  </div>
-                  <div class="form-grid">
-                    <div class="field required">
-                      <label for="clientName">Name *</label>
-                      <input
-                        type="text"
-                        id="clientName"
-                        name="name"
-                        placeholder="Full name"
-                        required
-                      />
-                      <small class="field-error" aria-live="polite"></small>
-                    </div>
-                    <div class="field">
-                      <label for="clientPhone">Phone</label>
-                      <input
-                        type="tel"
-                        id="clientPhone"
-                        name="phone"
-                        placeholder="Phone number"
-                        autocomplete="tel"
-                      />
-                      <small class="field-error" aria-live="polite"></small>
-                    </div>
-                    <div class="field">
-                      <label for="clientEmail">Email</label>
-                      <input
-                        type="email"
-                        id="clientEmail"
-                        name="email"
-                        placeholder="you@email.com"
-                        autocomplete="email"
-                        aria-describedby="clientEmailHint"
-                      />
-                      <small class="field-hint" id="clientEmailHint"
-                        >Optional if you leave a phone number.</small
-                      >
-                      <small class="field-error" aria-live="polite"></small>
-                    </div>
-                    <div class="field required" data-contact-preference>
-                      <label>Preferred contact method *</label>
-                      <div class="pill-group">
-                        <label class="pill-option">
-                          <input
-                            type="checkbox"
-                            name="contactPreference"
-                            value="Text"
-                          />
-                          <span>Text</span>
-                        </label>
-                        <label class="pill-option">
-                          <input
-                            type="checkbox"
-                            name="contactPreference"
-                            value="Email"
-                          />
-                          <span>Email</span>
-                        </label>
-                        <label class="pill-option">
-                          <input
-                            type="checkbox"
-                            name="contactPreference"
-                            value="Phone"
-                          />
-                          <span>Call</span>
-                        </label>
-                      </div>
-                      <small class="field-error" aria-live="polite"></small>
-                    </div>
-                  </div>
-
-                  <div class="field address-field">
-                    <label for="clientAddress">Full address</label>
-                    <input
-                      type="text"
-                      id="clientAddress"
-                      name="address"
-                      placeholder="Start typing your street address"
-                      autocomplete="street-address"
-                      aria-describedby="clientAddressHint"
-                    />
-                    <small class="field-hint" id="clientAddressHint"
-                      >Pick your address from the list to see it on the map, or
-                      just type it in.</small
-                    >
-                    <div class="address-map" id="addressMap" hidden></div>
-                    <small class="field-error" aria-live="polite"></small>
-                  </div>
-
                   <div class="form-grid">
                     <div class="field">
                       <label for="homeType">Space type</label>
@@ -1073,6 +954,94 @@
                     <small class="field-error" aria-live="polite"></small>
                   </div>
                   <div class="form-grid form-grid--three">
+                  <div class="form-grid">
+                    <div class="field required">
+                      <label for="clientName">Name *</label>
+                      <input
+                        type="text"
+                        id="clientName"
+                        name="name"
+                        placeholder="Full name"
+                        required
+                      />
+                      <small class="field-error" aria-live="polite"></small>
+                    </div>
+                    <div class="field">
+                      <label for="clientPhone">Phone</label>
+                      <input
+                        type="tel"
+                        id="clientPhone"
+                        name="phone"
+                        placeholder="Phone number"
+                        autocomplete="tel"
+                      />
+                      <small class="field-error" aria-live="polite"></small>
+                    </div>
+                    <div class="field">
+                      <label for="clientEmail">Email</label>
+                      <input
+                        type="email"
+                        id="clientEmail"
+                        name="email"
+                        placeholder="you@email.com"
+                        autocomplete="email"
+                        aria-describedby="clientEmailHint"
+                      />
+                      <small class="field-hint" id="clientEmailHint"
+                        >Optional if you leave a phone number.</small
+                      >
+                      <small class="field-error" aria-live="polite"></small>
+                    </div>
+                    <div class="field required" data-contact-preference>
+                      <label>Preferred contact method *</label>
+                      <div class="pill-group">
+                        <label class="pill-option">
+                          <input
+                            type="checkbox"
+                            name="contactPreference"
+                            value="Text"
+                          />
+                          <span>Text</span>
+                        </label>
+                        <label class="pill-option">
+                          <input
+                            type="checkbox"
+                            name="contactPreference"
+                            value="Email"
+                          />
+                          <span>Email</span>
+                        </label>
+                        <label class="pill-option">
+                          <input
+                            type="checkbox"
+                            name="contactPreference"
+                            value="Phone"
+                          />
+                          <span>Call</span>
+                        </label>
+                      </div>
+                      <small class="field-error" aria-live="polite"></small>
+                    </div>
+                  </div>
+
+                  <div class="field address-field">
+                    <label for="clientAddress">Full address</label>
+                    <input
+                      type="text"
+                      id="clientAddress"
+                      name="address"
+                      placeholder="Start typing your street address"
+                      autocomplete="street-address"
+                      aria-describedby="clientAddressHint"
+                    />
+                    <small class="field-hint" id="clientAddressHint"
+                      >Pick your address from the list to see it on the map, or
+                      just type it in.</small
+                    >
+                    <div class="address-map" id="addressMap" hidden></div>
+                    <small class="field-error" aria-live="polite"></small>
+                  </div>
+
                     <div class="field field--span-3">
                       <label for="referralCode">Referral Code (Optional)</label>
                       <p class="field-hint">
@@ -1596,6 +1565,42 @@
                       preferred, and e-transfer is fine too.
                     </p>
                   </div>
+                  <div class="field terms-agreement">
+                    <label class="checkbox-label" for="termsAgree">
+                      <input
+                        type="checkbox"
+                        id="termsAgree"
+                        name="terms_agree"
+                        required
+                      />
+                      <span>
+                        I agree to the
+                        <a href="/terms.html" data-terms-modal>
+                          Terms &amp; Conditions
+                        </a>
+                        *
+                      </span>
+                    </label>
+                    <small
+                      class="field-error"
+                      id="termsAgreeError"
+                      aria-live="polite"
+                    ></small>
+                  </div>
+                  <div class="field">
+                    <label class="checkbox-label" for="promoOptIn">
+                      <input
+                        type="checkbox"
+                        id="promoOptIn"
+                        name="promo_opt_in"
+                        value="yes"
+                      />
+                      <span>
+                        Send me seasonal offers and updates by email/SMS. I can
+                        unsubscribe anytime.
+                      </span>
+                    </label>
+                  </div>
                   <button type="button" class="link-btn" id="reviewBackLink">
                     Back and edit
                   </button>
@@ -1615,7 +1620,6 @@
                     type="button"
                     class="btn btn-primary"
                     id="wizardNextBtn"
-                    aria-label="Go to next step"
                   >
                     Next step
                   </button>
