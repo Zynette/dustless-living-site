@@ -1,13 +1,694 @@
-<!doctype html>
-<html lang="en-CA">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Questions and answers | Dustless Living</title>
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://dustless-living-site.vercel.app/">
-<meta http-equiv="refresh" content="0;url=/index.html#faq">
-<link rel="stylesheet" href="/styles.css">
-</head>
-<body><main class="reading"><h1>Questions and answers</h1><p>This page has moved. <a href="/index.html#faq">Continue to questions and answers</a>.</p></main></body>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Basic Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FAQ | Dustless Living, Hamilton</title>
+    <meta
+      name="description"
+      content="What’s included, supplies, pets, access, deposits and travel. Answers to the questions people ask before booking a cleaning with Dustless Living."
+    />
+    <meta
+      name="keywords"
+      content="Hamilton cleaning service, Burlington cleaning, Dustless Living, house cleaning Hamilton, commercial cleaning Burlington, deep cleaning, move out clean"
+    />
+    <meta name="author" content="Dustless Living" />
+
+    <!-- Open Graph -->
+    <meta
+      property="og:title"
+      content="FAQ | Dustless Living, Hamilton"
+    />
+    <meta
+      property="og:description"
+      content="What’s included, supplies, pets, access, deposits and travel. Answers to the questions people ask before booking a cleaning with Dustless Living."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://dustless-living-site.vercel.app/faq.html" />
+    <meta
+      property="og:image"
+      content="https://dustless-living-site.vercel.app/images/favicon.png"
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/images/favicon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon.png" />
+    <link rel="apple-touch-icon" href="/images/favicon.png" />
+    <link rel="shortcut icon" href="/images/favicon.png" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <!-- Floating Dust Particles Background -->
+    <div class="particles-layer" id="particlesLayer"></div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+      <div class="container header-inner">
+        <div class="logo">
+          <img
+            src="/images/favicon.png"
+            alt="Dustless Living logo"
+            class="logo-icon"
+          />
+          <span class="logo-text">Dustless Living</span>
+          <span class="app-label" id="appLabel">Portal</span>
+        </div>
+        <nav class="nav nav-primary">
+          <a href="index.html#home" class="nav-link">Home</a>
+          <a href="index.html#services" class="nav-link">Services</a>
+          <a href="index.html#serviceArea" class="nav-link">Service Area</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="index.html#faq" class="nav-link">FAQ</a>
+          <a href="index.html#contact" class="nav-link">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <button
+            class="btn btn-primary nav-cta"
+            onclick="window.location.href='quote.html'"
+          >
+            Get My Free Quote
+          </button>
+          <div class="header-icons">
+            <button
+              class="icon-btn theme-toggle-btn"
+              id="themeToggle"
+              aria-label="Toggle dark mode"
+            >
+              <span class="theme-icon" aria-hidden="true">
+                <svg
+                  class="icon-svg theme-icon-svg theme-icon-sun"
+                  viewBox="0 0 24 24"
+                  role="presentation"
+                  focusable="false"
+                >
+                  <circle cx="12" cy="12" r="4.2"></circle>
+                  <line x1="12" y1="3" x2="12" y2="1"></line>
+                  <line x1="12" y1="23" x2="12" y2="21"></line>
+                  <line x1="4.2" y1="4.2" x2="2.8" y2="2.8"></line>
+                  <line x1="21.2" y1="21.2" x2="19.8" y2="19.8"></line>
+                  <line x1="3" y1="12" x2="1" y2="12"></line>
+                  <line x1="23" y1="12" x2="21" y2="12"></line>
+                  <line x1="4.2" y1="19.8" x2="2.8" y2="21.2"></line>
+                  <line x1="21.2" y1="4.2" x2="19.8" y2="2.8"></line>
+                </svg>
+<svg
+                  class="icon-svg theme-icon-svg theme-icon-moon"
+                  viewBox="0 0 24 24"
+                  role="presentation"
+                  focusable="false"
+                >
+                  <path d="M20.8 14.2A8.2 8.2 0 0 1 9.8 3.2a8.3 8.3 0 1 0 11 11z"></path>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+        <button class="burger" id="burger" aria-label="Open navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <nav class="nav-mobile" id="navMobile" aria-hidden="true">
+        <div class="nav-mobile-panel">
+          <div class="nav-mobile-top">
+            <div class="nav-mobile-brand">
+              <img
+                src="/images/favicon.png"
+                alt="Dustless Living logo"
+                class="logo-icon"
+              />
+              <span>Dustless Living</span>
+            </div>
+            <button
+              class="nav-mobile-close"
+              id="navClose"
+              aria-label="Close menu"
+            >
+              <span></span>
+              <span></span>
+            </button>
+          </div>
+          <div class="nav-mobile-links">
+            <a href="index.html#home" class="nav-link">Home</a>
+            <a href="index.html#services" class="nav-link">Services</a>
+            <a href="index.html#serviceArea" class="nav-link">Service Area</a>
+            <a href="about.html" class="nav-link">About</a>
+            <a href="index.html#faq" class="nav-link">FAQ</a>
+            <a href="index.html#contact" class="nav-link">Contact</a>
+          </div>
+          <button
+            class="btn btn-primary btn-full"
+            onclick="window.location.href='quote.html'"
+          >
+            Get My Free Quote
+          </button>
+          <button
+            class="btn btn-outline btn-full"
+            onclick="window.location.href='index.html'"
+          >
+            Home
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- MAIN -->
+    <main id="home">
+      <div id="publicSite">
+        <section id="faq" class="section section-soft-bg" data-reveal>
+          <div class="container testimonials-faq-layout faq-dark">
+            <!-- Left column: intro -->
+            <div>
+              <div class="section-header align-center">
+                <h2>Frequently Asked Questions</h2>
+                <p>
+                  Straight answers to the questions people ask before inviting me into their home or rental. You deal with me directly, from the quote to the clean.
+                </p>
+              </div>
+
+              <p class="muted">
+                Still unsure if your situation fits? Use the SmartQuote form and tell me about your space, and I’ll give you a clear, realistic plan.
+              </p>
+
+              <div class="faq-chip-list">
+                <span class="faq-chip">What’s included?</span>
+                <span class="faq-chip">Do I need to prep?</span>
+                <span class="faq-chip">Pets &amp; kids</span>
+                <span class="faq-chip">Weekends &amp; evenings</span>
+                <span class="faq-chip">Move-out &amp; Airbnb</span>
+              </div>
+
+              <p class="faq-note">
+                For the fine print (cancellations, lockouts, damage, products), please see our
+                <a href="policies.html">Service Policies</a>.
+              </p>
+            </div>
+
+            <!-- Right column: accordion -->
+            <div>
+              <div class="accordion" id="faqAccordion" data-accordion="true">
+                <!-- Q1 -->
+                <div class="accordion-item open">
+                  <button type="button" class="accordion-header">
+                    What’s included in a standard clean?
+                  </button>
+                  <div class="accordion-body">
+                    <p>
+                      A standard clean is ideal for homes that are lived-in but
+                      not extremely messy. It focuses on:
+                    </p>
+                    <ul>
+                      <li>Dusting reachable surfaces and decor</li>
+                      <li>Wiping counters, tables, and visible fingerprints</li>
+                      <li>
+                        Bathroom refresh (toilet, sink, tub/shower, mirrors)
+                      </li>
+                      <li>
+                        Kitchen refresh (stovetop wipe, exterior of appliances,
+                        sink)
+                      </li>
+                      <li>
+                        Spot vacuuming/sweeping &amp; mopping main floors
+                      </li>
+                      <li>
+                        Light tidying such as straightening pillows and blankets
+                      </li>
+                    </ul>
+                    <p>
+                      It’s meant to keep things maintained between deeper resets
+                      – perfect for recurring weekly, bi-weekly, or monthly
+                      visits.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="accordion-item">
+                  <button type="button" class="accordion-header">
+                    What’s the difference between a deep clean and a standard
+                    clean?
+                  </button>
+                  <div class="accordion-body">
+                    <p>
+                      Deep cleans go further into the “hidden” areas that
+                      collect dust, grease, and buildup. In addition to
+                      everything in a standard clean, a deep clean may include:
+                    </p>
+                    <ul>
+                      <li>Baseboards, door frames, and switch plates</li>
+                      <li>Inside microwave and small appliances</li>
+                      <li>More detailed bathroom scrubbing and descaling</li>
+                      <li>
+                        Extra time for tough areas like shower grout, stove
+                        knobs, and backsplashes
+                      </li>
+                      <li>
+                        Extra tidying in high-traffic spaces (entryway, living
+                        room, kitchen)
+                      </li>
+                    </ul>
+                    <p>
+                      For most first-time visits,
+                      <strong>I recommend a deep clean first</strong>, then
+                      lighter recurring maintenance afterwards.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="accordion-item">
+                  <button type="button" class="accordion-header">
+                    Do you always require a deep clean for first-time clients?
+                  </button>
+                  <div class="accordion-body">
+                    <p>
+                      Not always, but often. The first visit is where I “reset” your space so it’s easier (and cheaper) to maintain
+                      afterward.
+                    </p>
+                    <p>
+                      If your home is already very tidy and just needs light
+                      upkeep, I may start with a standard clean. If there is
+                      visible buildup, clutter, or it has been a long time since
+                      your last professional clean, a deep clean or
+                      move-in/move-out style visit is usually recommended.
+                    </p>
+                    <p>
+                      You can use the
+                      <a href="quote.html">SmartQuote form</a> and rate the condition from 1–10 to help us decide together.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Q4 -->
+                <div class="accordion-item">
+                  <button type="button" class="accordion-header">
+                    What’s not included, or needs a separate quote?
+                  </button>
+                  <div class="accordion-body">
+                    <p>
+                      To keep everyone safe and realistic, some tasks are outside my normal scope or require a custom quote:
+                    </p>
+                    <ul>
+                      <li>
+                        Heavy decluttering, hoarding situations, or large trash
+                        removal
+                      </li>
+                      <li>
+                        Biohazards (animal waste, infestations, strong nicotine,
+                        mold, bodily fluids)
+                      </li>
+                      <li>
+                        Large furniture moving, appliance disconnection, or
+                        handyman-style repairs
+                      </li>
+                      <li>
+                        Exterior windows, high ladder work, or outdoor power
+                        washing
+                      </li>
+                    </ul>
+                    <p>
+                      If you’re unsure, send photos or mention it in your quote notes and I’ll let you know if it’s something I can do.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Q5 -->
+                <div class="accordion-item">
+                  <button type="button" class="accordion-header">
+                    How does your pricing work and what is the “condition level”
+                    1–10?
+                  </button>
+                  <div class="accordion-body">
+                    <p>
+                      Pricing is a mix of
+                      <strong>home size, mess level, add-ons, and travel</strong
+                      >. In the SmartQuote form, you rate your home from 1–10:
+                    </p>
+                    <ul>
+                      <li>
+                        <strong>1–3</strong> represents an already tidy space
+                        that just needs a reset.
+                      </li>
+                      <li>
+                        <strong>4–6</strong> reflects an average lived-in home.
+                      </li>
+                      <li>
+                        <strong>7–8</strong> signals heavier mess with buildup
+                        or clutter.
+                      </li>
+                      <li>
+                        <strong>9–10</strong> indicates a very challenging clean
+                        that requires extra time.
+                      </li>
+                    </ul>
+                    <p>
+                      This helps me plan enough time. You get one flat price in writing before you book.
+                    </p>
+                    <p>
+                      You can fill it in on the <a href="quote.html">SmartQuote page</a>.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Q6 -->
+                <div class="accordion-item">
+                  <button type="button" class="accordion-header">
+                    Do I need to be home during the clean?
+                  </button>
+                  <div class="accordion-body">
+                    <p>
+                      It’s completely up to you. Many clients prefer to be away
+                      at work or errands and come home to a finished space.
+                    </p>
+                    <p>You have three options:</p>
+                    <ul>
+                      <li>Be home and let me in</li>
+                      <li>Provide a door code or buzz code</li>
+                      <li>Use a lockbox or trusted neighbour for key access</li>
+                    </ul>
+                    <p>
+                      All access details are kept private and only used for your
+                      bookings.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Q7 -->
+                <div class="accordion-item">
+                  <button type="button" class="accordion-header">
+                    What should I do before you arrive?
+                  </button>
+                  <div class="accordion-body">
+                    <p>
+                      No need to “pre-clean” for your cleaner. But a few small steps help me spend more time on actual cleaning:
+                    </p>
+                    <ul>
+                      <li>
+                        Do basic tidying of dishes where possible
+                      </li>
+                      <li>
+                        Clear floors of toys, clothes, and personal belongings
+                        as much as you can
+                      </li>
+                      <li>
+                        Put away important documents, cash, and valuables so
+                        nothing is accidentally moved
+                      </li>
+                      <li>
+                        Make sure I know about any alarms, pets, or parking instructions
+                      </li>
+                    </ul>
+                    <p>
+                      If life is chaotic and you can’t tidy beforehand, just let me know and we’ll adjust the plan and the quote together.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Q8 -->
+                <div class="accordion-item">
+                  <button type="button" class="accordion-header">
+                    Do you bring your own supplies and equipment?
+                  </button>
+                  <div class="accordion-body">
+                    <p>
+                      Yes. I bring standard cleaning products and equipment, including a vacuum and mop. Tell me before the visit if a surface needs special care, or if there’s a product you’d like me to use or avoid.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Q9 -->
+                <div class="accordion-item">
+                  <button type="button" class="accordion-header">
+                    What if we have pets, kids or scent sensitivities?
+                  </button>
+                  <div class="accordion-body">
+                    <p>
+                      No cleaning product is right for everyone, so please ask me what I plan to use. Stronger products are for heavy buildup only, and I rinse and air out the room afterward.
+                    </p>
+                    <p>
+                      If someone in your home has asthma, allergies, or is
+                      sensitive to fragrance, please tell me in advance. I can:
+                    </p>
+                    <ul>
+                      <li>
+                        Use fragrance-free or gentler options where possible
+                      </li>
+                      <li>Ventilate more carefully while I work</li>
+                      <li>Avoid specific ingredients you list</li>
+                    </ul>
+                    <p>You’re also welcome to leave out products you’d like me to use.</p>
+                  </div>
+                </div>
+
+                <!-- Q10 -->
+                <div class="accordion-item">
+                  <button type="button" class="accordion-header">
+                    What is your cancellation policy?
+                  </button>
+                  <div class="accordion-body">
+                    <p>
+                      A small deposit may be required to reserve your time.
+                      Deposits apply to your final invoice. Reschedule/cancel
+                      with 48 hours’ notice: full deposit refund. Less than 48
+                      hours: deposit is kept to cover reserved time.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Q11 -->
+                <div class="accordion-item">
+                  <button type="button" class="accordion-header">
+                    Do you clean Airbnbs, rentals, or move-in/move-out homes?
+                  </button>
+                  <div class="accordion-body">
+                    <p>
+                      Yes. I do <strong>move-in/move-out</strong> cleans, with add-ons
+                      like inside the fridge, oven and cabinets. I also take on some
+                      <strong>Airbnb turnovers</strong>, depending on timing.
+                    </p>
+                    <p>
+                      These visits usually take longer than a standard clean and
+                      benefit from photos so I can plan bed changes and staging if needed.
+                    </p>
+                    <p>
+                      Please mention if you’re a landlord or host when booking
+                      so I can plan for your property.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Q12 -->
+                <div class="accordion-item">
+                  <button type="button" class="accordion-header">
+                    Do you offer recurring service?
+                  </button>
+                  <div class="accordion-body">
+                    <p>
+                      Yes. After your first visit, you can move to weekly,
+                      bi-weekly, or monthly maintenance cleans. Recurring
+                      clients are usually on a <strong>lower rate</strong> than
+                      one-time deep cleans because I’m maintaining rather than resetting.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Q13 -->
+                <div class="accordion-item">
+                  <button type="button" class="accordion-header">
+                    Which areas do you serve and are there travel fees?
+                  </button>
+                  <div class="accordion-body">
+                    <p>
+                      I work mostly on <strong>Hamilton Mountain and across Hamilton</strong>. If you’re in Burlington, Waterdown, Stoney Creek or farther out, ask me and I’ll tell you if I can fit it in.
+                    </p>
+                    <p>
+                      For homes that require longer transit, complex parking, or
+                      multiple trips, a small travel fee may apply. This will
+                      always be mentioned in your quote first so there are no
+                      surprise fees on cleaning day.
+                    </p>
+                    <p>
+                      If you’re not sure, just ask when you request a quote.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <p class="faq-note">
+                Didn’t see your question here? Text me at 289-698-9281, send a note with your quote request, or use the chat bubble in the corner.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-column footer-brand">
+          <div class="footer-logo">
+            <img
+              src="/images/favicon.png"
+              alt="Dustless Living logo"
+              class="logo-icon"
+            />
+            <div>
+              <span class="logo-text">Dustless Living</span>
+              <p class="footer-tagline">
+                Flat-price house cleaning on Hamilton Mountain and across Hamilton.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h4>Services</h4>
+          <ul class="footer-list">
+            <li>
+              <a href="index.html#service-residential">Residential Cleaning</a>
+            </li>
+            <li><a href="index.html#service-deep">Deep Cleaning Reset</a></li>
+            <li><a href="index.html#service-move">Move-In / Move-Out</a></li>
+            <li>
+              <a href="index.html#service-commercial"
+                >Commercial &amp; Studio</a
+              >
+            </li>
+            <li><a href="index.html#service-addons">Thoughtful Add-Ons</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Company</h4>
+          <ul class="footer-list">
+            <li><a href="about.html">About</a></li>
+            <li><a href="quote.html">SmartQuote™</a></li>
+            <li><a href="quote.html">Book a Visit</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-social-row">
+        <a
+          href="https://www.linkedin.com/company/dustlessliving"
+          class="social-btn"
+          aria-label="LinkedIn"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9h4v11H4z" />
+            <circle cx="6" cy="6" r="2" />
+            <path d="M14 9c2 0 4 1.5 4 4.5V20h-4v-6c0-1.2-.6-2-1.7-2-1 0-1.6.7-1.9 1.4V20H8V9h4v1.6C12.7 9.7 13.6 9 14 9z" />
+          </svg>
+        </a>
+        <a
+          href="https://www.facebook.com/dustlessliving"
+          class="social-btn"
+          aria-label="Facebook"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14 8h3V4h-3c-2.2 0-4 1.8-4 4v3H7v4h3v8h4v-8h3l1-4h-4V8c0-.6.4-1 1-1z" />
+          </svg>
+        </a>
+      </div>
+      <div class="container footer-bottom">
+        <p>© 2026 Dustless Living - All Rights Reserved.</p>
+      </div>
+    </footer>
+
+    <!-- Lead Capture Widget -->
+    <div class="chatbot" id="chatbot">
+      <button
+        class="chatbot-toggle"
+        id="chatbotToggle"
+        aria-label="Open lead capture form"
+      >
+        <span class="chat-icon" aria-hidden="true"></span>
+      </button>
+        <div class="chatbot-window" id="chatbotWindow">
+        <div class="chatbot-header">
+          <h4>Quick Quote Assistant</h4>
+          <button class="chatbot-close" onclick="toggleChatbot(false)">
+            ×
+          </button>
+        </div>
+        <div class="chatbot-body">
+          <form
+            id="chatbotLeadForm"
+            class="chatbot-form"
+            action="https://formspree.io/f/mpqqzyrv"
+            method="POST"
+          >
+            <label>
+              <span>Name *</span>
+              <input type="text" name="name" required />
+            </label>
+            <label>
+              <span>Email *</span>
+              <input type="email" name="email" required />
+            </label>
+            <label>
+              <span>Phone</span>
+              <input type="tel" name="phone" placeholder="Optional" />
+            </label>
+            <label>
+              <span>Service interest</span>
+              <select name="service">
+                <option value="Deep clean">Deep clean / first visit</option>
+                <option value="Maintenance clean">Maintenance clean</option>
+                <option value="Move clean">Move-in / Move-out</option>
+                <option value="Commercial clean">Commercial / studio</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <label>
+              <span>Timeline</span>
+              <select name="timeline">
+                <option value="This week">This week</option>
+                <option value="Next 2 weeks">Next 2 weeks</option>
+                <option value="Flexible">Flexible</option>
+              </select>
+            </label>
+            <label>
+              <span>Notes</span>
+              <textarea
+                name="notes"
+                rows="2"
+                placeholder="Share rooms, pets, or anything you'd like me to know..."
+              ></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary btn-full">
+              Send details
+            </button>
+            <p class="chatbot-hint">
+              I’ll get back to you with next steps.
+            </p>
+            <p id="chatbotLeadStatus" class="chatbot-status"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts: Firebase (Compat) + Stripe -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+    <script src="https://js.stripe.com/v3/"></script>
+
+    <!-- Main JS -->
+    <script src="/main.js"></script>
+  </body>
 </html>
