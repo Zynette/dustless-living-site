@@ -1565,6 +1565,10 @@
             wizardForm.setAttribute("aria-hidden", "true");
             if (thankYouCard) {
               thankYouCard.removeAttribute("hidden");
+              thankYouCard
+                .closest(".smartquote-card")
+                ?.querySelector(".wizard-progress")
+                ?.setAttribute("hidden", "");
               (
                 thankYouCard.closest(".smartquote-card") || thankYouCard
               ).scrollIntoView({ block: "start" });

@@ -5962,6 +5962,11 @@ body.nav-open .mobile-cta-bar {
   display: none;
 }
 
+/* No step heading above the thank-you message */
+.wizard-progress[hidden] {
+  display: none;
+}
+
 /* SmartQuote address map */
 .address-map {
   height: 220px;
