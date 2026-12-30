@@ -3,6 +3,11 @@
   <head>
     <!-- Basic Meta -->
     <meta charset="UTF-8" />
+    <script>
+      if (["#booking", "#bookingForm"].includes(location.hash)) {
+        location.replace("quote.html");
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>
       Dustless Living Cleaning Services | Hamilton & Burlington Cleaning
@@ -116,7 +121,7 @@
         "url": "https://dustlessliving.com/",
         "potentialAction": {
           "@type": "ReserveAction",
-          "target": "https://dustlessliving.com/#bookingForm",
+          "target": "https://dustlessliving.com/quote.html",
           "name": "Get a free cleaning quote"
         }
       }
@@ -277,7 +282,7 @@
               <div class="hero-actions">
                 <a
                   class="btn btn-primary"
-                  href="#bookingForm"
+                  href="quote.html"
                 >
                   Get My Free Quote
                 </a>
@@ -333,9 +338,7 @@
                 <li>A clear recap after the clean.</li>
               </ul>
               <div class="meet-actions">
-                <button class="btn btn-primary" data-scroll-target="booking">
-                  Book a Visit
-                </button>
+                <a class="btn btn-primary" href="quote.html">Request a quote</a>
                 <button class="link-btn" data-scroll-target="services">
                   Explore Services
                 </button>
@@ -839,16 +842,12 @@
           </div>
         </div>
 
-        <!-- Embedded Zoho Form -->
-        <section data-reveal>
-              <iframe
-                src="https://forms.zohopublic.ca/hellodustles1/form/dustlessliving/formperma/FtZ7xqhRUX2m7R2ApEMwRor-oocipAoG7rFvgGsiNE0"
-                width="100%"
-                height="800"
-                frameborder="0"
-                allowfullscreen
-                title="Dustless Living Quote Form"
-              ></iframe>
+        <section class="section section--tint">
+          <div class="container">
+            <h2>What would a visit cost?</h2>
+            <p>Share a few details by text, email or Kijiji. I’ll confirm your flat price before you book.</p>
+            <a class="btn btn-primary" href="quote.html">Get my free quote</a>
+          </div>
         </section>
 
         <!-- Testimonials + FAQ -->
@@ -901,8 +900,8 @@
                     Will you judge the mess?
                   </button>
                   <div class="accordion-body">
-                    No. We clean homes in every condition. Our job is to make
-                    your space feel better, never to judge.
+                    No. Let me know which areas need the most attention.
+                    I’ll confirm what I can safely handle before booking.
                   </div>
                 </div>
                 <div class="accordion-item">
@@ -920,11 +919,10 @@
                     What should I budget for a visit?
                   </button>
                   <div class="accordion-body">
-                    Most recurring homes land between $140 and $190. Deep cleans
-                    range from $220 to $320 depending on size and add-ons such
-                    as steam, appliance care, or specialty requests. Once we see
-                    your SmartQuote details with rooms, photos, and timing, we
-                    email a firm estimate before we book.
+                    I quote a flat price based on the size of your home, the
+                    work involved and any extras. I may ask for photos or a
+                    walkthrough first. I’ll confirm the price before you book
+                    and check with you before changing the scope or cost.
                   </div>
                 </div>
                 <div class="accordion-item">
@@ -932,32 +930,8 @@
                     Do you bring supplies and steam equipment?
                   </button>
                   <div class="accordion-body">
-                    Cleaning supplies, microfiber system, and steam equipment
-                    are always included. For most visits, we use your vacuum and
-                    mop to keep things consistent for your floors and to avoid
-                    cross-home equipment issues. If you don’t have them, let us
-                    know — we can bring an option when needed.
-                  </div>
-                </div>
-                <div class="accordion-item">
-                  <button class="accordion-header">
-                    Why do you use client-provided vacuum and mop?
-                  </button>
-                  <div class="accordion-body">
-                    We use yours to keep allergens and debris from traveling
-                    between homes and to match the tools your floors are used
-                    to. If you don’t have one or prefer we bring ours, just tell
-                    us.
-                  </div>
-                </div>
-                <div class="accordion-item">
-                  <button class="accordion-header">
-                    Why don’t you bring your own vacuum or mop?
-                  </button>
-                  <div class="accordion-body">
-                    We can bring our own when needed, but defaulting to client
-                    equipment keeps hygiene tight and protects your flooring. If
-                    you’d rather we bring ours, we’re happy to.
+                    I bring my own standard supplies and equipment. Tell me about
+                    special surfaces or product preferences when you request a quote.
                   </div>
                 </div>
                 <div class="accordion-item">
@@ -1117,7 +1091,7 @@
               <div class="dashboard-header">
                 <h3>New Leads</h3>
                 <p class="admin-subtitle">
-                  Captured from quote + contact forms. Update status as you
+                  Review existing inquiries. Update status as you
                   follow up.
                 </p>
               </div>
@@ -1148,8 +1122,7 @@
     >
       <a
         class="btn btn-primary"
-        href="#bookingForm"
-        data-scroll-target="bookingForm"
+        href="quote.html"
         >Get a Quote</a
       >
       <a class="mobile-cta-number" href="tel:+1-289-698-9281">
@@ -1251,8 +1224,8 @@
           <h4>Company</h4>
           <ul class="footer-list">
             <li><a href="about.html">About</a></li>
-            <li><a href="#bookingForm">SmartQuote™</a></li>
-            <li><a href="#bookingForm">Book a Visit</a></li>
+            <li><a href="quote.html">Request a quote</a></li>
+            <li><a href="quote.html">Book a Visit</a></li>
             <li><a href="policies.html">Service Policies</a></li>
             <li><a href="terms.html">Terms &amp; Conditions</a></li>
             <li><a href="privacy.html">Privacy Policy</a></li>
@@ -1281,58 +1254,9 @@
           </button>
         </div>
         <div class="chatbot-body">
-          <form
-            id="chatbotLeadForm"
-            class="chatbot-form"
-            action="https://formspree.io/f/mpqqzyrv"
-            method="POST"
-          >
-            <label>
-              <span>Name *</span>
-              <input type="text" name="name" required />
-            </label>
-            <label>
-              <span>Email *</span>
-              <input type="email" name="email" required />
-            </label>
-            <label>
-              <span>Phone</span>
-              <input type="tel" name="phone" placeholder="Optional" />
-            </label>
-            <label>
-              <span>Service interest</span>
-              <select name="service">
-                <option value="Deep clean">Deep clean / first visit</option>
-                <option value="Maintenance clean">Maintenance clean</option>
-                <option value="Move clean">Move-in / Move-out</option>
-                <option value="Commercial clean">Commercial / studio</option>
-                <option value="Other">Other</option>
-              </select>
-            </label>
-            <label>
-              <span>Timeline</span>
-              <select name="timeline">
-                <option value="This week">This week</option>
-                <option value="Next 2 weeks">Next 2 weeks</option>
-                <option value="Flexible">Flexible</option>
-              </select>
-            </label>
-            <label>
-              <span>Notes</span>
-              <textarea
-                name="notes"
-                rows="2"
-                placeholder="Share rooms, pets, or anything you'd like me to know..."
-              ></textarea>
-            </label>
-            <button type="submit" class="btn btn-primary btn-full">
-              Send details
-            </button>
-            <p class="chatbot-hint">
-              You’ll hear back within 12 hours with next steps.
-            </p>
-            <p id="chatbotLeadStatus" class="chatbot-status"></p>
-          </form>
+          <p>Tell me about your home for a flat-rate quote.</p>
+          <a class="btn btn-primary btn-full" href="quote.html">Request a quote</a>
+          <p>For office or rental inquiries, <a href="sms:+12896989281">text 289-698-9281</a>.</p>
         </div>
       </div>
     </div>
