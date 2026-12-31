@@ -471,7 +471,7 @@
       intro:
         "A detailed clean that lifts buildup, polishes fixtures, and reaches what routine visits miss.",
       subcopy:
-        "Often the right first visit if it’s been a while.",
+        "We recommend it for your first visit, and each time if you book monthly.",
       bullets: [
         "Stove, hood, backsplash, and kitchen finishes degreased",
         "Grout, fixtures, glass, and chrome detailed by hand",
@@ -983,6 +983,7 @@
           homeType: getChecked("homeType"),
           serviceType: getChecked("serviceType"),
           frequency: getChecked("frequency"),
+          deepClean: isChecked("deepClean") ? deepTip()?.answer || "" : "",
           preferredDate:
             urgency === "On a date"
               ? formatDateValue(getValue("preferredDate"))
@@ -1020,6 +1021,7 @@
           `Space type: ${data.homeType}`,
           `Service type: ${data.serviceType}`,
           `How often: ${data.frequency}`,
+          `Deep clean: ${data.deepClean}`,
           `Preferred date: ${data.preferredDate}`,
           `Urgency: ${data.urgency}`,
           `Bedrooms: ${data.bedrooms}`,
@@ -1053,7 +1055,14 @@
               }`
             : "No pets";
         const rows = [
-          ["Clean", join([data.serviceType, data.frequency])],
+          [
+            "Clean",
+            join([
+              data.serviceType,
+              data.frequency,
+              data.deepClean ? `Deep clean: ${data.deepClean.toLowerCase()}` : "",
+            ]),
+          ],
           [
             "Place",
             join([
@@ -1106,6 +1115,51 @@
         ["Office", "Small business"].includes(checkedInput("homeType")?.value);
       const bedroomWord = () => (isWorkplace() ? "room" : "bedroom");
 
+      // Suggest a deep clean for a first visit, and for every monthly visit
+      const deepTip = () => {
+        const service = checkedInput("serviceType")?.value;
+        const often = checkedInput("frequency")?.value;
+        const keepsUp = ["Weekly", "Every two weeks"].includes(often);
+        if (service === "Deep clean" && keepsUp) {
+          return {
+            text: "Good plan. The first visit is the deep clean, then regular visits keep it up.",
+          };
+        }
+        if (service !== "Regular cleaning" || !often) return null;
+        if (often === "Monthly") {
+          return {
+            text: "More builds up over a month, so we recommend a deep clean each time. It takes longer than a regular clean and costs more.",
+            choice: "Make each visit a deep clean",
+            answer: "Every visit",
+          };
+        }
+        if (often === "One time") {
+          return {
+            text: "First clean with us? We recommend a deep clean, which gets into built-up grease, soap scum and dust. It takes longer than a regular clean and costs more.",
+            choice: "Make it a deep clean",
+            answer: "This visit",
+          };
+        }
+        return {
+          text: "First clean with us? We recommend starting with a deep clean, so regular visits can keep it up. The first visit takes longer and costs more.",
+          choice: "Start with a deep clean",
+          answer: "First visit",
+        };
+      };
+      const syncDeepTip = () => {
+        const tip = deepTip();
+        const choice = document.getElementById("deepTipChoice");
+        const label = choice.querySelector("span");
+        // A different offer needs a fresh yes
+        if (label.textContent !== (tip?.choice || "")) {
+          choice.querySelector("input").checked = false;
+        }
+        label.textContent = tip?.choice || "";
+        choice.hidden = !tip?.choice;
+        document.getElementById("deepTipText").textContent = tip?.text || "";
+        showField("deepTip", Boolean(tip));
+      };
+
       // Show only the questions that fit the answers so far
       const showField = (id, visible) => {
         const field = document.getElementById(id);
@@ -1120,6 +1174,7 @@
         );
         if (isMove) once.checked = true;
         showField("frequencyField", !isMove);
+        syncDeepTip();
 
         const work = isWorkplace();
         const home = checkedInput("homeType")?.value;

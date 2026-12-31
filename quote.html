@@ -255,11 +255,18 @@
                       </label>
                     </div>
                   </div>
+                  <div class="sq-tip" id="deepTip" hidden>
+                    <p id="deepTipText"></p>
+                    <label class="sq-check" id="deepTipChoice">
+                      <input type="checkbox" name="deepClean" value="yes" />
+                      <span></span>
+                    </label>
+                  </div>
                 </div>
 
                 <!-- Step 2 -->
                 <div class="wizard-step" data-step="2" data-title="What are we cleaning?">
-                  <p class="sq-help">A rough count is fine.</p>
+                  <p class="sq-help">Include everything you want cleaned. We price from this.</p>
                   <div class="field sq-q">
                     <p class="sq-label" id="homeTypeLabel">Type of place</p>
                     <small class="field-error" aria-live="polite"></small>
@@ -397,7 +404,7 @@
 
                 <!-- Step 3 -->
                 <div class="wizard-step" data-step="3" data-title="How does it look right now?">
-                  <p class="sq-help">No judgment. It helps us plan enough time.</p>
+                  <p class="sq-help">No judgment. Be as accurate as you can, because we price from this.</p>
                   <div class="field sq-q">
                     <p class="sq-label sq-sr" id="conditionLabel">Condition</p>
                     <small class="field-error" aria-live="polite"></small>
@@ -536,8 +543,8 @@
                   </div>
                   <div class="field">
                     <label for="smartquoteNotes">Anything else we should know?</label>
-                    <textarea id="smartquoteNotes" name="quote_notes" rows="3" placeholder="Parking, allergies, a gift for someone, the room that bothers you most" aria-describedby="smartquoteNotesHint"></textarea>
-                    <small class="sq-hint" id="smartquoteNotesHint">Please don’t include door codes.</small>
+                    <textarea id="smartquoteNotes" name="quote_notes" rows="3" placeholder="Parking, allergies, the room that bothers you most" aria-describedby="smartquoteNotesHint"></textarea>
+                    <small class="sq-hint" id="smartquoteNotesHint">Tell us about pests, mold, smoke or heavy clutter, so there are no surprises. Please don’t include door codes.</small>
                   </div>
                 </div>
 
@@ -608,14 +615,14 @@
                   </details>
                   <details class="sq-more">
                     <summary>How pricing, deposits and photos work</summary>
-                    <p>We send you one flat price based on what you’ve told us here. If the condition is different in person, we’ll agree on any change before extra work starts. We may ask for photos, a short video or a quick 5–10 minute visit before we confirm the price.</p>
+                    <p>We send you one flat price based on what you’ve told us here. If your place is very different in person, you choose: agree to a new price, have us clean what the agreed price covers, or cancel. We never charge more unless you agree first. We may ask for photos, a short video or a quick 5–10 minute visit before we confirm the price.</p>
                     <p>A small deposit secures your booking and is applied to your final invoice. Reschedule or cancel with at least 48 hours’ notice and you get it back in full. With less notice, it’s kept to cover the reserved time. Cash is preferred, and e-transfer is fine too.</p>
                     <p>To protect both you and Dustless Living, we may take limited before-and-after photos or short video clips of cleaned areas. They’re for your visit recap, quality checks, training and sorting out disputes, and never for marketing without your permission. If you’d rather we didn’t take any, tell us before the visit.</p>
                   </details>
                   <div class="field terms-agreement">
                     <label class="sq-check" for="termsAgree">
                       <input type="checkbox" id="termsAgree" name="terms_agree" required />
-                      <span>I agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a></span>
+                      <span>My answers are accurate as far as I know, and I agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a></span>
                     </label>
                     <small class="field-error" id="termsAgreeError" aria-live="polite"></small>
                   </div>

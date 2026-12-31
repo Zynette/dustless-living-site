@@ -6109,6 +6109,26 @@ body.dark #wizardNextBtn {
   font-size: 1rem;
 }
 
+.sq-tip {
+  padding: 1rem 1.1rem;
+  border-radius: 14px;
+  background: var(--sq-pick);
+}
+
+.sq-tip p {
+  margin: 0;
+}
+
+#bookingForm .sq-tip label.sq-check {
+  margin: 0.8rem 0 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+#bookingForm .sq-tip label.sq-check[hidden] {
+  display: none;
+}
+
 .sq-check input {
   flex: none;
   width: 22px;
