@@ -116,6 +116,10 @@ body.dark {
   display: block;
 }
 
+.faq-all {
+  display: none;
+}
+
 html,
 body {
   padding: 0;
@@ -5076,11 +5080,20 @@ body.dark #process {
     margin-top: 1rem;
   }
 
-  #faq .accordion-item:nth-child(n + 5) {
+  /* The home page shows four questions and links to the rest */
+  div#faq .accordion-item:nth-child(n + 5) {
     display: none;
   }
 
-  .footer-column:not(.footer-brand) {
+  .faq-all {
+    display: inline-block;
+    padding: 0.8rem 0;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .footer-column:not(.footer-brand, .footer-company) {
     display: none;
   }
 
