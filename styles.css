@@ -625,19 +625,16 @@ body.dark .header {
   gap: 0.5rem;
 }
 
-.logo-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
+.brand-logo {
   display: block;
-  object-fit: contain;
-  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.12);
+  height: 27px;
+  aspect-ratio: 628.5 / 91.3;
+  color: #0f3a33;
 }
 
-.logo-text {
-  font-family: var(--font-heading);
-  font-weight: 600;
-  letter-spacing: 0.02em;
+body.dark .brand-logo {
+  color: #ffffff;
+  --logo-accent: #bfe3d6;
 }
 
 /* Portal label */
