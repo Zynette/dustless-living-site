@@ -1079,6 +1079,7 @@
             const row = document.createElement("div");
             const term = document.createElement("dt");
             const detail = document.createElement("dd");
+            const action = document.createElement("dd");
             const edit = document.createElement("button");
             term.textContent = label;
             detail.textContent = value;
@@ -1089,7 +1090,9 @@
               isEditing = true;
               goToStep(index);
             });
-            row.append(term, detail, edit);
+            action.className = "sq-edit";
+            action.append(edit);
+            row.append(term, detail, action);
             return row;
           })
         );
