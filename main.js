@@ -51,13 +51,6 @@
     }
   };
 
-  const setBookingOpen = (isOpen) => {
-    body.classList.toggle("booking-open", isOpen);
-    if (!isOpen) {
-      clearHash();
-    }
-  };
-
   function scrollToSection(id, { updateHash = true } = {}) {
     const el = document.getElementById(id);
     if (!el) {
@@ -106,11 +99,6 @@
 
   const handleTargetScroll = (trigger, targetId) => {
     if (!targetId) return;
-    if (targetId === "bookingForm") {
-      setBookingOpen(true);
-    } else {
-      setBookingOpen(false);
-    }
     scrollToSection(targetId, { updateHash: false });
   };
 
@@ -437,97 +425,82 @@
     residential: {
       title: "Residential Cleaning",
       intro:
-        "Weekly, every two weeks, monthly or one time, for homes that are lived in.",
-      subcopy:
-        "We bring the supplies and equipment, including a vacuum and mop.",
+        "A standard clean for homes in good shape: weekly, every two weeks, monthly or one time.",
+      subcopy: "Regular visits from $130. One-time from $165.",
       bullets: [
-        "Beds made and play areas tidied as requested",
-        "Kitchen counters, sink, stovetop and appliance fronts",
+        "Dusting the surfaces we can safely reach",
+        "Kitchen counters, sink, stovetop and the outside of appliances",
         "Toilet, sink, tub or shower, and mirrors",
-        "Dusting, vacuuming and mopping",
+        "Floors vacuumed and mopped",
       ],
-      note: "Have products you prefer? Tell us before the visit.",
-      bestFor: "busy households",
-      typicalTime: "2–4 hrs",
+      note: "We bring our products and cloths. Please have a working vacuum and a clean mop ready, or ask us to bring ours.",
+      bestFor: "homes that need upkeep",
     },
     commercial: {
       title: "Commercial & Studio Care",
       intro:
         "After-hours or early-morning cleaning for small offices, studios and shops.",
       subcopy:
-        "Tell us the type of space, the size and how often you need it.",
+        "We price these after a closer look. Tell us the type of space, the size and how often you need it.",
       bullets: [
-        "Reception, display, and waiting areas reset and polished",
-        "Washrooms cleaned and restocked with your supplies",
-        "Floors, mirrors, and touchpoints cleaned",
-        "Back-of-house areas tidied for a smooth open",
+        "Reception, display and waiting areas",
+        "Washrooms",
+        "Floors, mirrors and the spots people touch most",
       ],
-      note: "Need retail folding or inventory notes? Add them to your visit notes.",
       bestFor: "small teams & studios",
-      typicalTime: "1.5–3 hrs",
     },
     deep: {
       title: "Deep Cleaning Reset",
       intro:
-        "A detailed clean that lifts buildup, polishes fixtures, and reaches what routine visits miss.",
-      subcopy:
-        "We recommend it for your first visit, and each time if you book monthly.",
+        "Everything in a standard clean, plus the buildup and detail regular visits don’t cover.",
+      subcopy: "From $235. We recommend it for your first visit.",
       bullets: [
-        "Stove, hood, backsplash, and kitchen finishes degreased",
-        "Grout, fixtures, glass, and chrome detailed by hand",
-        "Doors, trim, vents, and baseboards wiped clean",
-        "Inside the fridge or oven, quoted separately",
+        "Baseboards and trim we can reach",
+        "Doors, light switches and cabinet fronts",
+        "Extra time on grease, soap scum and other buildup in the kitchen and bathrooms",
+        "Inside the oven, fridge or cabinets, if you add it",
       ],
       note: "Some stains and mineral marks are permanent. We’ll tell you when we think that’s the case.",
-      bestFor: "seasonal deep resets",
-      typicalTime: "3–5 hrs",
+      bestFor: "a first visit or a seasonal clean",
     },
     move: {
       title: "Move-In / Move-Out",
-      intro:
-        "A deep clean of an empty or nearly empty home before the keys change hands.",
-      subcopy:
-        "For renters, landlords and sellers.",
+      intro: "A deep clean of an empty home before the keys change hands.",
+      subcopy: "From $325.",
       bullets: [
-        "Kitchen, bathrooms, baseboards and trim",
-        "Inside cabinets, closets, fridge and oven, if they’re in your quote",
-        "Walls, trim, switches, and vents dusted or spot-cleaned",
-        "Floors vacuumed and mopped",
+        "Everything in a deep clean",
+        "Edges, corners and reachable sills in the empty rooms",
+        "Inside the oven, fridge, cabinets and drawers, if you add them",
       ],
-      note: "Need help with a key handoff? Add it to your notes.",
-      bestFor: "transitions & staging",
-      typicalTime: "4–6 hrs",
+      note: "Please have the home empty and the power and water on.",
+      bestFor: "renters, landlords and sellers",
     },
     airbnb: {
       title: "Airbnb / Short-Term Rental",
-      intro:
-        "Turnovers between guest stays, depending on timing.",
-      subcopy:
-        "For hosts who need the place ready for the next guest.",
+      intro: "Turnovers between guest stays, depending on timing.",
+      subcopy: "We price these after a closer look.",
       bullets: [
         "Kitchen and bathroom cleaned between guests",
-        "Beds made, linens refreshed, and surfaces reset",
+        "Beds made with the linens you leave out",
         "Floors vacuumed and mopped",
-        "A final check before the next arrival",
       ],
       note: "Share check-in windows and host notes so we can plan around them.",
       bestFor: "short-term rentals",
-      typicalTime: "1–2.5 hrs",
     },
     addons: {
       title: "Add-Ons & Specialty Care",
       intro:
-        "Add these to any visit. Each one is listed in your quote.",
-      subcopy:
-        "Tick what you need in the SmartQuote form.",
+        "Add these to any clean. Each has a set price, shown in your estimate.",
+      subcopy: "Please empty appliances, cabinets and drawers first.",
       bullets: [
-        "Steam on grout and tile, where the surface allows it",
-        "Inside the fridge, oven and cabinets",
-        "Fragrance-free products on request",
+        "Inside the oven, fridge or microwave",
+        "Inside cabinets and drawers",
+        "Inside of windows we can reach",
+        "Extra pet hair in one area",
+        "Changing the bedsheets",
       ],
       note: "Don’t see what you need? Ask us in your notes.",
-      bestFor: "targeted refreshes",
-      typicalTime: "0.5–2 hrs per add-on",
+      bestFor: "one or two areas that need more",
     },
   };
 
@@ -551,11 +524,6 @@
         `<p class="modal-meta-line"><span class="modal-meta-label">Best for:</span> ${service.bestFor}</p>`
       );
     }
-    if (service.typicalTime) {
-      metaLines.push(
-        `<p class="modal-meta-line"><span class="modal-meta-label">Typical time:</span> ${service.typicalTime}</p>`
-      );
-    }
     const metaMarkup = metaLines.length
       ? `<div class="modal-meta">${metaLines.join("")}</div>`
       : "";
@@ -567,7 +535,7 @@
       ${service.subcopy ? `<p class="muted">${service.subcopy}</p>` : ""}
       ${bulletsMarkup}
       ${service.note ? `<p class="modal-note">${service.note}</p>` : ""}
-      <a class="btn btn-primary" href="quote.html?service=${key}" data-quote-service="${key}">Get My Free Quote</a>
+      <a class="btn btn-primary" href="quote.html?service=${key}">Get My Instant Estimate</a>
     `;
 
     serviceModal.classList.add("is-visible");
@@ -581,36 +549,6 @@
     serviceModal.setAttribute("aria-hidden", "true");
     document.body.classList.remove("modal-open");
   };
-
-  // "Get My Free Quote" in a service pop-up opens the form with that service
-  // already chosen
-  const quoteChoices = {
-    residential: { serviceType: "Regular cleaning" },
-    commercial: { homeType: "Office", serviceType: "Regular cleaning" },
-    deep: { serviceType: "Deep clean" },
-    move: { serviceType: "Move-in / move-out" },
-    airbnb: { serviceType: "Airbnb" },
-  };
-  const chooseQuoteService = (key) => {
-    if (!Object.hasOwn(quoteChoices, key || "")) return;
-    Object.entries(quoteChoices[key]).forEach(([name, value]) => {
-      const choice = document.querySelector(
-        `#smartquoteForm input[name="${name}"][value="${value}"]`
-      );
-      if (!choice) return;
-      choice.checked = true;
-      choice.dispatchEvent(new Event("change", { bubbles: true }));
-    });
-  };
-  chooseQuoteService(new URLSearchParams(window.location.search).get("service"));
-  serviceModalContent?.addEventListener("click", (event) => {
-    const link = event.target.closest("[data-quote-service]");
-    if (!link || !document.getElementById("smartquoteForm")) return;
-    event.preventDefault();
-    closeServiceModal();
-    chooseQuoteService(link.dataset.quoteService);
-    handleTargetScroll(link, "bookingForm");
-  });
 
   window.openServiceModal = openServiceModal;
   window.closeServiceModal = closeServiceModal;
@@ -854,868 +792,57 @@
   }
 
   // ===============================
-  // 8. SmartQuote wizard
+  // 8. Address suggestions on the quote page
   // ===============================
 
-  const FORM_ENDPOINT = "https://formspree.io/f/xlgdjnzn";
-    const wizardForm = document.getElementById("smartquoteForm");
-    if (wizardForm) {
-      const steps = Array.from(wizardForm.querySelectorAll(".wizard-step"));
-      const progressFill = document.getElementById("wizardProgressFill");
-      const stepLabel = document.getElementById("wizardStepLabel");
-    const stepTitle = document.getElementById("wizardStepTitle");
-    const backBtn = document.getElementById("wizardBackBtn");
-    const nextBtn = document.getElementById("wizardNextBtn");
-    const thankYouCard = document.getElementById("smartquoteThankYou");
-    const summaryTarget = document.getElementById("smartquoteSummary");
-    const errorTarget = document.getElementById("smartquoteError");
-    const contactPreferenceInputs = Array.from(
-      wizardForm.querySelectorAll('input[name="contactPreference"]')
-    );
-    const termsAgree = wizardForm.querySelector("#termsAgree");
-    const termsAgreeError = document.getElementById("termsAgreeError");
-    const privacyConsent = wizardForm.querySelector("#privacyConsent");
-    const privacyConsentError = document.getElementById("privacyConsentError");
-
-    if (steps.length) {
-      const defaultNextLabel =
-        nextBtn?.textContent?.trim() || "Next";
-      let currentStepIndex = -1;
-      let hasSubmitted = false;
-      let isSubmitting = false;
-      let isEditing = false;
-
-      const formatDateValue = (value) => {
-        if (!value) return "";
-        // Without a time, the date is read as UTC and lands a day early here
-        const parsed = new Date(`${value}T00:00`);
-        if (Number.isNaN(parsed.getTime())) {
-          return value;
-        }
-        return parsed.toLocaleDateString(undefined, {
-          month: "short",
-          day: "numeric",
-          year: "numeric",
-        });
-      };
-
-      const setError = (message) => {
-        if (!errorTarget) return;
-        errorTarget.textContent = message || "";
-      };
-
-      const setTermsError = (message) => {
-        if (!termsAgreeError) return;
-        termsAgreeError.textContent = message || "";
-        const field = termsAgreeError.closest(".field");
-        if (field) {
-          field.classList.toggle("has-error", Boolean(message));
-        }
-        if (termsAgree) {
-          termsAgree.setAttribute("aria-invalid", message ? "true" : "false");
-        }
-      };
-
-      const isTermsAccepted = () => !termsAgree || termsAgree.checked;
-
-      const setPrivacyError = (message) => {
-        if (!privacyConsentError) return;
-        privacyConsentError.textContent = message || "";
-        const field = privacyConsentError.closest(".field");
-        if (field) {
-          field.classList.toggle("has-error", Boolean(message));
-        }
-        if (privacyConsent) {
-          privacyConsent.setAttribute("aria-invalid", message ? "true" : "false");
-        }
-      };
-
-      const isPrivacyConsented = () => !privacyConsent || privacyConsent.checked;
-
-      const setSubmittingState = (submitting) => {
-        isSubmitting = submitting;
-        if (nextBtn) {
-          nextBtn.disabled = submitting;
-          if (submitting) {
-            nextBtn.textContent = "Sending...";
-          } else {
-            refreshNavigation();
-          }
-          nextBtn.setAttribute("aria-busy", submitting ? "true" : "false");
-        }
-        if (backBtn) {
-          backBtn.disabled = submitting || currentStepIndex === 0 || hasSubmitted;
-        }
-      };
-
-      const collectSmartQuoteData = () => {
-        const getValue = (name) =>
-          wizardForm.elements[name]?.value?.trim?.() || "";
-        const getChecked = (name) =>
-          wizardForm.querySelector(`input[name="${name}"]:checked`)?.value || "";
-        const isChecked = (name) =>
-          Boolean(wizardForm.querySelector(`input[name="${name}"]:checked`));
-        const getAll = (name) =>
-          Array.from(
-            wizardForm.querySelectorAll(`input[name="${name}"]:checked`)
-          ).map((input) => input.value);
-        const areaScope = getChecked("areaScope");
-        const areas =
-          areaScope === "some"
-            ? [...getAll("commonAreas"), getValue("commonAreaOther")]
-                .filter(Boolean)
-                .join(", ")
-            : areaScope;
-        const urgency = getChecked("urgency");
-
-        return {
-          name: getValue("name"),
-          email: getValue("email"),
-          phone: getValue("phone"),
-          contactPreference: getChecked("contactPreference"),
-          marketingConsent: isChecked("marketing_consent") ? "Yes" : "No",
-          offersOptIn: isChecked("promo_opt_in") ? "Yes" : "No",
-          privacyConsent: privacyConsent
-            ? isChecked("privacy_consent") ? "Yes" : "No"
-            : "",
-          // Read by id: the address search renames this field
-          address: document.getElementById("clientAddress")?.value.trim() || "",
-          homeType: getChecked("homeType"),
-          serviceType: getChecked("serviceType"),
-          frequency: getChecked("frequency"),
-          deepClean: isChecked("deepClean") ? deepTip()?.answer || "" : "",
-          preferredDate:
-            urgency === "On a date"
-              ? formatDateValue(getValue("preferredDate"))
-              : "",
-          urgency: urgency === "On a date" ? "" : urgency,
-          bedrooms: getValue("bedrooms"),
-          fullBaths: getValue("fullBaths"),
-          halfBaths: getValue("halfBaths"),
-          commonAreas: areas,
-          conditionLevel: getChecked("conditionLevel"),
-          condition:
-            wizardForm
-              .querySelector('input[name="conditionLevel"]:checked')
-              ?.closest("label")
-              .querySelector("strong").textContent || "",
-          extras: getAll("extras").join(", "),
-          hasPets: getChecked("hasPets"),
-          petCount: getChecked("hasPets") === "yes" ? getValue("petCount") : "",
-          petType: getChecked("hasPets") === "yes" ? getValue("petType") : "",
-          referral_code: getValue("referral_code"),
-          quote_notes: getValue("quote_notes"),
-        };
-      };
-
-      const buildSummaryMessage = (data) => {
-        const lines = [
-          `Name: ${data.name}`,
-          `Email: ${data.email}`,
-          `Phone: ${data.phone}`,
-          `Contact preference: ${data.contactPreference}`,
-          `Photo marketing consent: ${data.marketingConsent}`,
-          `Offers by email/SMS: ${data.offersOptIn}`,
-          `Privacy consent: ${data.privacyConsent}`,
-          `Address: ${data.address}`,
-          `Space type: ${data.homeType}`,
-          `Service type: ${data.serviceType}`,
-          `How often: ${data.frequency}`,
-          `Deep clean: ${data.deepClean}`,
-          `Preferred date: ${data.preferredDate}`,
-          `Urgency: ${data.urgency}`,
-          `Bedrooms: ${data.bedrooms}`,
-          `Full bathrooms: ${data.fullBaths}`,
-          `Half bathrooms: ${data.halfBaths}`,
-          `Common areas: ${data.commonAreas}`,
-          `Condition level: ${data.conditionLevel}`,
-          `Condition: ${data.condition}`,
-          `Extras: ${data.extras}`,
-          `Pets on site: ${data.hasPets}`,
-          `How many pets: ${data.petCount}`,
-          `Type of pets: ${data.petType}`,
-          `Referral code: ${data.referral_code}`,
-          `Notes: ${data.quote_notes}`,
-          
-        ];
-
-        return lines.filter((line) => !line.endsWith(": ")).join("\n");
-      };
-
-      const updateSummary = () => {
-        if (!summaryTarget) return;
-        const data = collectSmartQuoteData();
-        const count = (value, one, many) =>
-          Number(value) ? `${Number(value)} ${Number(value) === 1 ? one : many}` : "";
-        const join = (parts) => parts.filter(Boolean).join(" · ");
-        const pets =
-          data.hasPets === "yes"
-            ? `${count(data.petCount, "pet", "pets") || "Pets"}${
-                data.petType ? ` (${data.petType})` : ""
-              }`
-            : "No pets";
-        const rows = [
-          [
-            "Clean",
-            join([
-              data.serviceType,
-              data.frequency,
-              data.deepClean ? `Deep clean: ${data.deepClean.toLowerCase()}` : "",
-            ]),
-          ],
-          [
-            "Place",
-            join([
-              checkedLabel("homeType"),
-              count(data.bedrooms, bedroomWord(), `${bedroomWord()}s`),
-              count(data.fullBaths, "bathroom", "bathrooms"),
-              count(data.halfBaths, "half bathroom", "half bathrooms"),
-              data.commonAreas === "Whole home" ? "" : data.commonAreas,
-            ]),
-          ],
-          ["Condition", join([data.condition, pets])],
-          [
-            "Timing and extras",
-            join([
-              data.preferredDate || checkedLabel("urgency"),
-              data.extras,
-              data.quote_notes ? `“${data.quote_notes}”` : "",
-            ]) || "Nothing added",
-          ],
-        ];
-        summaryTarget.replaceChildren(
-          ...rows.map(([label, value], index) => {
-            const row = document.createElement("div");
-            const term = document.createElement("dt");
-            const detail = document.createElement("dd");
-            const action = document.createElement("dd");
-            const edit = document.createElement("button");
-            term.textContent = label;
-            detail.textContent = value;
-            edit.type = "button";
-            edit.textContent = "Edit";
-            edit.setAttribute("aria-label", `Edit ${label.toLowerCase()}`);
-            edit.addEventListener("click", () => {
-              isEditing = true;
-              goToStep(index);
-            });
-            action.className = "sq-edit";
-            action.append(edit);
-            row.append(term, detail, action);
-            return row;
-          })
+  // Address suggestions and a small map. The field still works as plain
+  // text if this can't load.
+  const addressInput = document.getElementById("clientAddress");
+  const addressMap = document.getElementById("addressMap");
+  if (addressInput && addressMap) {
+    const hideAddressMap = () => {
+      addressMap.hidden = true;
+      addressMap.replaceChildren();
+    };
+    const setUpAddress = async () => {
+      try {
+        await loadScript(
+          "https://api.mapbox.com/search-js/v1.6.0/web.js"
         );
-      };
-
-      const checkedInput = (name) =>
-        wizardForm.querySelector(`input[name="${name}"]:checked`);
-      const checkedLabel = (name) =>
-        checkedInput(name)?.closest("label").textContent.trim() || "";
-      const isWorkplace = () =>
-        ["Office", "Small business"].includes(checkedInput("homeType")?.value);
-      const bedroomWord = () => (isWorkplace() ? "room" : "bedroom");
-
-      // Suggest a deep clean for a first visit, and for every monthly visit
-      const deepTip = () => {
-        const service = checkedInput("serviceType")?.value;
-        const often = checkedInput("frequency")?.value;
-        const keepsUp = ["Weekly", "Every two weeks"].includes(often);
-        if (service === "Deep clean" && keepsUp) {
-          return {
-            text: "Good plan. The first visit is the deep clean, then regular visits keep it up.",
-          };
-        }
-        if (service !== "Regular cleaning" || !often) return null;
-        if (often === "Monthly") {
-          return {
-            text: "More builds up over a month, so we recommend a deep clean each time. It takes longer than a regular clean and costs more.",
-            choice: "Make each visit a deep clean",
-            answer: "Every visit",
-          };
-        }
-        if (often === "One time") {
-          return {
-            text: "First clean with us? We recommend a deep clean, which gets into built-up grease, soap scum and dust. It takes longer than a regular clean and costs more.",
-            choice: "Make it a deep clean",
-            answer: "This visit",
-          };
-        }
-        return {
-          text: "First clean with us? We recommend starting with a deep clean, so regular visits can keep it up. The first visit takes longer and costs more.",
-          choice: "Start with a deep clean",
-          answer: "First visit",
-        };
-      };
-      const syncDeepTip = () => {
-        const tip = deepTip();
-        const choice = document.getElementById("deepTipChoice");
-        const label = choice.querySelector("span");
-        // A different offer needs a fresh yes
-        if (label.textContent !== (tip?.choice || "")) {
-          choice.querySelector("input").checked = false;
-        }
-        label.textContent = tip?.choice || "";
-        choice.hidden = !tip?.choice;
-        document.getElementById("deepTipText").textContent = tip?.text || "";
-        showField("deepTip", Boolean(tip));
-      };
-
-      // Show only the questions that fit the answers so far
-      const showField = (id, visible) => {
-        const field = document.getElementById(id);
-        if (field) field.hidden = !visible;
-      };
-      const syncQuestions = () => {
-        // An empty home is cleaned once, so there's no "how often"
-        const isMove =
-          checkedInput("serviceType")?.value === "Move-in / move-out";
-        const once = wizardForm.querySelector(
-          'input[name="frequency"][value="One time"]'
-        );
-        if (isMove) once.checked = true;
-        showField("frequencyField", !isMove);
-        syncDeepTip();
-
-        const work = isWorkplace();
-        const home = checkedInput("homeType")?.value;
-        const hasBasement = ["Townhouse", "Detached", "Bungalow"].includes(home);
-        document.getElementById("bedroomLabel").textContent = work
-          ? "Rooms"
-          : "Bedrooms";
-        showField("basementChoice", hasBasement);
-        if (!hasBasement && checkedInput("areaScope")?.value.includes("basement")) {
-          wizardForm.querySelector('input[name="areaScope"]').checked = true;
-        }
-        showField("areasField", checkedInput("areaScope")?.value === "some");
-        wizardForm.querySelectorAll("[data-place]").forEach((chip) => {
-          chip.hidden = (chip.dataset.place === "work") !== work;
-          if (chip.hidden) chip.querySelector("input").checked = false;
+        const collection = window.mapboxsearch.autofill({
+          accessToken: MAPBOX_TOKEN,
+          options: {
+            country: "ca",
+            language: "en",
+            proximity: [-79.87, 43.24],
+          },
         });
-
-        showField("petDetails", checkedInput("hasPets")?.value === "yes");
-
-        const onDate = checkedInput("urgency")?.value === "On a date";
-        showField("dateField", onDate);
-        wizardForm.elements.preferredDate.required = onDate;
-
-        const reply = checkedInput("contactPreference")?.value;
-        showField("phoneOptional", reply === "Email");
-        showField("emailOptional", reply === "Text" || reply === "Phone");
-      };
-      wizardForm.addEventListener("change", (event) => {
-        syncQuestions();
-        // Clear the message once the question is answered
-        const field = event.target.closest(".field");
-        if (field?.classList.contains("has-error") && event.target.checked) {
-          field.classList.remove("has-error");
-          field.querySelector(".field-error").textContent = "";
-        }
-      });
-
-      // Plus and minus buttons for the room counts
-      const syncCounters = () => {
-        wizardForm.querySelectorAll("[data-count-for]").forEach((button) => {
-          const input = document.getElementById(button.dataset.countFor);
-          const next = Number(input.value) + Number(button.dataset.by);
-          button.disabled = next < Number(input.min) || next > Number(input.max);
-        });
-      };
-      wizardForm.addEventListener("click", (event) => {
-        const button = event.target.closest("[data-count-for]");
-        if (!button) return;
-        const input = document.getElementById(button.dataset.countFor);
-        const next = Number(input.value) + Number(button.dataset.by);
-        input.value = Math.min(Math.max(next, input.min), input.max);
-        syncCounters();
-      });
-      wizardForm.addEventListener("input", syncCounters);
-
-      const now = new Date();
-      wizardForm.elements.preferredDate.min = [
-        now.getFullYear(),
-        String(now.getMonth() + 1).padStart(2, "0"),
-        String(now.getDate()).padStart(2, "0"),
-      ].join("-");
-      syncQuestions();
-      syncCounters();
-
-      // Address suggestions and a small map. The field still works as plain
-      // text if this can't load.
-      const addressInput = document.getElementById("clientAddress");
-      const addressMap = document.getElementById("addressMap");
-      if (addressInput && addressMap) {
-        const hideAddressMap = () => {
-          addressMap.hidden = true;
-          addressMap.replaceChildren();
-        };
-        const setUpAddress = async () => {
-          try {
-            await loadScript(
-              "https://api.mapbox.com/search-js/v1.6.0/web.js"
-            );
-            const collection = window.mapboxsearch.autofill({
-              accessToken: MAPBOX_TOKEN,
-              options: {
-                country: "ca",
-                language: "en",
-                proximity: [-79.87, 43.24],
-              },
-            });
-            collection.addEventListener("retrieve", (event) => {
-              const feature = event.detail?.features?.[0];
-              if (!feature) return;
-              const address = feature.properties?.full_address;
-              // The library fills in the street first, so set the full address after it
-              if (address) {
-                setTimeout(() => {
-                  addressInput.value = address;
-                }, 0);
-              }
-              const map = new window.mapboxsearch.MapboxAddressMinimap();
-              map.accessToken = MAPBOX_TOKEN;
-              map.satelliteToggle = true;
-              // The map has to be on the page before it gets the address
-              addressMap.hidden = false;
-              addressMap.replaceChildren(map);
-              map.feature = feature;
-            });
-          } catch (err) {
-            console.warn("Address suggestions are not available:", err);
+        collection.addEventListener("retrieve", (event) => {
+          const feature = event.detail?.features?.[0];
+          if (!feature) return;
+          const address = feature.properties?.full_address;
+          // The library fills in the street first, so set the full address after it
+          if (address) {
+            setTimeout(() => {
+              addressInput.value = address;
+            }, 0);
           }
-        };
-        addressInput.addEventListener("focus", setUpAddress, { once: true });
-        addressInput.addEventListener("input", (event) => {
-          if (event.isTrusted) hideAddressMap();
+          const map = new window.mapboxsearch.MapboxAddressMinimap();
+          map.accessToken = MAPBOX_TOKEN;
+          map.satelliteToggle = true;
+          // The map has to be on the page before it gets the address
+          addressMap.hidden = false;
+          addressMap.replaceChildren(map);
+          map.feature = feature;
         });
+      } catch (err) {
+        console.warn("Address suggestions are not available:", err);
       }
-
-      if (termsAgree) {
-        termsAgree.addEventListener("change", () => {
-          setTermsError("");
-          refreshNavigation();
-        });
-      }
-
-      if (privacyConsent) {
-        privacyConsent.addEventListener("change", () => {
-          setPrivacyError("");
-          refreshNavigation();
-        });
-      }
-
-      const updateProgress = (index) => {
-        if (!progressFill) return;
-        const ratio = (index + 1) / steps.length;
-        progressFill.style.width = `${(ratio * 100).toFixed(2)}%`;
-      };
-
-      const refreshNavigation = () => {
-        if (backBtn) {
-          backBtn.hidden = currentStepIndex === 0;
-          backBtn.disabled = currentStepIndex === 0 || hasSubmitted;
-        }
-        if (nextBtn) {
-          if (currentStepIndex === steps.length - 1) {
-            nextBtn.textContent = "Send my request";
-            nextBtn.disabled = hasSubmitted || isSubmitting;
-          } else {
-            nextBtn.textContent = isEditing ? "Done" : defaultNextLabel;
-            nextBtn.disabled = hasSubmitted || isSubmitting;
-          }
-        }
-      };
-
-      const goToStep = (targetIndex) => {
-        const nextIndex = Math.min(
-          Math.max(targetIndex, 0),
-          steps.length - 1
-        );
-        if (nextIndex === currentStepIndex) return;
-        const isFirstRender = currentStepIndex === -1;
-        currentStepIndex = nextIndex;
-        if (nextIndex === steps.length - 1) isEditing = false;
-        setTermsError("");
-        steps.forEach((step, idx) =>
-          step.classList.toggle("active", idx === currentStepIndex)
-        );
-        if (stepLabel) {
-          stepLabel.textContent = `Step ${currentStepIndex + 1} of ${steps.length}`;
-        }
-        if (stepTitle) {
-          stepTitle.textContent =
-            steps[currentStepIndex].dataset.title ||
-            steps[currentStepIndex].querySelector("h3")?.textContent ||
-            "";
-        }
-        const card = wizardForm.closest(".smartquote-card");
-        if (!isFirstRender && card && card.getBoundingClientRect().top < 0) {
-          card.scrollIntoView({ block: "start" });
-        }
-        // Start each step at its question, for screen readers too
-        if (!isFirstRender) stepTitle?.focus({ preventScroll: true });
-        updateProgress(currentStepIndex);
-        refreshNavigation();
-        if (currentStepIndex === steps.length - 1) {
-          updateSummary();
-          document.getElementById("answersBlock").open =
-            window.matchMedia("(min-width: 769px)").matches;
-        }
-      };
-
-      const validateCurrentStep = () => {
-        const activeStep = steps[currentStepIndex];
-        if (!activeStep) return true;
-        
-        // Check all required fields in the active step
-        const requiredFields = activeStep.querySelectorAll("[required]");
-        for (const field of requiredFields) {
-          // Skip terms and privacy checkboxes as they're handled below
-          if (field.id === "termsAgree" || field.id === "privacyConsent") continue;
-          
-          // Get the field container
-          const fieldContainer = field.closest(".field");
-          if (!fieldContainer) continue;
-          
-          const errorEl = fieldContainer.querySelector(".field-error");
-          let isValid = true;
-          let errorMsg = "";
-          
-          if (field.type === "radio") {
-            // Choice validation
-            if (!activeStep.querySelector(`input[name="${field.name}"]:checked`)) {
-              isValid = false;
-              errorMsg = "Please choose one.";
-            }
-          } else if (field.type === "checkbox") {
-            // Checkbox validation
-            if (!field.checked) {
-              isValid = false;
-              errorMsg = "This field is required.";
-            }
-          } else if (field.type === "email") {
-            // Email validation
-            if (!field.value.trim()) {
-              isValid = false;
-              errorMsg = "Email is required.";
-            } else if (!field.validity.valid) {
-              isValid = false;
-              errorMsg = "Please enter a valid email address.";
-            }
-          } else if (field.type === "tel") {
-            // Phone validation
-            if (!field.value.trim()) {
-              isValid = false;
-              errorMsg = "Phone number is required.";
-            }
-          } else if (field.tagName === "SELECT") {
-            // Select validation
-            if (!field.value) {
-              isValid = false;
-              errorMsg = "Please select an option.";
-            }
-          } else if (field.tagName === "TEXTAREA") {
-            // Textarea validation
-            if (!field.value.trim()) {
-              isValid = false;
-              errorMsg = "This field is required.";
-            }
-          } else {
-            // Text input validation
-            if (!field.value.trim()) {
-              isValid = false;
-              errorMsg = "This field is required.";
-            }
-          }
-          
-          if (!isValid) {
-            fieldContainer.classList.add("has-error");
-            if (errorEl) {
-              errorEl.textContent = errorMsg;
-            }
-            field.focus();
-            // Bring the question and its message into view, not just the choice
-            if (field.type === "radio") {
-              fieldContainer.scrollIntoView({ block: "start" });
-            }
-            return false;
-          } else {
-            fieldContainer.classList.remove("has-error");
-            if (errorEl) {
-              errorEl.textContent = "";
-            }
-          }
-        }
-        
-        const areasField = document.getElementById("areasField");
-        if (activeStep.contains(areasField) && !areasField.hidden) {
-          const hasArea = Boolean(
-            areasField.querySelector("input:checked") ||
-              wizardForm.elements.commonAreaOther.value.trim()
-          );
-          areasField.classList.toggle("has-error", !hasArea);
-          areasField.querySelector(".field-error").textContent = hasArea
-            ? ""
-            : "Please choose at least one area.";
-          if (!hasArea) {
-            areasField.querySelector("label:not([hidden]) input").focus();
-            return false;
-          }
-        }
-
-        // Check contact preference if in this step
-        const contactPrefField = activeStep.querySelector(
-          "[data-contact-preference]"
-        );
-        if (contactPrefField) {
-          const contactChecks = Array.from(
-            contactPrefField.querySelectorAll(
-              'input[name="contactPreference"]'
-            )
-          );
-          const hasPreference = contactChecks.some((input) => input.checked);
-          const errorEl = contactPrefField.querySelector(".field-error");
-          if (!hasPreference) {
-            contactPrefField.classList.add("has-error");
-            if (errorEl) {
-              errorEl.textContent = "Please choose how you’d like us to reply.";
-            }
-            contactChecks[0]?.focus();
-            contactPrefField.scrollIntoView({ block: "start" });
-            return false;
-          }
-          contactPrefField.classList.remove("has-error");
-          if (errorEl) errorEl.textContent = "";
-        }
-
-        // A phone number or an email is enough, as long as we can reply their way
-        const phoneInput = wizardForm.elements.phone;
-        const emailInput = wizardForm.elements.email;
-        if (activeStep.contains(phoneInput)) {
-          const prefers = (value) =>
-            contactPreferenceInputs.some(
-              (input) => input.value === value && input.checked
-            );
-          const hasPhone = Boolean(phoneInput.value.trim());
-          const hasEmail = Boolean(emailInput.value.trim());
-          let phoneError = "";
-          let emailError = "";
-          if (!hasPhone && !hasEmail) {
-            phoneError = "Please leave a phone number or an email.";
-          } else if (!hasPhone && (prefers("Text") || prefers("Phone"))) {
-            phoneError = "Please add your phone number so we can reach you.";
-          } else if (hasPhone && phoneInput.value.replace(/\D/g, "").length < 10) {
-            phoneError = "Please enter your full phone number with the area code.";
-          } else if (!hasEmail && prefers("Email")) {
-            emailError = "Please add your email so we can reply there.";
-          } else if (hasEmail && !emailInput.validity.valid) {
-            emailError = "Please enter a valid email address.";
-          }
-          [
-            [phoneInput, phoneError],
-            [emailInput, emailError],
-          ].forEach(([input, message]) => {
-            const field = input.closest(".field");
-            field.classList.toggle("has-error", Boolean(message));
-            field.querySelector(".field-error").textContent = message;
-          });
-          if (phoneError || emailError) {
-            (phoneError ? phoneInput : emailInput).focus();
-            return false;
-          }
-        }
-
-        // Check Terms
-        if (activeStep.contains(termsAgree) && !isTermsAccepted()) {
-          setTermsError("Please agree to the Terms & Conditions to continue.");
-          termsAgree?.focus();
-          return false;
-        }
-        setTermsError("");
-        
-        // Check Privacy Consent
-        if (activeStep.contains(privacyConsent) && !isPrivacyConsented()) {
-          setPrivacyError("Please consent to the Privacy Policy to continue.");
-          privacyConsent?.focus();
-          return false;
-        }
-        setPrivacyError("");
-
-        // Anything else the browser would reject, such as a number out of range
-        const invalidField = activeStep.querySelector(
-          "input:invalid, select:invalid, textarea:invalid"
-        );
-        if (invalidField) {
-          invalidField.reportValidity();
-          return false;
-        }
-
-        return true;
-      };
-
-      const handleBack = () => {
-        if (currentStepIndex === 0 || hasSubmitted) return;
-        goToStep(currentStepIndex - 1);
-      };
-
-      const handleFormSubmit = () => {
-        const submit = async () => {
-          if (hasSubmitted || isSubmitting) return;
-          if (!isTermsAccepted()) {
-            setTermsError("Please agree to the Terms & Conditions to continue.");
-            return;
-          }
-          if (!isPrivacyConsented()) {
-            setPrivacyError("Please consent to the Privacy Policy to continue.");
-            return;
-          }
-          if (!wizardForm.checkValidity()) {
-            const invalidStep = steps.findIndex((step) =>
-              step.querySelector(
-                "input:invalid, select:invalid, textarea:invalid"
-              )
-            );
-            if (invalidStep >= 0) goToStep(invalidStep);
-            validateCurrentStep();
-            return;
-          }
-          const emailInput = wizardForm.elements.email;
-          if (emailInput && !emailInput.checkValidity()) {
-            emailInput.reportValidity();
-            emailInput.focus();
-            return;
-          }
-          if (wizardForm.elements._gotcha?.value) {
-            return;
-          }
-
-          setError("");
-          setSubmittingState(true);
-
-          const submitPayload = async (formData) => {
-            const response = await fetch(FORM_ENDPOINT, {
-              method: "POST",
-              headers: {
-                Accept: "application/json",
-              },
-              body: formData,
-            });
-            if (response.ok) {
-              return { ok: true, status: response.status };
-            }
-            let message = "";
-            try {
-              const data = await response.json();
-              if (Array.isArray(data?.errors)) {
-                message = data.errors.map((item) => item.message).join(" ");
-              }
-            } catch {
-              try {
-                message = await response.text();
-              } catch {
-                /* ignore */
-              }
-            }
-            return { ok: false, message, status: response.status };
-          };
-
-          try {
-            const data = collectSmartQuoteData();
-            const summaryMessage = buildSummaryMessage(data);
-            const formData = new FormData();
-            Object.entries(data).forEach(([key, value]) => {
-              if (key === "email" && !value) return;
-              formData.append(key, value);
-            });
-            if (data.email) formData.append("_replyto", data.email);
-            formData.append("summary_message", summaryMessage);
-            formData.append("message", summaryMessage);
-
-            const result = await submitPayload(formData);
-            if (!result.ok) {
-              const fallbackMessage = result.message?.trim();
-              if (result.status === 403) {
-                throw new Error(
-                  "Formspree blocked the request (403). Verify this form allows your domain or that you are testing from the live site."
-                );
-              }
-              if (!fallbackMessage) {
-                throw new Error("submit_failed");
-              }
-              throw new Error(fallbackMessage);
-            }
-
-            hasSubmitted = true;
-            wizardForm.reset();
-            goToStep(0);
-            wizardForm.hidden = true;
-            wizardForm.setAttribute("aria-hidden", "true");
-            if (thankYouCard) {
-              thankYouCard.removeAttribute("hidden");
-              thankYouCard
-                .closest(".smartquote-card")
-                ?.querySelector(".wizard-progress")
-                ?.setAttribute("hidden", "");
-              (
-                thankYouCard.closest(".smartquote-card") || thankYouCard
-              ).scrollIntoView({ block: "start" });
-              document
-                .getElementById("smartquoteThanksTitle")
-                ?.focus({ preventScroll: true });
-            }
-          } catch (err) {
-            console.warn("SmartQuote was not sent:", err);
-            setError(
-              "Your request was not sent. Your answers are still here, so please try again, or text 289-698-9281."
-            );
-          } finally {
-            setSubmittingState(false);
-          }
-        };
-
-        submit();
-      };
-
-      const handleNext = async () => {
-        if (hasSubmitted) return;
-        if (!validateCurrentStep()) return;
-        if (currentStepIndex === steps.length - 1) {
-          if (!isTermsAccepted()) {
-            setTermsError("Please agree to the Terms & Conditions to continue.");
-            return;
-          }
-          if (!isPrivacyConsented()) {
-            setPrivacyError("Please consent to the Privacy Policy to continue.");
-            return;
-          }
-          await handleFormSubmit();
-          return;
-        }
-        // After an edit, go straight back to the last step
-        goToStep(isEditing ? steps.length - 1 : currentStepIndex + 1);
-      };
-
-      goToStep(0);
-      wizardForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-        if (currentStepIndex === steps.length - 1) {
-          handleFormSubmit();
-        } else {
-          handleNext();
-        }
-      });
-      if (backBtn) {
-        backBtn.addEventListener("click", (event) => {
-          event.preventDefault();
-          handleBack();
-        });
-      }
-      if (nextBtn) {
-        nextBtn.addEventListener("click", (event) => {
-          event.preventDefault();
-          handleNext();
-        });
-      }
-    }
+    };
+    addressInput.addEventListener("focus", setUpAddress, { once: true });
+    addressInput.addEventListener("input", (event) => {
+      if (event.isTrusted) hideAddressMap();
+    });
   }
 
   // ===============================

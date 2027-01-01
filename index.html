@@ -4,14 +4,14 @@
     <!-- Basic Meta -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dustless Living | House Cleaning in Hamilton, Ontario</title>
+    <title>Dustless Living | House Cleaning in Hamilton and Burlington, Ontario</title>
     <meta
       name="description"
-      content="Regular, deep and move-in or move-out cleaning on Hamilton Mountain and across Hamilton. One flat price, confirmed in writing before you book."
+      content="Regular, deep and move-in or move-out cleaning in Hamilton and Burlington, from $130 a visit. See your flat price in about a minute, then we confirm it in writing."
     />
     <meta
       name="keywords"
-      content="Hamilton cleaning service, Burlington cleaning service, house cleaning Hamilton, house cleaning Burlington, residential cleaning Hamilton, residential cleaning Burlington, deep cleaning Hamilton, deep cleaning Burlington, move out cleaning Hamilton, move in cleaning Burlington, office cleaning Hamilton, office cleaning Burlington, studio cleaning Hamilton, studio cleaning Burlington, Airbnb cleaning Hamilton, Airbnb cleaning Burlington, short-term rental cleaning Hamilton, rental turnover cleaning Burlington, commercial cleaning Hamilton, commercial cleaning Burlington, janitorial cleaning Hamilton, cleaning company Hamilton, cleaning company Burlington, steam cleaning Hamilton, Dustless Living"
+      content="Hamilton cleaning service, Burlington cleaning service, house cleaning Hamilton, house cleaning Burlington, residential cleaning Hamilton, residential cleaning Burlington, deep cleaning Hamilton, deep cleaning Burlington, move out cleaning Hamilton, move in cleaning Burlington, office cleaning Hamilton, office cleaning Burlington, studio cleaning Hamilton, studio cleaning Burlington, Airbnb cleaning Hamilton, Airbnb cleaning Burlington, short-term rental cleaning Hamilton, rental turnover cleaning Burlington, commercial cleaning Hamilton, commercial cleaning Burlington, janitorial cleaning Hamilton, cleaning company Hamilton, cleaning company Burlington, Dustless Living"
     />
     <meta name="author" content="Dustless Living" />
     <link rel="canonical" href="https://dustless-living-site.vercel.app/" />
@@ -19,11 +19,11 @@
     <!-- Open Graph -->
     <meta
       property="og:title"
-      content="Dustless Living | House Cleaning in Hamilton, Ontario"
+      content="Dustless Living | House Cleaning in Hamilton and Burlington, Ontario"
     />
     <meta
       property="og:description"
-      content="Regular, deep and move-in or move-out cleaning on Hamilton Mountain and across Hamilton. One flat price, confirmed in writing before you book."
+      content="Regular, deep and move-in or move-out cleaning in Hamilton and Burlington, from $130 a visit. See your flat price in about a minute, then we confirm it in writing."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://dustless-living-site.vercel.app/" />
@@ -61,6 +61,7 @@
         "legalName": "Dustless Living Cleaning Services",
         "logo": "https://dustless-living-site.vercel.app/images/icon-512.png",
         "telephone": "+1-289-698-9281",
+        "priceRange": "From $130 CAD per visit",
         "openingHoursSpecification": {
           "@type": "OpeningHoursSpecification",
           "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
@@ -102,9 +103,9 @@
         ],
         "url": "https://dustless-living-site.vercel.app/",
         "potentialAction": {
-          "@type": "ReserveAction",
+          "@type": "QuoteAction",
           "target": "https://dustless-living-site.vercel.app/quote.html",
-          "name": "Get a free cleaning quote"
+          "name": "Get an instant cleaning estimate"
         }
       }
     </script>
@@ -128,8 +129,8 @@
           <a href="#serviceArea" class="nav-link">Contact</a>
         </nav>
         <div class="header-actions">
-          <a class="btn btn-primary nav-cta" href="#bookingForm">
-            Get My Free Quote
+          <a class="btn btn-primary nav-cta" href="quote.html">
+            Get My Instant Estimate
           </a>
           <div class="header-icons">
             <button
@@ -202,7 +203,7 @@
           <a href="faq.html" class="nav-link">FAQ</a>
           <a href="#serviceArea" class="nav-link">Contact</a>
         </div>
-        <a class="btn btn-primary btn-full" href="#bookingForm">Get My Free Quote</a>
+        <a class="btn btn-primary btn-full" href="quote.html">Get My Instant Estimate</a>
         <a class="btn btn-outline btn-full" href="tel:+12896989281">
           Call or text 289-698-9281
         </a>
@@ -239,28 +240,78 @@
           <div class="container hero-inner">
             <div class="hero-copy">
               <div class="hero-text">
-                <p class="eyebrow">Hamilton Mountain &amp; nearby neighbourhoods</p>
+                <p class="eyebrow">Hamilton &amp; Burlington</p>
                 <h1>
                   A clean home, <br />
                   planned around you
                 </h1>
                 <div class="hero-trust-line">
                   <span>One flat price in writing</span>
-                  <span>We bring supplies and equipment</span>
+                  <span>See your estimate in about a minute</span>
                   <span>Weekly, every two weeks or one time</span>
                 </div>
               </div>
               <div class="hero-actions">
                 <a
                   class="btn btn-primary"
-                  href="#bookingForm"
+                  href="quote.html"
                 >
-                  Get My Free Quote
+                  Get My Instant Estimate
                 </a>
                 <a class="btn btn-outline" href="#services">
                   View Services →
                 </a>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Starting prices -->
+        <section
+          id="booking"
+          class="section section--card price-section"
+          data-reveal
+        >
+          <div class="container price-layout">
+            <div class="price-intro">
+              <p class="eyebrow">Dustless Living SmartQuote™</p>
+              <h2>What a clean costs</h2>
+              <p>
+                You get one flat price, never an hourly rate. It depends on the size of your home and what you’d like done.
+              </p>
+              <a class="btn btn-primary" href="quote.html">Get My Instant Estimate</a>
+              <p class="price-assure">No account required. No phone call necessary.</p>
+            </div>
+            <div>
+              <ul class="price-list">
+                <li>
+                  <a href="quote.html?service=regular">
+                    <span><strong>Recurring cleaning</strong><small>Weekly, every two weeks or monthly</small></span>
+                    <em>from $130</em>
+                  </a>
+                </li>
+                <li>
+                  <a href="quote.html?service=once">
+                    <span><strong>One-time cleaning</strong><small>A standard clean when you need it</small></span>
+                    <em>from $165</em>
+                  </a>
+                </li>
+                <li>
+                  <a href="quote.html?service=deep">
+                    <span><strong>Deep cleaning</strong><small>For a first visit, or when grime has built up</small></span>
+                    <em>from $235</em>
+                  </a>
+                </li>
+                <li>
+                  <a href="quote.html?service=move">
+                    <span><strong>Move-in/move-out cleaning</strong><small>For an empty home</small></span>
+                    <em>from $325</em>
+                  </a>
+                </li>
+              </ul>
+              <p class="price-fine">
+                Canadian dollars, per visit, before any applicable tax. Travel, extras and equipment you’d like us to bring are listed in your estimate. We confirm the final price in writing before you book.
+              </p>
             </div>
           </div>
         </section>
@@ -288,7 +339,7 @@
                 We look after the quote, the cleaning and the final check, so what you tell us doesn’t get lost along the way.
               </p>
               <p class="meet-method">
-                We bring standard cleaning products and equipment, including a vacuum and mop.
+                We bring our cleaning products, cloths and small tools. To limit equipment shared between homes, please have a working vacuum and a clean mop ready. If you need us to bring either, we can add it to your quote.
               </p>
               <p class="meet-method">
                 Bigger jobs may take more than one person. We’ll tell you ahead of time who’s coming.
@@ -307,9 +358,7 @@
                 <li>You get a short recap with photos after every visit.</li>
               </ul>
               <div class="meet-actions">
-                <button class="btn btn-primary" data-scroll-target="bookingForm">
-                  Request a Quote
-                </button>
+                <a class="btn btn-primary" href="quote.html">Get My Instant Estimate</a>
                 <button class="link-btn" data-scroll-target="services">
                   Explore Services
                 </button>
@@ -345,7 +394,7 @@
                   alt="Residential cleaning refresh"
                 />
                 <h3>Residential Cleaning</h3>
-                <p class="card-lede">Weekly or every two weeks, for homes that are lived in.</p>
+                <p class="card-lede">Weekly, every two weeks, monthly or one time.</p>
                 <button
                   class="link-btn"
                   onclick="openServiceModal('residential')"
@@ -374,7 +423,7 @@
                   alt="Move-in or move-out prep"
                 />
                 <h3>Move-In / Move-Out</h3>
-                <p class="card-lede">For an empty or nearly empty home.</p>
+                <p class="card-lede">For an empty home, before or after the keys change hands.</p>
                 <button class="link-btn" onclick="openServiceModal('move')">
                   Read details
                 </button>
@@ -464,19 +513,18 @@
                 <div class="timeline-icon">
                   <span>02</span>
                 </div>
-                <h3>Prep &amp; Declutter</h3>
+                <h3>Getting Set Up</h3>
                 <p>
-                  Surfaces cleared and trouble spots pre-treated for focused
-                  work.
+                  We set out our products and treat trouble spots first, so they have time to soak.
                 </p>
               </article>
               <article class="timeline-step glass">
                 <div class="timeline-icon">
                   <span>03</span>
                 </div>
-                <h3>Deep Clean Focus Zones</h3>
+                <h3>Kitchen &amp; Bathrooms First</h3>
                 <p>
-                  Kitchens and bathrooms get the most time, plus any areas you asked us to focus on.
+                  They get the most time, plus any areas you asked us to focus on.
                 </p>
               </article>
               <article class="timeline-step glass">
@@ -508,772 +556,6 @@
             <div id="serviceModalContent"></div>
           </div>
         </div>
-
-        <!-- Terms & Conditions Modal -->
-        <div class="terms-modal-backdrop" id="termsModal" aria-hidden="true">
-          <div
-            class="terms-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="termsModalTitle"
-          >
-            <div class="terms-modal-header">
-              <div>
-                <p class="terms-modal-eyebrow">Service Agreement</p>
-                <h3 id="termsModalTitle">Terms &amp; Conditions</h3>
-                <p class="terms-modal-updated">Last updated: December 31, 2026</p>
-              </div>
-              <button
-                class="terms-modal-close"
-                type="button"
-                data-terms-close
-                aria-label="Close terms"
-              >
-                ×
-              </button>
-            </div>
-            <div class="terms-modal-body">
-              <p class="terms-intro">
-                These terms apply to all residential and commercial cleaning booked in Hamilton and Burlington, Ontario with Dustless Living Cleaning Services, called “Dustless Living” or “we” here.
-              </p>
-
-              <h4>1) Service Scope</h4>
-              <ul>
-                <li>Services include residential and commercial cleaning.</li>
-                <li>
-                  What is included depends on what is listed in your written quote or booking confirmation.
-                </li>
-                <li>
-                  Exclusions include mold remediation, pest removal, biohazards,
-                  hoarding or extreme unsanitary conditions, construction or
-                  renovation debris unless explicitly agreed, and lifting or
-                  moving heavy furniture over 25 lb (11 kg) unless arranged in
-                  advance.
-                </li>
-              </ul>
-
-              <h4>2) Access &amp; Safety</h4>
-              <ul>
-                <li>
-                  Clients must provide safe access, entry instructions, and
-                  parking information if needed.
-                </li>
-                <li>
-                  Pets must be secured, walkways cleared, and utilities (water
-                  and electricity) working.
-                </li>
-                <li>
-                  Please put away cash, jewellery and breakables before we arrive, and tell us about any indoor cameras.
-                </li>
-                <li>
-                  We may refuse or stop service if unsafe conditions exist,
-                  including aggressive pets, hazardous materials, severe
-                  clutter, or strong smoke or fumes.
-                </li>
-              </ul>
-
-              <h4>3) Before/After Photos &amp; Documentation</h4>
-              <ul>
-                <li>
-                  We may take before-and-after photos for your visit recap,
-                  quality checks, training, and dispute resolution.
-                </li>
-                <li>
-                  We avoid personal or identifying items as much as possible.
-                </li>
-                <li>
-                  Photos are not used for marketing unless you give clear
-                  permission.
-                </li>
-              </ul>
-
-              <h4>Before &amp; After Photos and Video Documentation</h4>
-              <ul>
-                <li>
-                  Dustless Living may take before photos, after photos, and
-                  short video clips during cleaning.
-                </li>
-                <li>
-                  Documentation is limited to your visit recap, quality
-                  assurance, training, and dispute resolution.
-                </li>
-                <li>
-                  We do not intentionally capture faces, personal photos, mail,
-                  documents, or identifying items.
-                </li>
-                <li>
-                  Media is not used publicly or for marketing without separate
-                  written consent.
-                </li>
-                <li>
-                  You may request that documentation not be used for promotional
-                  purposes at any time.
-                </li>
-                <li>
-                  Media is stored securely and kept for 30 to 90 days unless
-                  needed for an active dispute.
-                </li>
-                <li>
-                  Agreeing to these terms means you agree to photos for these purposes only. If you’d rather we didn’t take any, tell us before the visit.
-                </li>
-              </ul>
-
-              <h4>4) Pre-existing Damage</h4>
-              <ul>
-                <li>
-                  We are not responsible for pre-existing damage, normal wear
-                  and tear, improper installation, or delicate or unstable items
-                  and surfaces.
-                </li>
-                <li>
-                  Please point out fragile or sensitive areas before the clean.
-                </li>
-              </ul>
-
-              <h4>5) Breakage &amp; Damage</h4>
-              <ul>
-                <li>
-                  If we cause accidental damage, we will notify the client as
-                  soon as possible.
-                </li>
-                <li>
-                  If we damage something in your home, we will cover the fair cost to repair it, or to replace it with a similar item if it can’t be repaired.
-                </li>
-                <li>
-                  We are not liable for indirect or consequential losses,
-                  including lost income or downtime.
-                </li>
-              </ul>
-
-              <h4>6) Results, Missed Spots &amp; Permanent Stains</h4>
-              <ul>
-                <li>
-                  If we missed something on your agreed list, tell us within 12 hours of the end of your visit, with a photo if you can. We’ll take a look, and if we missed it, we’ll come back and fix it for free.
-                </li>
-                <li>
-                  This doesn’t cover new mess after we leave, permanent stains, areas we couldn’t reach, or work that wasn’t on your list.
-                </li>
-                <li>
-                  Some stains, buildup, discoloration, scratches, rust, and
-                  etching may be permanent.
-                </li>
-                <li>
-                  We do not guarantee full removal of permanent stains or
-                  restoration outcomes.
-                </li>
-              </ul>
-
-              <h4>7) Client-Provided Products</h4>
-              <ul>
-                <li>
-                  If a client requests use of their products or equipment, we
-                  are not responsible for damage caused by those items or
-                  incorrect product and surface compatibility.
-                </li>
-              </ul>
-
-              <h4>8) Scheduling, Cancellations, and Deposits</h4>
-              <ul>
-                <li>Appointment windows and arrival times may vary.</li>
-                <li>
-                  A small deposit is required to reserve your time. Deposits
-                  apply to your final invoice.
-                </li>
-                <li>
-                  Reschedule/cancel with 48 hours’ notice: full deposit refund.
-                </li>
-                <li>
-                  Less than 48 hours: deposit is kept to cover reserved time.
-                </li>
-                <li>
-                  If we have to cancel and no new date works for you, you get your full deposit back.
-                </li>
-              </ul>
-
-              <h4>9) Pricing &amp; Quotes</h4>
-              <ul>
-                <li>
-                  Quotes are based on what you tell us about the size, the areas to clean, the condition, pets and anything unusual, plus any photos or videos you send. Please be as complete and accurate as you can.
-                </li>
-                <li>
-                  If any of this is significantly different when we arrive, we’ll show you what we found before doing any extra work. You can agree to a new price, have us clean what the agreed price covers, or cancel the visit. We won’t charge more than the agreed price unless you agree to it first.
-                </li>
-                <li>
-                  We may also cancel the visit if we can’t agree on a price or plan.
-                </li>
-                <li>
-                  If the visit is cancelled because of something significant you knew about and didn’t tell us, it counts as a late cancellation and the deposit is kept. If you couldn’t have known, you get the deposit back.
-                </li>
-                <li>
-                  If a visit has to stop partway, you pay a fair share of the price for the part we finished. Your deposit counts toward it.
-                </li>
-                <li>
-                  Prices for regular visits can change. We’ll tell you in writing at least 30 days ahead, and the new price starts only if you agree to it. If you say no, your regular visits end when the 30 days are up, at no charge.
-                </li>
-                <li>
-                  If you skip a regular visit, the next one may take longer and cost more. We’ll give you the price before we come, and you can say no.
-                </li>
-                <li>
-                  If no photos or videos are provided, we may require a quick 5
-                  to 10 minute in-person visit before confirming the final
-                  quote.
-                </li>
-              </ul>
-
-              <h4>10) Payment</h4>
-              <ul>
-                <li>
-                  Cash is preferred. E-transfer is also accepted, including for
-                  deposits.
-                </li>
-                <li>
-                  Payment is due at the end of service unless agreed in writing.
-                </li>
-                <li>
-                  Late payment may pause future bookings until the balance is
-                  paid.
-                </li>
-              </ul>
-
-              <h4>11) Right to Refuse Service</h4>
-              <ul>
-                <li>
-                  We may refuse service for unsafe, abusive, or discriminatory behaviour, or for conditions outside our scope.
-                </li>
-              </ul>
-
-              <h4>12) Force Majeure</h4>
-              <ul>
-                <li>
-                  We are not responsible for delays or cancellations due to
-                  events beyond our control, including severe weather, power
-                  outages, and emergencies.
-                </li>
-                <li>
-                  If travel is unsafe due to weather, we will reschedule your
-                  visit. Your deposit moves to the new date, or you get it back if no new date works for you.
-                </li>
-              </ul>
-
-              <h4>13) Your Rights in Ontario</h4>
-
-              <p>
-
-                Ontario law applies to these terms. Nothing here takes away your rights under Ontario’s Consumer Protection Act, 2002, including any right to cancel and get a refund.
-
-              </p>
-
-              <h4>14) Contact</h4>
-              <p>
-                For questions about these terms, call or text Dustless Living Cleaning Services at <a href="tel:+12896989281">289-698-9281</a>.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- SmartQuote Wizard -->
-        <section
-          id="booking"
-          class="section smartquote-section section--card"
-          data-reveal
-        >
-          <div class="container section-header prose">
-            <p class="eyebrow">Dustless Living SmartQuote™</p>
-            <h2>Get your free cleaning quote</h2>
-            <p class="smartquote-reassurance">
-              Takes about <strong>2–3 minutes</strong>. <span class="reply-time">We reply within 12 hours.</span><br />
-              Prefer to text? <a href="sms:+12896989281">289-698-9281</a>
-            </p>
-          </div>
-
-          <div class="container">
-            <div class="mobile-cta-section mobile-only">
-              <h3>Ready for a quick quote?</h3>
-              <p class="muted">Tap below to start your free estimate.</p>
-              <div class="mobile-cta-actions">
-                <a
-                  class="btn btn-primary"
-                  href="#bookingForm"
-                  data-scroll-target="bookingForm"
-                  >Get a Quote</a
-                >
-              </div>
-            </div>
-            <!-- Mobile collapses the form; targeted link reveals it -->
-            <div class="smartquote-card glass" id="bookingForm">
-              <div class="smartquote-close-wrap">
-                <a class="smartquote-close" href="#booking">Close</a>
-              </div>
-              <div class="wizard-progress">
-                <div class="wizard-progress-bar"><span id="wizardProgressFill"></span></div>
-                <p class="wizard-step-label" id="wizardStepLabel">Step 1 of 5</p>
-                <h3 class="wizard-step-title" id="wizardStepTitle" tabindex="-1">What kind of clean do you need?</h3>
-              </div>
-
-              <form id="smartquoteForm" class="wizard-form" novalidate>
-                <input
-                  type="text"
-                  name="_gotcha"
-                  class="sq-trap"
-                  tabindex="-1"
-                  autocomplete="off"
-                  aria-hidden="true"
-                />
-
-                <!-- Step 1 -->
-                <div class="wizard-step active" data-step="1" data-title="What kind of clean do you need?">
-                  <p class="sq-help">Pick the closest one. We can adjust it together later.</p>
-                  <div class="field sq-q">
-                    <p class="sq-label sq-sr" id="serviceLabel">Type of clean</p>
-                    <small class="field-error" aria-live="polite"></small>
-                    <div class="sq-cards" role="radiogroup" aria-labelledby="serviceLabel">
-                      <label class="sq-card">
-                        <input type="radio" name="serviceType" value="Regular cleaning" required />
-                        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg><strong>Regular cleaning</strong><small>Keeps a lived-in home on track</small></span>
-                      </label>
-                      <label class="sq-card">
-                        <input type="radio" name="serviceType" value="Deep clean" />
-                        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4l1.9 5.1L18 11l-5.1 1.9L11 18l-1.9-5.1L4 11l5.1-1.9z"/><path d="M19 15v5M16.5 17.5h5"/></svg><strong>Deep clean</strong><small>For grease, soap scum and dust that built up</small></span>
-                      </label>
-                      <label class="sq-card">
-                        <input type="radio" name="serviceType" value="Move-in / move-out" />
-                        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg><strong>Move-in or move-out</strong><small>An empty or nearly empty home</small></span>
-                      </label>
-                      <label class="sq-card">
-                        <input type="radio" name="serviceType" value="Airbnb" />
-                        <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/></svg><strong>Airbnb</strong><small>Ready for the next guests</small></span>
-                      </label>
-                      <label class="sq-card">
-                        <input type="radio" name="serviceType" value="Rental" />
-                        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11a7 7 0 0 1 12-4l2 2M19 4v5h-5"/><path d="M19 13a7 7 0 0 1-12 4l-2-2M5 20v-5h5"/></svg><strong>Rental turnover</strong><small>Between tenants</small></span>
-                      </label>
-                      <label class="sq-card">
-                        <input type="radio" name="serviceType" value="Not sure yet" />
-                        <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.6a2.4 2.4 0 1 1 3.4 2.3c-.8.4-1.1.8-1.1 1.7M12 16.6v.1"/></svg><strong>Not sure yet</strong><small>Tell us more and we’ll suggest one</small></span>
-                      </label>
-                    </div>
-                  </div>
-                  <div class="field sq-q" id="frequencyField">
-                    <p class="sq-label" id="frequencyLabel">How often?</p>
-                    <small class="field-error" aria-live="polite"></small>
-                    <div class="sq-chips" role="radiogroup" aria-labelledby="frequencyLabel">
-                      <label class="sq-chip">
-                        <input type="radio" name="frequency" value="One time" required />
-                        <span>One time</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="radio" name="frequency" value="Weekly" />
-                        <span>Weekly</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="radio" name="frequency" value="Every two weeks" />
-                        <span>Every two weeks</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="radio" name="frequency" value="Monthly" />
-                        <span>Monthly</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="radio" name="frequency" value="Not sure yet" />
-                        <span>Not sure yet</span>
-                      </label>
-                    </div>
-                  </div>
-                  <div class="sq-tip" id="deepTip" hidden>
-                    <p id="deepTipText"></p>
-                    <label class="sq-check" id="deepTipChoice">
-                      <input type="checkbox" name="deepClean" value="yes" />
-                      <span></span>
-                    </label>
-                  </div>
-                </div>
-
-                <!-- Step 2 -->
-                <div class="wizard-step" data-step="2" data-title="What are we cleaning?">
-                  <p class="sq-help">Include everything you want cleaned. We price from this.</p>
-                  <div class="field sq-q">
-                    <p class="sq-label" id="homeTypeLabel">Type of place</p>
-                    <small class="field-error" aria-live="polite"></small>
-                    <div class="sq-chips" role="radiogroup" aria-labelledby="homeTypeLabel">
-                      <label class="sq-chip">
-                        <input type="radio" name="homeType" value="Apartment" required />
-                        <span>Apartment</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="radio" name="homeType" value="Condo" />
-                        <span>Condo</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="radio" name="homeType" value="Townhouse" />
-                        <span>Townhouse</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="radio" name="homeType" value="Detached" />
-                        <span>Detached house</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="radio" name="homeType" value="Bungalow" />
-                        <span>Bungalow</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="radio" name="homeType" value="Basement unit" />
-                        <span>Basement unit</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="radio" name="homeType" value="Office" />
-                        <span>Office</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="radio" name="homeType" value="Small business" />
-                        <span>Shop or studio</span>
-                      </label>
-                    </div>
-                  </div>
-                  <div class="sq-counters">
-                    <div class="sq-counter">
-                      <label for="bedroomCount" id="bedroomLabel">Bedrooms</label>
-                      <div class="sq-stepper">
-                        <button type="button" data-count-for="bedroomCount" data-by="-1" aria-label="Fewer bedrooms">−</button>
-                        <input type="number" id="bedroomCount" name="bedrooms" min="0" max="6" value="2" inputmode="numeric" />
-                        <button type="button" data-count-for="bedroomCount" data-by="1" aria-label="More bedrooms">+</button>
-                      </div>
-                    </div>
-                    <div class="sq-counter">
-                      <label for="fullBathCount">Full bathrooms</label>
-                      <div class="sq-stepper">
-                        <button type="button" data-count-for="fullBathCount" data-by="-1" aria-label="Fewer full bathrooms">−</button>
-                        <input type="number" id="fullBathCount" name="fullBaths" min="0" max="4" value="1" inputmode="numeric" />
-                        <button type="button" data-count-for="fullBathCount" data-by="1" aria-label="More full bathrooms">+</button>
-                      </div>
-                    </div>
-                    <div class="sq-counter">
-                      <label for="halfBathCount">Half bathrooms</label>
-                      <div class="sq-stepper">
-                        <button type="button" data-count-for="halfBathCount" data-by="-1" aria-label="Fewer half bathrooms">−</button>
-                        <input type="number" id="halfBathCount" name="halfBaths" min="0" max="3" value="0" inputmode="numeric" />
-                        <button type="button" data-count-for="halfBathCount" data-by="1" aria-label="More half bathrooms">+</button>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="field sq-q">
-                    <p class="sq-label" id="areaScopeLabel">What should we clean?</p>
-                    <small class="field-error" aria-live="polite"></small>
-                    <div class="sq-chips sq-chips--one" role="radiogroup" aria-labelledby="areaScopeLabel">
-                      <label class="sq-chip">
-                        <input type="radio" name="areaScope" value="Whole home" checked required />
-                        <span>The whole place</span>
-                      </label>
-                      <label class="sq-chip" id="basementChoice">
-                        <input type="radio" name="areaScope" value="Whole home and basement" />
-                        <span>The whole place and the basement</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="radio" name="areaScope" value="some" />
-                        <span>Only some areas</span>
-                      </label>
-                    </div>
-                  </div>
-                  <div class="field sq-q" id="areasField" hidden>
-                    <p class="sq-label" id="areasLabel">Which areas?</p>
-                    <small class="field-error" aria-live="polite"></small>
-                    <div class="sq-chips" role="group" aria-labelledby="areasLabel">
-                      <label class="sq-chip">
-                        <input type="checkbox" name="commonAreas" value="Kitchen" />
-                        <span>Kitchen</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="checkbox" name="commonAreas" value="Bathrooms" />
-                        <span>Bathrooms</span>
-                      </label>
-                      <label class="sq-chip" data-place="home">
-                        <input type="checkbox" name="commonAreas" value="Bedrooms" />
-                        <span>Bedrooms</span>
-                      </label>
-                      <label class="sq-chip" data-place="home">
-                        <input type="checkbox" name="commonAreas" value="Living room" />
-                        <span>Living room</span>
-                      </label>
-                      <label class="sq-chip" data-place="home">
-                        <input type="checkbox" name="commonAreas" value="Dining area" />
-                        <span>Dining area</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="checkbox" name="commonAreas" value="Hallways / Stairs" />
-                        <span>Hallways and stairs</span>
-                      </label>
-                      <label class="sq-chip" data-place="home">
-                        <input type="checkbox" name="commonAreas" value="Basement" />
-                        <span>Basement</span>
-                      </label>
-                      <label class="sq-chip" data-place="home">
-                        <input type="checkbox" name="commonAreas" value="Laundry room" />
-                        <span>Laundry room</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="checkbox" name="commonAreas" value="Office" />
-                        <span>Office</span>
-                      </label>
-                      <label class="sq-chip" data-place="work">
-                        <input type="checkbox" name="commonAreas" value="Reception" />
-                        <span>Reception or lobby</span>
-                      </label>
-                      <label class="sq-chip" data-place="work">
-                        <input type="checkbox" name="commonAreas" value="Break room" />
-                        <span>Break room</span>
-                      </label>
-                    </div>
-                    <input type="text" id="commonAreaOther" name="commonAreaOther" class="sq-other" placeholder="Somewhere else?" aria-label="Another area" />
-                  </div>
-                </div>
-
-                <!-- Step 3 -->
-                <div class="wizard-step" data-step="3" data-title="How does it look right now?">
-                  <p class="sq-help">No judgment. Be as accurate as you can, because we price from this.</p>
-                  <div class="field sq-q">
-                    <p class="sq-label sq-sr" id="conditionLabel">Condition</p>
-                    <small class="field-error" aria-live="polite"></small>
-                    <div class="sq-list" role="radiogroup" aria-labelledby="conditionLabel">
-                      <label class="sq-row">
-                        <input type="radio" name="conditionLevel" value="2" required />
-                        <span><strong>Tidy</strong><small>Already clean, it just needs upkeep</small></span>
-                      </label>
-                      <label class="sq-row">
-                        <input type="radio" name="conditionLevel" value="4" />
-                        <span><strong>Lived-in</strong><small>Normal dust, crumbs and laundry</small></span>
-                      </label>
-                      <label class="sq-row">
-                        <input type="radio" name="conditionLevel" value="6" />
-                        <span><strong>Messy</strong><small>Build-up in the kitchen or bathrooms</small></span>
-                      </label>
-                      <label class="sq-row">
-                        <input type="radio" name="conditionLevel" value="8" />
-                        <span><strong>Very messy</strong><small>It’s gotten away from us</small></span>
-                      </label>
-                      <label class="sq-row">
-                        <input type="radio" name="conditionLevel" value="10" />
-                        <span><strong>Needs a full reset</strong><small>Heavy build-up in most rooms</small></span>
-                      </label>
-                    </div>
-                  </div>
-                  <div class="field sq-q">
-                    <p class="sq-label" id="hasPetsLabel">Any pets?</p>
-                    <small class="field-error" aria-live="polite"></small>
-                    <div class="sq-chips" role="radiogroup" aria-labelledby="hasPetsLabel">
-                      <label class="sq-chip">
-                        <input type="radio" name="hasPets" value="no" required />
-                        <span>No pets</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="radio" name="hasPets" value="yes" />
-                        <span>Yes</span>
-                      </label>
-                    </div>
-                  </div>
-                  <div class="sq-pair" id="petDetails" hidden>
-                    <div class="field">
-                      <label for="petCount">How many?</label>
-                      <input type="number" id="petCount" name="petCount" min="1" inputmode="numeric" placeholder="2" />
-                    </div>
-                    <div class="field">
-                      <label for="petType">What kind?</label>
-                      <input type="text" id="petType" name="petType" placeholder="1 dog, 1 cat" />
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Step 4 -->
-                <div class="wizard-step" data-step="4" data-title="When, and any extras?">
-                  <p class="sq-help">All optional. Skip anything that doesn’t apply.</p>
-                  <div class="field sq-q">
-                    <p class="sq-label" id="urgencyLabel">When would you like us?</p>
-                    <small class="field-error" aria-live="polite"></small>
-                    <div class="sq-chips" role="radiogroup" aria-labelledby="urgencyLabel">
-                      <label class="sq-chip">
-                        <input type="radio" name="urgency" value="Today or tomorrow" />
-                        <span>Today or tomorrow</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="radio" name="urgency" value="This week" />
-                        <span>This week</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="radio" name="urgency" value="Flexible" />
-                        <span>I’m flexible</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="radio" name="urgency" value="On a date" />
-                        <span>Pick a date</span>
-                      </label>
-                    </div>
-                  </div>
-                  <div class="field" id="dateField" hidden>
-                    <label for="preferredDate">Which day?</label>
-                    <input type="date" id="preferredDate" name="preferredDate" />
-                    <small class="field-error" aria-live="polite"></small>
-                  </div>
-                  <div class="field sq-q">
-                    <p class="sq-label" id="extrasLabel">Add anything?</p>
-                    <small class="field-error" aria-live="polite"></small>
-                    <div class="sq-chips" role="group" aria-labelledby="extrasLabel">
-                      <label class="sq-chip">
-                        <input type="checkbox" name="extras" value="Inside fridge" />
-                        <span>Inside fridge</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="checkbox" name="extras" value="Inside oven" />
-                        <span>Inside oven</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="checkbox" name="extras" value="Inside cabinets" />
-                        <span>Inside cabinets</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="checkbox" name="extras" value="Greasy stovetop" />
-                        <span>Greasy stovetop</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="checkbox" name="extras" value="Inside windows" />
-                        <span>Inside windows</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="checkbox" name="extras" value="Baseboards" />
-                        <span>Baseboards</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="checkbox" name="extras" value="Walls and doors" />
-                        <span>Walls and doors</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="checkbox" name="extras" value="Dishes" />
-                        <span>Dishes</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="checkbox" name="extras" value="Change bedding" />
-                        <span>Change bedding</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="checkbox" name="extras" value="Pet hair focus" />
-                        <span>Pet hair focus</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="checkbox" name="extras" value="Fragrance-free products" />
-                        <span>Fragrance-free products</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="checkbox" name="extras" value="Use my products" />
-                        <span>Use my products</span>
-                      </label>
-                    </div>
-                  </div>
-                  <div class="field">
-                    <label for="smartquoteNotes">Anything else we should know?</label>
-                    <textarea id="smartquoteNotes" name="quote_notes" rows="3" placeholder="Parking, allergies, the room that bothers you most" aria-describedby="smartquoteNotesHint"></textarea>
-                    <small class="sq-hint" id="smartquoteNotesHint">Tell us about pests, mold, smoke or heavy clutter, so there are no surprises. Please don’t include door codes.</small>
-                  </div>
-                </div>
-
-                <!-- Step 5 -->
-                <div class="wizard-step" data-step="5" data-title="Where should we send your price?">
-                  <p class="sq-help">We reply within 12 hours.</p>
-                  <div class="field">
-                    <label for="clientName">Your name</label>
-                    <input type="text" id="clientName" name="name" autocomplete="name" required />
-                    <small class="field-error" aria-live="polite"></small>
-                  </div>
-                  <div class="field sq-q" data-contact-preference>
-                    <p class="sq-label" id="contactLabel">How should we reply?</p>
-                    <small class="field-error" aria-live="polite"></small>
-                    <div class="sq-chips sq-chips--three" role="radiogroup" aria-labelledby="contactLabel">
-                      <label class="sq-chip">
-                        <input type="radio" name="contactPreference" value="Text" />
-                        <span>Text</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="radio" name="contactPreference" value="Email" />
-                        <span>Email</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="radio" name="contactPreference" value="Phone" />
-                        <span>Call</span>
-                      </label>
-                    </div>
-                  </div>
-                  <div class="sq-pair">
-                    <div class="field">
-                      <label for="clientPhone">Phone <span class="sq-optional" id="phoneOptional" hidden>Optional</span></label>
-                      <input type="tel" id="clientPhone" name="phone" autocomplete="tel" />
-                      <small class="field-error" aria-live="polite"></small>
-                    </div>
-                    <div class="field">
-                      <label for="clientEmail">Email <span class="sq-optional" id="emailOptional" hidden>Optional</span></label>
-                      <input type="email" id="clientEmail" name="email" autocomplete="email" />
-                      <small class="field-error" aria-live="polite"></small>
-                    </div>
-                  </div>
-                  <div class="field address-field">
-                    <label for="clientAddress">Address of the place <span class="sq-optional">Optional</span></label>
-                    <input type="text" id="clientAddress" name="address" placeholder="Start typing your street address" autocomplete="street-address" aria-describedby="clientAddressHint" />
-                    <small class="sq-hint" id="clientAddressHint">Pick it from the list, or just type it in.</small>
-                    <div class="address-map" id="addressMap" hidden></div>
-                    <small class="field-error" aria-live="polite"></small>
-                  </div>
-                  <details class="sq-more" id="answersBlock">
-                    <summary>Check or change your answers</summary>
-                    <dl class="sq-summary" id="smartquoteSummary"></dl>
-                  </details>
-                  <details class="sq-more">
-                    <summary>Referral code, offers and photos</summary>
-                    <div class="field">
-                      <label for="referralCode">Referral code</label>
-                      <input type="text" id="referralCode" name="referral_code" />
-                      <small class="sq-hint">You get a discount, and they get one on a future clean.</small>
-                    </div>
-                    <label class="sq-check">
-                      <input type="checkbox" id="promoOptIn" name="promo_opt_in" value="yes" />
-                      <span>Dustless Living may text or email me seasonal offers. I can unsubscribe at any time. (Dustless Living Cleaning Services, Hamilton, Ontario, 289-698-9281)</span>
-                    </label>
-                    <label class="sq-check">
-                      <input type="checkbox" id="marketingConsent" name="marketing_consent" value="yes" />
-                      <span>You may use before-and-after photos or short clips of cleaned areas for marketing, with no personal belongings visible.</span>
-                    </label>
-                  </details>
-                  <details class="sq-more">
-                    <summary>How pricing, deposits and photos work</summary>
-                    <p>We send you one flat price based on what you’ve told us here. If your place is very different in person, you choose: agree to a new price, have us clean what the agreed price covers, or cancel. We never charge more unless you agree first. We may ask for photos, a short video or a quick 5–10 minute visit before we confirm the price.</p>
-                    <p>A small deposit secures your booking and is applied to your final invoice. Reschedule or cancel with at least 48 hours’ notice and you get it back in full. With less notice, it’s kept to cover the reserved time. Cash is preferred, and e-transfer is fine too.</p>
-                    <p>To protect both you and Dustless Living, we may take limited before-and-after photos or short video clips of cleaned areas. They’re for your visit recap, quality checks, training and sorting out disputes, and never for marketing without your permission. If you’d rather we didn’t take any, tell us before the visit.</p>
-                  </details>
-                  <div class="field terms-agreement">
-                    <label class="sq-check" for="termsAgree">
-                      <input type="checkbox" id="termsAgree" name="terms_agree" required />
-                      <span>My answers are accurate as far as I know, and I agree to the <a href="/terms.html" data-terms-modal>Terms &amp; Conditions</a></span>
-                    </label>
-                    <small class="field-error" id="termsAgreeError" aria-live="polite"></small>
-                  </div>
-                  <p class="sq-hint">Sending this doesn’t book a visit. A small deposit holds your date once you’re happy with the price. We use your details to prepare your quote and reply. See our <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
-                </div>
-
-                <div class="wizard-controls">
-                  <button type="button" class="btn btn-soft" id="wizardBackBtn">Back</button>
-                  <button type="button" class="btn btn-primary" id="wizardNextBtn">Next</button>
-                </div>
-                <p id="smartquoteError" class="field-error" aria-live="polite"></p>
-              </form>
-
-              <div class="wizard-thankyou" id="smartquoteThankYou" hidden>
-                <h3 id="smartquoteThanksTitle" tabindex="-1">Thank you!</h3>
-                <p>
-                  We’ve got your details and we’ll reply within 12 hours with a flat price. If we need photos or a quick 5–10 minute visit first, we’ll ask. Nothing is booked until we agree on the price and a date.
-                </p>
-                <p>Want to help us price it faster? Text a few photos of the kitchen, bathrooms and any trouble spots.</p>
-                <div class="wizard-thankyou-actions">
-                  <a class="btn btn-primary" href="sms:+12896989281">Text photos to 289-698-9281</a>
-                  <button class="btn btn-soft" data-scroll-target="services">Browse services</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
 
         <!-- Testimonials + FAQ -->
         <section
@@ -1329,7 +611,7 @@
                     What should I budget for a visit?
                   </button>
                   <div class="accordion-body">
-                    We quote one flat price based on the size of your home, the work involved and any extras. Fill in the SmartQuote form and we’ll confirm the price in writing before you book. We check with you before changing the scope or cost.
+                    Regular cleaning starts at $130 a visit, a one-time clean at $165, a deep clean at $235 and a move-in or move-out clean at $325, before any applicable tax. Your <a href="quote.html">instant estimate</a> shows the price for your home. We confirm it in writing before you book, and we check with you before changing the work or the cost.
                   </div>
                 </div>
                 <div class="accordion-item">
@@ -1345,15 +627,7 @@
                     Do you bring supplies and equipment?
                   </button>
                   <div class="accordion-body">
-                    Yes. We bring standard cleaning products and equipment, including a vacuum and mop. Tell us before the visit if a surface needs special care, or if there’s a product you’d like us to use or avoid.
-                  </div>
-                </div>
-                <div class="accordion-item">
-                  <button class="accordion-header">
-                    Is steam safe for my surfaces?
-                  </button>
-                  <div class="accordion-body">
-                    Not always. We only use it where the surface allows, and we test a small area first when we’re unsure. Please tell us about wood, stone and delicate finishes.
+                    We bring our own cleaning products, cloths and small tools. To limit equipment shared between homes, we ask you to have a working vacuum and a clean mop ready. If you don’t have one, we can bring ours for a small set fee. Tell us before the visit if a surface needs special care, or if there’s a product you’d like us to use or avoid.
                   </div>
                 </div>
                 <div class="accordion-item">
@@ -1361,7 +635,7 @@
                     Do you clean offices and rentals regularly?
                   </button>
                   <div class="accordion-body">
-                    We take on some. Tell us the type of space, the size and how often you need it, and we’ll let you know if we can fit it in.
+                    We take on some. Tell us the type of space, the size and how often you need it. We price these after a closer look, and we’ll let you know if we can fit it in.
                   </div>
                 </div>
                 <div class="accordion-item">
@@ -1378,10 +652,10 @@
                 </div>
                 <div class="accordion-item">
                   <button class="accordion-header">
-                    Will you travel outside Hamilton?
+                    Where do you clean, and is there a travel fee?
                   </button>
                   <div class="accordion-body">
-                    Sometimes. We work mostly on Hamilton Mountain and across Hamilton. If you’re in Burlington, Stoney Creek or farther out, mention it in your quote form. We’ll tell you if we can fit it in and whether a small travel fee applies.
+                    We clean in Hamilton and Burlington. Nearby homes have no travel fee. Farther ones have one set fee per visit, shown in your estimate and confirmed in your quote before you book. If you’re outside both cities, ask us.
                   </div>
                 </div>
               </div>
@@ -1413,13 +687,12 @@
               <ul class="contact-list">
                 <li><strong>Hours:</strong> Monday to Friday, 10am to 7pm</li>
                 <li>
-                  <strong>Area:</strong> Hamilton Mountain and Hamilton. Ask us
-                  about Burlington, Stoney Creek or farther out.
+                  <strong>Area:</strong> Hamilton and Burlington. Ask us about anywhere farther out.
                 </li>
               </ul>
               <p class="contact-more">
                 Looking for a price?
-                <a href="#bookingForm">Get your free quote</a>.
+                <a href="quote.html">Get your instant estimate</a>.
               </p>
             </div>
             <div class="map-wrapper">
@@ -1448,9 +721,8 @@
     >
       <a
         class="btn btn-primary"
-        href="#bookingForm"
-        data-scroll-target="bookingForm"
-        >Get a Quote</a
+        href="quote.html"
+        >Instant Estimate</a
       >
       <a class="mobile-cta-number" href="tel:+1-289-698-9281">
         <span class="mobile-cta-number__value">289-698-9281</span>
@@ -1466,7 +738,7 @@
             <svg class="brand-logo" role="img" aria-label="Dustless Living"><use href="/images/logo.svg#logo"></use></svg>
             <div>
               <p class="footer-tagline">
-                Flat-price house cleaning on Hamilton Mountain and across Hamilton.
+                Flat-price house cleaning in Hamilton and Burlington.
               </p>
             </div>
           </div>
@@ -1519,8 +791,8 @@
           <h4>Company</h4>
           <ul class="footer-list">
             <li><a href="about.html">About</a></li>
-            <li><a href="#bookingForm">SmartQuote™</a></li>
-            <li><a href="#bookingForm">Book a Visit</a></li>
+            <li><a href="quote.html">SmartQuote™</a></li>
+            <li><a href="quote.html">Book a Visit</a></li>
             <li><a href="policies.html">Service Policies</a></li>
             <li><a href="terms.html">Terms &amp; Conditions</a></li>
             <li><a href="privacy.html">Privacy Policy</a></li>
@@ -1528,7 +800,7 @@
         </div>
       </div>
       <div class="container footer-bottom">
-        <p>© 2026 Dustless Living Cleaning Services. All rights reserved.</p>
+        <p>© 2027 Dustless Living Cleaning Services. All rights reserved.</p>
       </div>
     </footer>
 
@@ -1689,6 +961,5 @@
 
     <!-- Main JS -->
     <script src="/main.js"></script>
-    <script src="/js/terms-modal.js"></script>
   </body>
 </html>

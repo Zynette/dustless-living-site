@@ -4,10 +4,10 @@
     <!-- Basic Meta -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SmartQuote Cleaning Estimate | Dustless Living, Hamilton</title>
+    <title>Instant Cleaning Estimate | Dustless Living, Hamilton</title>
     <meta
       name="description"
-      content="Tell us about your home in 2–3 minutes and we’ll send you one flat cleaning price in writing. Hamilton Mountain and across Hamilton."
+      content="Answer a few quick questions and see what your cleaning would cost. One flat price in Canadian dollars for homes in Hamilton and Burlington. No account or phone call."
     />
     <meta
       name="keywords"
@@ -18,11 +18,11 @@
     <!-- Open Graph -->
     <meta
       property="og:title"
-      content="SmartQuote Cleaning Estimate | Dustless Living, Hamilton"
+      content="Instant Cleaning Estimate | Dustless Living, Hamilton"
     />
     <meta
       property="og:description"
-      content="Tell us about your home in 2–3 minutes and we’ll send you one flat cleaning price in writing. Hamilton Mountain and across Hamilton."
+      content="Answer a few quick questions and see what your cleaning would cost. One flat price in Canadian dollars for homes in Hamilton and Burlington. No account or phone call."
     />
     <meta property="og:type" content="website" />
     <link rel="canonical" href="https://dustless-living-site.vercel.app/quote.html" />
@@ -72,7 +72,7 @@
         </nav>
         <div class="header-actions">
           <a class="btn btn-primary nav-cta" href="#smartquote">
-            Get My Free Quote
+            Get My Instant Estimate
           </a>
           <div class="header-icons">
             <button
@@ -145,7 +145,7 @@
           <a href="faq.html" class="nav-link">FAQ</a>
           <a href="index.html#serviceArea" class="nav-link">Contact</a>
         </div>
-        <a class="btn btn-primary btn-full" href="#smartquote">Get My Free Quote</a>
+        <a class="btn btn-primary btn-full" href="#smartquote">Get My Instant Estimate</a>
         <a class="btn btn-outline btn-full" href="tel:+12896989281">
           Call or text 289-698-9281
         </a>
@@ -155,522 +155,468 @@
     <!-- MAIN -->
     <main id="home">
       <div id="publicSite">
-        <!-- SmartQuote Wizard -->
-        <section
-          id="smartquote" class="section smartquote-section section--card"
-          data-reveal
-        >
-          <div class="container section-header prose">
+        <section id="smartquote" class="section smartquote-section est-section">
+          <div class="container est-intro">
             <p class="eyebrow">Dustless Living SmartQuote™</p>
-            <h1>Get your free cleaning quote</h1>
-            <p class="smartquote-reassurance">
-              Takes about <strong>2–3 minutes</strong>. <span class="reply-time">We reply within 12 hours.</span><br />
-              Prefer to text? <a href="sms:+12896989281">289-698-9281</a>
+            <h1>See what your clean would cost</h1>
+            <p class="est-lede">
+              A few quick questions, one flat price. It takes about a minute.
             </p>
+            <p class="est-assure">No account required. No phone call necessary.</p>
           </div>
 
-          <div class="container">
-            
-            <div class="smartquote-card glass" id="bookingForm">
-              <div class="wizard-progress">
-                <div class="wizard-progress-bar"><span id="wizardProgressFill"></span></div>
-                <p class="wizard-step-label" id="wizardStepLabel">Step 1 of 5</p>
-                <h3 class="wizard-step-title" id="wizardStepTitle" tabindex="-1">What kind of clean do you need?</h3>
+          <div class="container est-layout" id="estimate" data-view="step">
+            <div class="est-main" id="bookingForm">
+              <div class="wizard-progress" id="wizardProgress">
+                <ol class="est-steps" aria-label="Progress">
+                  <li>Home</li>
+                  <li>Cleaning</li>
+                  <li>Extras</li>
+                </ol>
+                <h2 class="wizard-step-title" id="wizardStepTitle" tabindex="-1">Tell us about your home</h2>
               </div>
 
-              <form id="smartquoteForm" class="wizard-form" novalidate>
-                <input
-                  type="text"
-                  name="_gotcha"
-                  class="sq-trap"
-                  tabindex="-1"
-                  autocomplete="off"
-                  aria-hidden="true"
-                />
+              <form id="estimateForm" class="wizard-form" novalidate>
+                <!-- Your home -->
+                <div class="wizard-step active" data-title="Tell us about your home">
+                  <div class="field">
+                    <label for="area">Neighbourhood, or the first half of your postal code</label>
+                    <input type="text" id="area" name="area" list="areaList" maxlength="60" placeholder="Westdale or L8S" autocomplete="off" aria-describedby="areaHint" />
+                    <datalist id="areaList">
+                      <option value="Ainslie Wood"></option>
+                      <option value="Aldershot"></option>
+                      <option value="Alton Village"></option>
+                      <option value="Ancaster"></option>
+                      <option value="Appleby"></option>
+                      <option value="Brant Hills"></option>
+                      <option value="Corktown"></option>
+                      <option value="Crown Point"></option>
+                      <option value="Downtown Burlington"></option>
+                      <option value="Downtown Hamilton"></option>
+                      <option value="Dundas"></option>
+                      <option value="Durand"></option>
+                      <option value="East Mountain"></option>
+                      <option value="Fruitland"></option>
+                      <option value="Gage Park"></option>
+                      <option value="Hamilton Mountain"></option>
+                      <option value="Headon Forest"></option>
+                      <option value="Kirkendall"></option>
+                      <option value="Locke Street"></option>
+                      <option value="Meadowlands"></option>
+                      <option value="Millcroft"></option>
+                      <option value="North End"></option>
+                      <option value="Ottawa Street"></option>
+                      <option value="Rosedale"></option>
+                      <option value="Roseland"></option>
+                      <option value="Stinson"></option>
+                      <option value="Stoney Creek"></option>
+                      <option value="Strathcona"></option>
+                      <option value="The Orchard"></option>
+                      <option value="Tyandaga"></option>
+                      <option value="Upper Stoney Creek"></option>
+                      <option value="Waterdown"></option>
+                      <option value="West Mountain"></option>
+                      <option value="Westdale"></option>
+                      <option value="Winona"></option>
+                    </datalist>
+                    <small class="sq-hint" id="areaHint">For the travel fee. We don’t need your street address.</small>
+                  </div>
 
-                <!-- Step 1 -->
-                <div class="wizard-step active" data-step="1" data-title="What kind of clean do you need?">
-                  <p class="sq-help">Pick the closest one. We can adjust it together later.</p>
-                  <div class="field sq-q">
-                    <p class="sq-label sq-sr" id="serviceLabel">Type of clean</p>
+                  <div class="field sq-q" data-required>
+                    <p class="sq-label" id="homeLabel">What kind of place is it?</p>
                     <small class="field-error" aria-live="polite"></small>
-                    <div class="sq-cards" role="radiogroup" aria-labelledby="serviceLabel">
-                      <label class="sq-card">
-                        <input type="radio" name="serviceType" value="Regular cleaning" required />
-                        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg><strong>Regular cleaning</strong><small>Keeps a lived-in home on track</small></span>
-                      </label>
-                      <label class="sq-card">
-                        <input type="radio" name="serviceType" value="Deep clean" />
-                        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4l1.9 5.1L18 11l-5.1 1.9L11 18l-1.9-5.1L4 11l5.1-1.9z"/><path d="M19 15v5M16.5 17.5h5"/></svg><strong>Deep clean</strong><small>For grease, soap scum and dust that built up</small></span>
-                      </label>
-                      <label class="sq-card">
-                        <input type="radio" name="serviceType" value="Move-in / move-out" />
-                        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg><strong>Move-in or move-out</strong><small>An empty or nearly empty home</small></span>
-                      </label>
-                      <label class="sq-card">
-                        <input type="radio" name="serviceType" value="Airbnb" />
-                        <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/></svg><strong>Airbnb</strong><small>Ready for the next guests</small></span>
-                      </label>
-                      <label class="sq-card">
-                        <input type="radio" name="serviceType" value="Rental" />
-                        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11a7 7 0 0 1 12-4l2 2M19 4v5h-5"/><path d="M19 13a7 7 0 0 1-12 4l-2-2M5 20v-5h5"/></svg><strong>Rental turnover</strong><small>Between tenants</small></span>
-                      </label>
-                      <label class="sq-card">
-                        <input type="radio" name="serviceType" value="Not sure yet" />
-                        <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.6a2.4 2.4 0 1 1 3.4 2.3c-.8.4-1.1.8-1.1 1.7M12 16.6v.1"/></svg><strong>Not sure yet</strong><small>Tell us more and we’ll suggest one</small></span>
-                      </label>
+                    <div class="sq-chips" role="radiogroup" aria-labelledby="homeLabel">
+                      <label class="sq-chip"><input type="radio" name="home" value="house" /><span>House</span></label>
+                      <label class="sq-chip"><input type="radio" name="home" value="townhouse" /><span>Townhouse</span></label>
+                      <label class="sq-chip"><input type="radio" name="home" value="condo" /><span>Condo or apartment</span></label>
+                      <label class="sq-chip"><input type="radio" name="home" value="basement" /><span>Basement apartment</span></label>
+                      <label class="sq-chip"><input type="radio" name="home" value="rental" /><span>Short-term rental</span></label>
+                      <label class="sq-chip"><input type="radio" name="home" value="office" /><span>Office or business</span></label>
+                      <label class="sq-chip"><input type="radio" name="home" value="other" /><span>Something else</span></label>
                     </div>
                   </div>
-                  <div class="field sq-q" id="frequencyField">
+
+                  <div class="field sq-q" id="basementField" hidden>
+                    <p class="sq-label" id="basementLabel">Finished basement?</p>
+                    <div class="sq-chips" role="radiogroup" aria-labelledby="basementLabel">
+                      <label class="sq-chip"><input type="radio" name="basement" value="none" /><span>No basement</span></label>
+                      <label class="sq-chip"><input type="radio" name="basement" value="include" /><span>Yes, clean it too</span></label>
+                      <label class="sq-chip"><input type="radio" name="basement" value="exclude" /><span>Yes, but skip it</span></label>
+                      <label class="sq-chip"><input type="radio" name="basement" value="unknown" /><span>Not sure</span></label>
+                    </div>
+                  </div>
+
+                  <div class="field sq-q" data-required>
+                    <p class="sq-label" id="sizeLabel">How big is the space you want cleaned?</p>
+                    <p class="sq-hint est-hint-top" id="sizeHint">A close guess is fine.</p>
+                    <small class="field-error" aria-live="polite"></small>
+                    <div class="sq-chips est-chips--size" role="radiogroup" aria-labelledby="sizeLabel" aria-describedby="sizeHint">
+                      <label class="sq-chip"><input type="radio" name="size" value="up-to-600" /><span>Up to 600 sq ft</span></label>
+                      <label class="sq-chip"><input type="radio" name="size" value="601-1000" /><span>601–1,000 sq ft</span></label>
+                      <label class="sq-chip"><input type="radio" name="size" value="1001-1500" /><span>1,001–1,500 sq ft</span></label>
+                      <label class="sq-chip"><input type="radio" name="size" value="1501-2000" /><span>1,501–2,000 sq ft</span></label>
+                      <label class="sq-chip"><input type="radio" name="size" value="2001-2500" /><span>2,001–2,500 sq ft</span></label>
+                      <label class="sq-chip"><input type="radio" name="size" value="2501-3000" /><span>2,501–3,000 sq ft</span></label>
+                      <label class="sq-chip"><input type="radio" name="size" value="over-3000" /><span>Over 3,000 sq ft</span></label>
+                      <label class="sq-chip"><input type="radio" name="size" value="unknown" /><span>Not sure</span></label>
+                    </div>
+                    <label class="sq-check est-check">
+                      <input type="checkbox" name="partial" value="yes" />
+                      <span>I only want some rooms cleaned</span>
+                    </label>
+                  </div>
+
+                  <div class="field sq-q" data-required>
+                    <p class="sq-label" id="bedsLabel">Bedrooms</p>
+                    <small class="field-error" aria-live="polite"></small>
+                    <div class="est-counts" role="radiogroup" aria-labelledby="bedsLabel">
+                      <label class="sq-chip"><input type="radio" name="beds" value="0" aria-label="Studio, no separate bedroom" /><span>Studio</span></label>
+                      <label class="sq-chip"><input type="radio" name="beds" value="1" /><span>1</span></label>
+                      <label class="sq-chip"><input type="radio" name="beds" value="2" /><span>2</span></label>
+                      <label class="sq-chip"><input type="radio" name="beds" value="3" /><span>3</span></label>
+                      <label class="sq-chip"><input type="radio" name="beds" value="4" /><span>4</span></label>
+                      <label class="sq-chip"><input type="radio" name="beds" value="5" /><span>5</span></label>
+                      <label class="sq-chip"><input type="radio" name="beds" value="more" /><span>6+</span></label>
+                    </div>
+                  </div>
+                  <div class="field sq-q" data-required>
+                    <p class="sq-label" id="bathsLabel">Full bathrooms</p>
+                    <small class="field-error" aria-live="polite"></small>
+                    <div class="est-counts" role="radiogroup" aria-labelledby="bathsLabel">
+                      <label class="sq-chip"><input type="radio" name="baths" value="0" /><span>0</span></label>
+                      <label class="sq-chip"><input type="radio" name="baths" value="1" /><span>1</span></label>
+                      <label class="sq-chip"><input type="radio" name="baths" value="2" /><span>2</span></label>
+                      <label class="sq-chip"><input type="radio" name="baths" value="3" /><span>3</span></label>
+                      <label class="sq-chip"><input type="radio" name="baths" value="4" /><span>4</span></label>
+                      <label class="sq-chip"><input type="radio" name="baths" value="more" /><span>5+</span></label>
+                    </div>
+                  </div>
+                  <div class="field sq-q" data-required>
+                    <p class="sq-label" id="halfLabel">Half bathrooms <span class="sq-optional">Just a toilet and sink</span></p>
+                    <small class="field-error" aria-live="polite"></small>
+                    <div class="est-counts" role="radiogroup" aria-labelledby="halfLabel">
+                      <label class="sq-chip"><input type="radio" name="halfBaths" value="0" /><span>0</span></label>
+                      <label class="sq-chip"><input type="radio" name="halfBaths" value="1" /><span>1</span></label>
+                      <label class="sq-chip"><input type="radio" name="halfBaths" value="2" /><span>2</span></label>
+                      <label class="sq-chip"><input type="radio" name="halfBaths" value="3" /><span>3</span></label>
+                      <label class="sq-chip"><input type="radio" name="halfBaths" value="more" /><span>4+</span></label>
+                    </div>
+                  </div>
+
+                  <div class="field sq-q">
+                    <p class="sq-label" id="alsoLabel">Anything else to clean? <span class="sq-optional">Optional</span></p>
+                    <div class="sq-chips" role="group" aria-labelledby="alsoLabel">
+                      <label class="sq-chip"><input type="checkbox" name="also" value="Laundry room" /><span>Laundry room</span></label>
+                      <label class="sq-chip"><input type="checkbox" name="also" value="Sunroom or enclosed porch" /><span>Sunroom or porch</span></label>
+                      <label class="sq-chip"><input type="checkbox" name="also" value="Second kitchen" /><span>Second kitchen</span></label>
+                    </div>
+                    <small class="sq-hint">A second kitchen is priced separately. The others count in your size.</small>
+                  </div>
+                </div>
+
+                <!-- Your cleaning -->
+                <div class="wizard-step" data-title="What kind of cleaning do you need?">
+                  <div class="field sq-q" data-required>
+                    <p class="sq-label sq-sr" id="serviceLabel">Type of cleaning</p>
+                    <small class="field-error" aria-live="polite"></small>
+                    <div class="sq-list" role="radiogroup" aria-labelledby="serviceLabel">
+                      <label class="sq-row est-row"><input type="radio" name="service" value="recurring" /><span><strong>Regular cleaning</strong><small>Weekly, every two weeks or monthly</small><em>from $130</em></span></label>
+                      <label class="sq-row est-row"><input type="radio" name="service" value="once" /><span><strong>One-time cleaning</strong><small>A standard clean for a home in good shape</small><em>from $165</em></span></label>
+                      <label class="sq-row est-row"><input type="radio" name="service" value="deep" /><span><strong>Deep cleaning</strong><small>Adds baseboards, doors, switches, cabinet fronts and built-up grime</small><em>from $235</em></span></label>
+                      <label class="sq-row est-row"><input type="radio" name="service" value="move" /><span><strong>Move-in or move-out</strong><small>A deep clean of an empty home</small><em>from $325</em></span></label>
+                      <label class="sq-row est-row"><input type="radio" name="service" value="help" /><span><strong>Help me choose</strong><small>We’ll suggest one from your answers</small></span></label>
+                    </div>
+                    <p class="sq-hint"><a href="/services.html#compare" target="_blank" rel="noopener">Compare what’s included</a></p>
+                  </div>
+
+                  <div class="field sq-q" id="frequencyField" data-required hidden>
                     <p class="sq-label" id="frequencyLabel">How often?</p>
                     <small class="field-error" aria-live="polite"></small>
-                    <div class="sq-chips" role="radiogroup" aria-labelledby="frequencyLabel">
-                      <label class="sq-chip">
-                        <input type="radio" name="frequency" value="One time" required />
-                        <span>One time</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="radio" name="frequency" value="Weekly" />
-                        <span>Weekly</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="radio" name="frequency" value="Every two weeks" />
-                        <span>Every two weeks</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="radio" name="frequency" value="Monthly" />
-                        <span>Monthly</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="radio" name="frequency" value="Not sure yet" />
-                        <span>Not sure yet</span>
-                      </label>
+                    <div class="sq-chips sq-chips--three" role="radiogroup" aria-labelledby="frequencyLabel">
+                      <label class="sq-chip"><input type="radio" name="frequency" value="weekly" /><span>Weekly</span></label>
+                      <label class="sq-chip"><input type="radio" name="frequency" value="biweekly" /><span>Every two weeks</span></label>
+                      <label class="sq-chip"><input type="radio" name="frequency" value="monthly" /><span>Monthly</span></label>
                     </div>
                   </div>
-                  <div class="sq-tip" id="deepTip" hidden>
-                    <p id="deepTipText"></p>
-                    <label class="sq-check" id="deepTipChoice">
-                      <input type="checkbox" name="deepClean" value="yes" />
-                      <span></span>
-                    </label>
-                  </div>
-                </div>
 
-                <!-- Step 2 -->
-                <div class="wizard-step" data-step="2" data-title="What are we cleaning?">
-                  <p class="sq-help">Include everything you want cleaned. We price from this.</p>
-                  <div class="field sq-q">
-                    <p class="sq-label" id="homeTypeLabel">Type of place</p>
-                    <small class="field-error" aria-live="polite"></small>
-                    <div class="sq-chips" role="radiogroup" aria-labelledby="homeTypeLabel">
-                      <label class="sq-chip">
-                        <input type="radio" name="homeType" value="Apartment" required />
-                        <span>Apartment</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="radio" name="homeType" value="Condo" />
-                        <span>Condo</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="radio" name="homeType" value="Townhouse" />
-                        <span>Townhouse</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="radio" name="homeType" value="Detached" />
-                        <span>Detached house</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="radio" name="homeType" value="Bungalow" />
-                        <span>Bungalow</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="radio" name="homeType" value="Basement unit" />
-                        <span>Basement unit</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="radio" name="homeType" value="Office" />
-                        <span>Office</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="radio" name="homeType" value="Small business" />
-                        <span>Shop or studio</span>
-                      </label>
-                    </div>
-                  </div>
-                  <div class="sq-counters">
-                    <div class="sq-counter">
-                      <label for="bedroomCount" id="bedroomLabel">Bedrooms</label>
-                      <div class="sq-stepper">
-                        <button type="button" data-count-for="bedroomCount" data-by="-1" aria-label="Fewer bedrooms">−</button>
-                        <input type="number" id="bedroomCount" name="bedrooms" min="0" max="6" value="2" inputmode="numeric" />
-                        <button type="button" data-count-for="bedroomCount" data-by="1" aria-label="More bedrooms">+</button>
-                      </div>
-                    </div>
-                    <div class="sq-counter">
-                      <label for="fullBathCount">Full bathrooms</label>
-                      <div class="sq-stepper">
-                        <button type="button" data-count-for="fullBathCount" data-by="-1" aria-label="Fewer full bathrooms">−</button>
-                        <input type="number" id="fullBathCount" name="fullBaths" min="0" max="4" value="1" inputmode="numeric" />
-                        <button type="button" data-count-for="fullBathCount" data-by="1" aria-label="More full bathrooms">+</button>
-                      </div>
-                    </div>
-                    <div class="sq-counter">
-                      <label for="halfBathCount">Half bathrooms</label>
-                      <div class="sq-stepper">
-                        <button type="button" data-count-for="halfBathCount" data-by="-1" aria-label="Fewer half bathrooms">−</button>
-                        <input type="number" id="halfBathCount" name="halfBaths" min="0" max="3" value="0" inputmode="numeric" />
-                        <button type="button" data-count-for="halfBathCount" data-by="1" aria-label="More half bathrooms">+</button>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="field sq-q">
-                    <p class="sq-label" id="areaScopeLabel">What should we clean?</p>
-                    <small class="field-error" aria-live="polite"></small>
-                    <div class="sq-chips sq-chips--one" role="radiogroup" aria-labelledby="areaScopeLabel">
-                      <label class="sq-chip">
-                        <input type="radio" name="areaScope" value="Whole home" checked required />
-                        <span>The whole place</span>
-                      </label>
-                      <label class="sq-chip" id="basementChoice">
-                        <input type="radio" name="areaScope" value="Whole home and basement" />
-                        <span>The whole place and the basement</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="radio" name="areaScope" value="some" />
-                        <span>Only some areas</span>
-                      </label>
-                    </div>
-                  </div>
-                  <div class="field sq-q" id="areasField" hidden>
-                    <p class="sq-label" id="areasLabel">Which areas?</p>
-                    <small class="field-error" aria-live="polite"></small>
-                    <div class="sq-chips" role="group" aria-labelledby="areasLabel">
-                      <label class="sq-chip">
-                        <input type="checkbox" name="commonAreas" value="Kitchen" />
-                        <span>Kitchen</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="checkbox" name="commonAreas" value="Bathrooms" />
-                        <span>Bathrooms</span>
-                      </label>
-                      <label class="sq-chip" data-place="home">
-                        <input type="checkbox" name="commonAreas" value="Bedrooms" />
-                        <span>Bedrooms</span>
-                      </label>
-                      <label class="sq-chip" data-place="home">
-                        <input type="checkbox" name="commonAreas" value="Living room" />
-                        <span>Living room</span>
-                      </label>
-                      <label class="sq-chip" data-place="home">
-                        <input type="checkbox" name="commonAreas" value="Dining area" />
-                        <span>Dining area</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="checkbox" name="commonAreas" value="Hallways / Stairs" />
-                        <span>Hallways and stairs</span>
-                      </label>
-                      <label class="sq-chip" data-place="home">
-                        <input type="checkbox" name="commonAreas" value="Basement" />
-                        <span>Basement</span>
-                      </label>
-                      <label class="sq-chip" data-place="home">
-                        <input type="checkbox" name="commonAreas" value="Laundry room" />
-                        <span>Laundry room</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="checkbox" name="commonAreas" value="Office" />
-                        <span>Office</span>
-                      </label>
-                      <label class="sq-chip" data-place="work">
-                        <input type="checkbox" name="commonAreas" value="Reception" />
-                        <span>Reception or lobby</span>
-                      </label>
-                      <label class="sq-chip" data-place="work">
-                        <input type="checkbox" name="commonAreas" value="Break room" />
-                        <span>Break room</span>
-                      </label>
-                    </div>
-                    <input type="text" id="commonAreaOther" name="commonAreaOther" class="sq-other" placeholder="Somewhere else?" aria-label="Another area" />
-                  </div>
-                </div>
-
-                <!-- Step 3 -->
-                <div class="wizard-step" data-step="3" data-title="How does it look right now?">
-                  <p class="sq-help">No judgment. Be as accurate as you can, because we price from this.</p>
-                  <div class="field sq-q">
-                    <p class="sq-label sq-sr" id="conditionLabel">Condition</p>
+                  <div class="field sq-q" data-required>
+                    <p class="sq-label" id="conditionLabel">How does it look right now?</p>
                     <small class="field-error" aria-live="polite"></small>
                     <div class="sq-list" role="radiogroup" aria-labelledby="conditionLabel">
-                      <label class="sq-row">
-                        <input type="radio" name="conditionLevel" value="2" required />
-                        <span><strong>Tidy</strong><small>Already clean, it just needs upkeep</small></span>
-                      </label>
-                      <label class="sq-row">
-                        <input type="radio" name="conditionLevel" value="4" />
-                        <span><strong>Lived-in</strong><small>Normal dust, crumbs and laundry</small></span>
-                      </label>
-                      <label class="sq-row">
-                        <input type="radio" name="conditionLevel" value="6" />
-                        <span><strong>Messy</strong><small>Build-up in the kitchen or bathrooms</small></span>
-                      </label>
-                      <label class="sq-row">
-                        <input type="radio" name="conditionLevel" value="8" />
-                        <span><strong>Very messy</strong><small>It’s gotten away from us</small></span>
-                      </label>
-                      <label class="sq-row">
-                        <input type="radio" name="conditionLevel" value="10" />
-                        <span><strong>Needs a full reset</strong><small>Heavy build-up in most rooms</small></span>
-                      </label>
+                      <label class="sq-row"><input type="radio" name="condition" value="upkeep" /><span><strong>Regular upkeep</strong><small>Cleaned in the last few weeks. Everyday dust and crumbs.</small></span></label>
+                      <label class="sq-row"><input type="radio" name="condition" value="little" /><span><strong>Needs a little extra attention</strong><small>A month or two since a full clean. Some dust on baseboards, spots on taps.</small></span></label>
+                      <label class="sq-row"><input type="radio" name="condition" value="noticeable" /><span><strong>Noticeable buildup</strong><small>Soap scum in the shower, grease around the stove, dusty trim.</small></span></label>
+                      <label class="sq-row"><input type="radio" name="condition" value="heavy" /><span><strong>Heavy buildup</strong><small>Thick grease or mineral buildup in the kitchen or bathrooms.</small></span></label>
+                      <label class="sq-row"><input type="radio" name="condition" value="extensive" /><span><strong>Extensive cleaning required</strong><small>Most rooms need a full reset.</small></span></label>
+                      <label class="sq-row"><input type="radio" name="condition" value="unknown" /><span><strong>Unsure</strong><small>That’s okay. We’ll show a range.</small></span></label>
                     </div>
                   </div>
+
+                  <div class="sq-tip" id="firstVisitTip" hidden>
+                    <p id="firstVisitText"></p>
+                    <div class="sq-chips" id="firstVisitField" role="radiogroup" aria-labelledby="firstVisitText">
+                      <label class="sq-chip"><input type="radio" name="firstVisit" value="deep" checked /><span>Start with a deep clean</span></label>
+                      <label class="sq-chip"><input type="radio" name="firstVisit" value="once" /><span>Start with a standard clean</span></label>
+                    </div>
+                  </div>
+
                   <div class="field sq-q">
-                    <p class="sq-label" id="hasPetsLabel">Any pets?</p>
-                    <small class="field-error" aria-live="polite"></small>
-                    <div class="sq-chips" role="radiogroup" aria-labelledby="hasPetsLabel">
-                      <label class="sq-chip">
-                        <input type="radio" name="hasPets" value="no" required />
-                        <span>No pets</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="radio" name="hasPets" value="yes" />
-                        <span>Yes</span>
-                      </label>
-                    </div>
+                    <label class="sq-check est-check">
+                      <input type="checkbox" name="unsafe" value="yes" aria-describedby="unsafeHint" />
+                      <span>The home has mould, pests, needles, animal or bodily waste, or piles that block the rooms</span>
+                    </label>
+                    <small class="sq-hint" id="unsafeHint">Please tick this if any of it applies. These jobs need a specialist.</small>
                   </div>
-                  <div class="sq-pair" id="petDetails" hidden>
-                    <div class="field">
-                      <label for="petCount">How many?</label>
-                      <input type="number" id="petCount" name="petCount" min="1" inputmode="numeric" placeholder="2" />
-                    </div>
-                    <div class="field">
-                      <label for="petType">What kind?</label>
-                      <input type="text" id="petType" name="petType" placeholder="1 dog, 1 cat" />
+
+                  <div class="field sq-q" data-required>
+                    <p class="sq-label" id="equipmentLabel">Do you have a working vacuum and clean mop available?</p>
+                    <p class="sq-hint est-hint-top">Using yours means less equipment shared between homes. We bring our own cleaning products, cloths and small tools.</p>
+                    <small class="field-error" aria-live="polite"></small>
+                    <div class="sq-chips" role="radiogroup" aria-labelledby="equipmentLabel">
+                      <label class="sq-chip"><input type="radio" name="equipment" value="both" /><span>Yes, I have both</span></label>
+                      <label class="sq-chip"><input type="radio" name="equipment" value="need-vacuum" /><span>I need a vacuum <em data-tool="need-vacuum">+$15</em></span></label>
+                      <label class="sq-chip"><input type="radio" name="equipment" value="need-mop" /><span>I need a mop <em data-tool="need-mop">+$10</em></span></label>
+                      <label class="sq-chip"><input type="radio" name="equipment" value="need-both" /><span>I need both <em data-tool="need-both">+$20</em></span></label>
+                      <label class="sq-chip"><input type="radio" name="equipment" value="unknown" /><span>I’m not sure</span></label>
                     </div>
                   </div>
                 </div>
 
-                <!-- Step 4 -->
-                <div class="wizard-step" data-step="4" data-title="When, and any extras?">
-                  <p class="sq-help">All optional. Skip anything that doesn’t apply.</p>
-                  <div class="field sq-q">
-                    <p class="sq-label" id="urgencyLabel">When would you like us?</p>
-                    <small class="field-error" aria-live="polite"></small>
-                    <div class="sq-chips" role="radiogroup" aria-labelledby="urgencyLabel">
-                      <label class="sq-chip">
-                        <input type="radio" name="urgency" value="Today or tomorrow" />
-                        <span>Today or tomorrow</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="radio" name="urgency" value="This week" />
-                        <span>This week</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="radio" name="urgency" value="Flexible" />
-                        <span>I’m flexible</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="radio" name="urgency" value="On a date" />
-                        <span>Pick a date</span>
-                      </label>
+                <!-- Extras -->
+                <div class="wizard-step" data-title="Would you like any extras?">
+                  <p class="sq-help">All optional. Skip this if you don’t need any.</p>
+                  <div class="est-extras" id="extrasList">
+                    <p class="est-group">Kitchen</p>
+                    <div class="est-extra" data-extra="oven"><label class="sq-check"><input type="checkbox" /><span><strong>Inside the oven</strong><small>One standard oven</small></span></label><em>$45</em></div>
+                    <div class="est-extra" data-extra="fridge"><label class="sq-check"><input type="checkbox" /><span><strong>Inside the fridge</strong><small>One standard fridge, emptied first</small></span></label><em>$40</em></div>
+                    <div class="est-extra" data-extra="microwave"><label class="sq-check"><input type="checkbox" /><span><strong>Inside the microwave</strong><small>Emptied first</small></span></label><em>$10</em></div>
+                    <div class="est-extra" data-extra="cabinets" data-start="10"><label class="sq-check"><input type="checkbox" /><span><strong>Inside cabinets and drawers</strong><small>Emptied first. Up to 10 for $50, then $5 each.</small></span></label><em>$50</em></div>
+                    <p class="est-group">Around the home</p>
+                    <div class="est-extra" data-extra="windows"><label class="sq-check"><input type="checkbox" /><span><strong>Inside of windows</strong><small>Reachable panes, glass only</small></span></label><em>$10 each</em></div>
+                    <div class="est-extra" data-extra="baseboards"><label class="sq-check"><input type="checkbox" /><span><strong>Detailed baseboards</strong><small id="baseboardsNote">For a standard clean, up to 1,000 sq ft</small></span></label><em>$35</em></div>
+                    <div class="est-extra" data-extra="pethair"><label class="sq-check"><input type="checkbox" /><span><strong>Extra pet hair</strong><small>One area we agree on</small></span></label><em>$25</em></div>
+                    <div class="est-extra" data-extra="linens"><label class="sq-check"><input type="checkbox" /><span><strong>Change the bedsheets</strong><small>Leave clean sheets out for us</small></span></label><em>$10 a bed</em></div>
+                    <div class="est-extra" id="steamExtra" hidden><p class="est-steam"><strong>Steam detailing</strong><small>For one or two areas we agree on, where the surface is suitable. Deep cleans only.</small></p>
+                      <div class="sq-chips sq-chips--three" role="radiogroup" aria-label="Steam detailing">
+                        <label class="sq-chip"><input type="radio" name="steamAreas" value="0" checked /><span>None</span></label>
+                        <label class="sq-chip"><input type="radio" name="steamAreas" value="1" /><span>One area <em data-steam="one"></em></span></label>
+                        <label class="sq-chip"><input type="radio" name="steamAreas" value="2" /><span>Two areas <em data-steam="two"></em></span></label>
+                      </div>
                     </div>
-                  </div>
-                  <div class="field" id="dateField" hidden>
-                    <label for="preferredDate">Which day?</label>
-                    <input type="date" id="preferredDate" name="preferredDate" />
-                    <small class="field-error" aria-live="polite"></small>
-                  </div>
-                  <div class="field sq-q">
-                    <p class="sq-label" id="extrasLabel">Add anything?</p>
-                    <small class="field-error" aria-live="polite"></small>
-                    <div class="sq-chips" role="group" aria-labelledby="extrasLabel">
-                      <label class="sq-chip">
-                        <input type="checkbox" name="extras" value="Inside fridge" />
-                        <span>Inside fridge</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="checkbox" name="extras" value="Inside oven" />
-                        <span>Inside oven</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="checkbox" name="extras" value="Inside cabinets" />
-                        <span>Inside cabinets</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="checkbox" name="extras" value="Greasy stovetop" />
-                        <span>Greasy stovetop</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="checkbox" name="extras" value="Inside windows" />
-                        <span>Inside windows</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="checkbox" name="extras" value="Baseboards" />
-                        <span>Baseboards</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="checkbox" name="extras" value="Walls and doors" />
-                        <span>Walls and doors</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="checkbox" name="extras" value="Dishes" />
-                        <span>Dishes</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="checkbox" name="extras" value="Change bedding" />
-                        <span>Change bedding</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="checkbox" name="extras" value="Pet hair focus" />
-                        <span>Pet hair focus</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="checkbox" name="extras" value="Fragrance-free products" />
-                        <span>Fragrance-free products</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="checkbox" name="extras" value="Use my products" />
-                        <span>Use my products</span>
-                      </label>
-                    </div>
+                    <div class="est-extra"><label class="sq-check"><input type="checkbox" name="somethingElse" /><span><strong>Something else</strong><small>Tell us below and we’ll price it in your quote</small></span></label></div>
                   </div>
                   <div class="field">
-                    <label for="smartquoteNotes">Anything else we should know?</label>
-                    <textarea id="smartquoteNotes" name="quote_notes" rows="3" placeholder="Parking, allergies, the room that bothers you most" aria-describedby="smartquoteNotesHint"></textarea>
-                    <small class="sq-hint" id="smartquoteNotesHint">Tell us about pests, mold, smoke or heavy clutter, so there are no surprises. Please don’t include door codes.</small>
+                    <label for="notes">Anything we should know? <span class="sq-optional">Optional</span></label>
+                    <textarea id="notes" name="notes" rows="3" maxlength="600" placeholder="Parking, pets, allergies, days that suit you, rooms that matter most" aria-describedby="notesHint"></textarea>
+                    <small class="sq-hint" id="notesHint">Please leave out door codes and anything private.</small>
                   </div>
                 </div>
-
-                <!-- Step 5 -->
-                <div class="wizard-step" data-step="5" data-title="Where should we send your price?">
-                  <p class="sq-help">We reply within 12 hours.</p>
-                  <div class="field">
-                    <label for="clientName">Your name</label>
-                    <input type="text" id="clientName" name="name" autocomplete="name" required />
-                    <small class="field-error" aria-live="polite"></small>
-                  </div>
-                  <div class="field sq-q" data-contact-preference>
-                    <p class="sq-label" id="contactLabel">How should we reply?</p>
-                    <small class="field-error" aria-live="polite"></small>
-                    <div class="sq-chips sq-chips--three" role="radiogroup" aria-labelledby="contactLabel">
-                      <label class="sq-chip">
-                        <input type="radio" name="contactPreference" value="Text" />
-                        <span>Text</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="radio" name="contactPreference" value="Email" />
-                        <span>Email</span>
-                      </label>
-                      <label class="sq-chip">
-                        <input type="radio" name="contactPreference" value="Phone" />
-                        <span>Call</span>
-                      </label>
-                    </div>
-                  </div>
-                  <div class="sq-pair">
-                    <div class="field">
-                      <label for="clientPhone">Phone <span class="sq-optional" id="phoneOptional" hidden>Optional</span></label>
-                      <input type="tel" id="clientPhone" name="phone" autocomplete="tel" />
-                      <small class="field-error" aria-live="polite"></small>
-                    </div>
-                    <div class="field">
-                      <label for="clientEmail">Email <span class="sq-optional" id="emailOptional" hidden>Optional</span></label>
-                      <input type="email" id="clientEmail" name="email" autocomplete="email" />
-                      <small class="field-error" aria-live="polite"></small>
-                    </div>
-                  </div>
-                  <div class="field address-field">
-                    <label for="clientAddress">Address of the place <span class="sq-optional">Optional</span></label>
-                    <input type="text" id="clientAddress" name="address" placeholder="Start typing your street address" autocomplete="street-address" aria-describedby="clientAddressHint" />
-                    <small class="sq-hint" id="clientAddressHint">Pick it from the list, or just type it in.</small>
-                    <div class="address-map" id="addressMap" hidden></div>
-                    <small class="field-error" aria-live="polite"></small>
-                  </div>
-                  <details class="sq-more" id="answersBlock">
-                    <summary>Check or change your answers</summary>
-                    <dl class="sq-summary" id="smartquoteSummary"></dl>
-                  </details>
-                  <details class="sq-more">
-                    <summary>Referral code, offers and photos</summary>
-                    <div class="field">
-                      <label for="referralCode">Referral code</label>
-                      <input type="text" id="referralCode" name="referral_code" />
-                      <small class="sq-hint">You get a discount, and they get one on a future clean.</small>
-                    </div>
-                    <label class="sq-check">
-                      <input type="checkbox" id="promoOptIn" name="promo_opt_in" value="yes" />
-                      <span>Dustless Living may text or email me seasonal offers. I can unsubscribe at any time. (Dustless Living Cleaning Services, Hamilton, Ontario, 289-698-9281)</span>
-                    </label>
-                    <label class="sq-check">
-                      <input type="checkbox" id="marketingConsent" name="marketing_consent" value="yes" />
-                      <span>You may use before-and-after photos or short clips of cleaned areas for marketing, with no personal belongings visible.</span>
-                    </label>
-                  </details>
-                  <details class="sq-more">
-                    <summary>How pricing, deposits and photos work</summary>
-                    <p>We send you one flat price based on what you’ve told us here. If your place is very different in person, you choose: agree to a new price, have us clean what the agreed price covers, or cancel. We never charge more unless you agree first. We may ask for photos, a short video or a quick 5–10 minute visit before we confirm the price.</p>
-                    <p>A small deposit secures your booking and is applied to your final invoice. Reschedule or cancel with at least 48 hours’ notice and you get it back in full. With less notice, it’s kept to cover the reserved time. Cash is preferred, and e-transfer is fine too.</p>
-                    <p>To protect both you and Dustless Living, we may take limited before-and-after photos or short video clips of cleaned areas. They’re for your visit recap, quality checks, training and sorting out disputes, and never for marketing without your permission. If you’d rather we didn’t take any, tell us before the visit.</p>
-                  </details>
-                  <div class="field terms-agreement">
-                    <label class="sq-check" for="termsAgree">
-                      <input type="checkbox" id="termsAgree" name="terms_agree" required />
-                      <span>My answers are accurate as far as I know, and I agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a></span>
-                    </label>
-                    <small class="field-error" id="termsAgreeError" aria-live="polite"></small>
-                  </div>
-                  <p class="sq-hint">Sending this doesn’t book a visit. A small deposit holds your date once you’re happy with the price. We use your details to prepare your quote and reply. See our <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
-                </div>
-
-                <div class="wizard-controls">
-                  <button type="button" class="btn btn-soft" id="wizardBackBtn">Back</button>
-                  <button type="button" class="btn btn-primary" id="wizardNextBtn">Next</button>
-                </div>
-                <p id="smartquoteError" class="field-error" aria-live="polite"></p>
               </form>
 
-              <div class="wizard-thankyou" id="smartquoteThankYou" hidden>
-                <h3 id="smartquoteThanksTitle" tabindex="-1">Thank you!</h3>
-                <p>
-                  We’ve got your details and we’ll reply within 12 hours with a flat price. If we need photos or a quick 5–10 minute visit first, we’ll ask. Nothing is booked until we agree on the price and a date.
-                </p>
-                <p>Want to help us price it faster? Text a few photos of the kitchen, bathrooms and any trouble spots.</p>
-                <div class="wizard-thankyou-actions">
-                  <a class="btn btn-primary" href="sms:+12896989281">Text photos to 289-698-9281</a>
-                  <a class="btn btn-soft" href="index.html#services">Browse services</a>
+              <!-- Your estimate -->
+              <div class="est-result" id="estimateResult" hidden>
+                <h2 class="wizard-step-title" id="resultTitle" tabindex="-1">Your estimate</h2>
+                <p class="sq-help" id="resultIntro"></p>
+                <div id="resultSummarySlot"></div>
+
+                <section class="est-block est-request" id="requestBlock" aria-labelledby="requestTitle">
+                  <div id="requestStart">
+                    <button type="button" class="btn btn-primary btn-full" id="requestBtn">Request My Confirmed Quote</button>
+                    <p class="est-note">Free, and it doesn’t book anything. <span class="reply-time">We reply within 12 hours.</span></p>
+                  </div>
+                  <div id="requestPanel" hidden>
+                    <h3 id="requestTitle" tabindex="-1">How would you like to send it?</h3>
+                    <div class="sq-chips est-methods" role="radiogroup" aria-labelledby="requestTitle">
+                      <label class="sq-chip"><input type="radio" name="method" value="text" /><span>Text us</span></label>
+                      <label class="sq-chip"><input type="radio" name="method" value="email" /><span>Email us</span></label>
+                      <label class="sq-chip"><input type="radio" name="method" value="kijiji" /><span>Copy for Kijiji</span></label>
+                      <label class="sq-chip"><input type="radio" name="method" value="site" /><span>Send it from here</span></label>
+                    </div>
+
+                    <div data-method="text" hidden>
+                      <p>This opens your messages with everything filled in. Nothing is sent until you press send.</p>
+                      <a class="btn btn-primary btn-full" id="textLink" href="sms:+12896989281">Open my messages</a>
+                      <p class="est-note">On a computer? Copy the request and text it to <strong>289-698-9281</strong>.</p>
+                      <button type="button" class="btn btn-soft" data-copy>Copy the request</button>
+                    </div>
+                    <div data-method="email" hidden>
+                      <p>This opens your email with everything filled in. Nothing is sent until you press send.</p>
+                      <a class="btn btn-primary btn-full" id="emailLink" href="mailto:dustlessliving@gmail.com">Open my email</a>
+                      <p class="est-note">Nothing opened? Copy the request and email it to <strong>dustlessliving@gmail.com</strong>.</p>
+                      <button type="button" class="btn btn-soft" data-copy>Copy the request</button>
+                    </div>
+                    <div data-method="kijiji" hidden>
+                      <p>Copy the request, then paste it into your Kijiji message to us.</p>
+                      <button type="button" class="btn btn-primary btn-full" data-copy>Copy the request</button>
+                    </div>
+                    <p class="est-copy-status" id="copyStatus" role="status"></p>
+                    <div class="field" id="manualCopy" hidden>
+                      <label for="requestText">Your request</label>
+                      <textarea id="requestText" rows="8" readonly></textarea>
+                    </div>
+
+                    <form data-method="site" id="siteForm" novalidate hidden>
+                      <input type="text" name="_gotcha" class="sq-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+                      <div class="field">
+                        <label for="clientName">Your name</label>
+                        <input type="text" id="clientName" name="name" autocomplete="name" maxlength="80" />
+                        <small class="field-error" aria-live="polite"></small>
+                      </div>
+                      <div class="field sq-q">
+                        <p class="sq-label" id="replyLabel">How should we reply?</p>
+                        <small class="field-error" aria-live="polite"></small>
+                        <div class="sq-chips sq-chips--three" role="radiogroup" aria-labelledby="replyLabel">
+                          <label class="sq-chip"><input type="radio" name="reply" value="Text" /><span>Text</span></label>
+                          <label class="sq-chip"><input type="radio" name="reply" value="Call" /><span>Call</span></label>
+                          <label class="sq-chip"><input type="radio" name="reply" value="Email" /><span>Email</span></label>
+                        </div>
+                      </div>
+                      <div class="field" id="phoneField" hidden>
+                        <label for="clientPhone">Phone number</label>
+                        <input type="tel" id="clientPhone" name="phone" autocomplete="tel" maxlength="30" />
+                        <small class="field-error" aria-live="polite"></small>
+                      </div>
+                      <div class="field" id="emailField" hidden>
+                        <label for="clientEmail">Email</label>
+                        <input type="email" id="clientEmail" name="email" autocomplete="email" maxlength="120" />
+                        <small class="field-error" aria-live="polite"></small>
+                      </div>
+                      <details class="sq-more">
+                        <summary>Address, referral code and offers</summary>
+                        <div class="field address-field">
+                          <label for="clientAddress">Address of the place <span class="sq-optional">Optional</span></label>
+                          <input type="text" id="clientAddress" name="address" placeholder="Start typing your street address" autocomplete="street-address" aria-describedby="clientAddressHint" />
+                          <small class="sq-hint" id="clientAddressHint">We only need this once you’re ready to book.</small>
+                          <div class="address-map" id="addressMap" hidden></div>
+                        </div>
+                        <div class="field">
+                          <label for="referralCode">Referral code <span class="sq-optional">Optional</span></label>
+                          <input type="text" id="referralCode" name="referral" maxlength="40" />
+                          <small class="sq-hint">You get a discount, and they get one on a future clean.</small>
+                        </div>
+                        <label class="sq-check">
+                          <input type="checkbox" name="offers" value="yes" />
+                          <span>Dustless Living may text or email me seasonal offers. I can unsubscribe at any time. (Dustless Living Cleaning Services, Hamilton, Ontario, 289-698-9281)</span>
+                        </label>
+                        <label class="sq-check">
+                          <input type="checkbox" name="photoConsent" value="yes" />
+                          <span>You may use before-and-after photos or short clips of cleaned areas for marketing, with no personal belongings visible.</span>
+                        </label>
+                      </details>
+                      <div class="field terms-agreement">
+                        <label class="sq-check" for="termsAgree">
+                          <input type="checkbox" id="termsAgree" name="terms" />
+                          <span>My answers are accurate as far as I know, and I agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a></span>
+                        </label>
+                        <small class="field-error" aria-live="polite"></small>
+                      </div>
+                      <button type="submit" class="btn btn-primary btn-full" id="sendBtn">Send my request</button>
+                      <p class="field-error" id="sendError" role="alert"></p>
+                      <p class="sq-hint">We use your details to prepare your quote and reply. See our <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
+                    </form>
+                    <div class="est-sent" id="sentNote" hidden>
+                      <h3 id="sentTitle" tabindex="-1">Your request is in</h3>
+                      <p>We’ll check the details and reply within 12 hours. Nothing is booked yet.</p>
+                      <p>Photos help us confirm the price faster. Text us a few of the kitchen, bathrooms and any trouble spots, and leave out anything private.</p>
+                      <a class="btn btn-soft" id="photoLink" href="sms:+12896989281">Text photos to 289-698-9281</a>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="est-block" id="regularBlock" aria-labelledby="regularTitle" hidden>
+                  <h3 id="regularTitle">Keep it that way</h3>
+                  <p class="est-note" id="regularIntro"></p>
+                  <div class="est-regular" id="regularOptions"></div>
+                  <p class="est-note" id="regularNote"></p>
+                </section>
+
+                <details class="sq-more est-block" id="budgetBlock">
+                  <summary>Adjust it to your budget</summary>
+                  <div class="field est-budget-field">
+                    <label for="budget">What would you like to stay under? <span class="sq-optional">Optional</span></label>
+                    <div class="est-money"><span aria-hidden="true">$</span><input type="text" id="budget" inputmode="numeric" maxlength="5" autocomplete="off" /></div>
+                    <small class="sq-hint" id="budgetStatus" role="status"></small>
+                  </div>
+                  <ul class="est-savings" id="savings"></ul>
+                  <p class="est-undo" id="undoRow" hidden><span id="undoText" role="status"></span> <button type="button" class="est-link" id="undoBtn">Undo</button></p>
+                  <div class="field">
+                    <label for="priorities">Want a price for just a few areas? Tell us which matter most. <span class="sq-optional">Optional</span></label>
+                    <input type="text" id="priorities" maxlength="160" placeholder="Kitchen and both bathrooms" autocomplete="off" />
+                    <small class="sq-hint">We’ll send a separate price for those with your quote.</small>
+                  </div>
+                </details>
+
+                <details class="sq-more est-block" id="answersBlock">
+                  <summary>Check or change your answers</summary>
+                  <dl class="sq-summary" id="answersList"></dl>
+                </details>
+
+                <section class="est-block" aria-labelledby="nextTitle">
+                  <h3 id="nextTitle">From estimate to cleaning day</h3>
+                  <ol class="est-status" id="statusList">
+                    <li aria-current="step"><strong>Instant estimate</strong><span>A starting point, not a final price</span></li>
+                    <li><strong>Request sent</strong><span>You choose how</span></li>
+                    <li><strong>We review it</strong><span>By a person, within 12 hours</span></li>
+                    <li><strong>We may ask for more</strong><span>A few photos or a quick visit, if something isn’t clear</span></li>
+                    <li><strong>Confirmed quote</strong><span>What’s included, every fee, any tax and the total, in writing</span></li>
+                    <li><strong>You accept</strong><span>Or change it, or say no thanks</span></li>
+                    <li><strong>Visit booked</strong><span>Once we agree on a date and your deposit is in</span></li>
+                  </ol>
+                </section>
+
+                <details class="sq-more est-block">
+                  <summary>How pricing, deposits and photos work</summary>
+                  <p>Your confirmed quote is one flat price for the rooms and tasks we agree on. If nothing changes, neither does the price, even if the job takes us longer than we expected. If your place is very different in person, you choose: agree to a new price, have us clean what the agreed price covers, or cancel. We never charge more unless you agree first.</p>
+                  <p>A small deposit secures your booking and is applied to your final invoice. Reschedule or cancel with at least 48 hours’ notice and you get it back in full. With less notice, it’s kept to cover the reserved time. Cash is preferred, and e-transfer is fine too. Payment always goes directly to Dustless Living.</p>
+                  <p>To protect both you and Dustless Living, we may take limited before-and-after photos or short video clips of cleaned areas. They’re for your visit recap, quality checks, training and sorting out disputes, and never for marketing without your permission. If you’d rather we didn’t take any, tell us before the visit.</p>
+                </details>
+              </div>
+
+              <div class="est-bar" id="estimateControls">
+                <div id="peekSlot"></div>
+                <div class="wizard-controls">
+                <button type="button" class="est-peek" id="peekBtn" aria-expanded="false" aria-controls="summary"><small>Estimate</small><strong id="peekPrice">–</strong></button>
+                <button type="button" class="btn btn-soft" id="backBtn" hidden>Back</button>
+                <button type="button" class="btn btn-primary" id="nextBtn">Next</button>
                 </div>
               </div>
+              <noscript><p>The estimate needs JavaScript. You can also call or text 289-698-9281.</p></noscript>
+            </div>
+
+            <!-- Running estimate: beside the questions on a computer, behind the price button on a phone -->
+            <aside class="est-summary" id="summary" aria-label="Your estimate so far">
+              <p class="est-summary-label" id="sumLabel">Your estimate</p>
+              <p class="est-price" id="sumPrice" role="status" aria-atomic="true"></p>
+              <p class="est-summary-sub" id="sumSub">Answer a few questions and your price shows up here.</p>
+              <div id="sumBody"></div>
+            </aside>
+          </div>
+
+          <div class="container est-scope">
+            <div>
+              <h2>What we clean, and what we don’t</h2>
+              <p>Your flat price covers the rooms and tasks we agree on. We clean surfaces we can safely reach and work around furniture and personal belongings.</p>
+            </div>
+            <div>
+              <h3>Before we arrive</h3>
+              <ul>
+                <li>Clear the areas you’d like cleaned.</li>
+                <li>Empty the fridge, cabinets or drawers if you’ve added them.</li>
+                <li>Leave out a working vacuum and a clean mop, unless we’re bringing them.</li>
+                <li>Put away cash, jewellery and breakables.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>We don’t</h3>
+              <ul>
+                <li>Move furniture or large appliances, or lift heavy things.</li>
+                <li>Climb on ladders or furniture, or clean what we can’t reach.</li>
+                <li>Handle valuables, or sort and move piles of belongings.</li>
+                <li>Clean up hoarding, biohazards, mould, pests or animal waste.</li>
+              </ul>
             </div>
           </div>
-          <div class="container quote-info-grid">
-            <article class="glass">
-              <h3>What we look at</h3>
-              <ul>
-                <li>Home type, flooring, and special finishes</li>
-                <li>Room counts + recent cleaning history</li>
-                <li>Pets, allergies, and product preferences</li>
-                <li>Add-ons like steam, appliances, or laundry</li>
-              </ul>
-              <p class="muted">
-                The more detail you share, the more precise we can be with timing
-                and price. Everything stays confidential.
-              </p>
-            </article>
-            <article class="glass">
-              <h3>Prep tips before we arrive</h3>
-              <ul>
-                <li>Secure pets in a comfy spot (or let us know if they roam).</li>
-                <li>Gather laundry or linens you’d like refreshed.</li>
-                <li>Note any sentimental items we should avoid moving.</li>
-                <li>Leave us a quick note about parking.</li>
-              </ul>
-              <p class="muted">
-                We bring the cleaners, cloths, vacuum and mop, plus a steam unit
-                for add-ons.
-              </p>
-            </article>
-          </div>
         </section>
-
       </div>
     </main>
 
@@ -682,7 +628,7 @@
             <svg class="brand-logo" role="img" aria-label="Dustless Living"><use href="/images/logo.svg#logo"></use></svg>
             <div>
               <p class="footer-tagline">
-                Flat-price house cleaning on Hamilton Mountain and across Hamilton.
+                Flat-price house cleaning in Hamilton and Burlington.
               </p>
             </div>
           </div>
@@ -742,86 +688,13 @@
         </a>
       </div>
       <div class="container footer-bottom">
-        <p>© 2026 Dustless Living Cleaning Services. All rights reserved.</p>
+        <p>© 2027 Dustless Living Cleaning Services. All rights reserved.</p>
       </div>
     </footer>
 
 
-    <!-- Lead Capture Widget -->
-    <div class="chatbot" id="chatbot">
-      <button
-        class="chatbot-toggle"
-        id="chatbotToggle"
-        aria-label="Open lead capture form"
-      >
-        <span class="chat-icon" aria-hidden="true"></span>
-      </button>
-        <div class="chatbot-window" id="chatbotWindow">
-        <div class="chatbot-header">
-          <h4>Quick Quote Assistant</h4>
-          <button class="chatbot-close" onclick="toggleChatbot(false)">
-            ×
-          </button>
-        </div>
-        <div class="chatbot-body">
-          <form
-            id="chatbotLeadForm"
-            class="chatbot-form"
-            action="https://formspree.io/f/mpqqzyrv"
-            method="POST"
-          >
-            <label>
-              <span>Name *</span>
-              <input type="text" name="name" required />
-            </label>
-            <label>
-              <span>Email *</span>
-              <input type="email" name="email" required />
-            </label>
-            <label>
-              <span>Phone</span>
-              <input type="tel" name="phone" placeholder="Optional" />
-            </label>
-            <label>
-              <span>Service interest</span>
-              <select name="service">
-                <option value="Deep clean">Deep clean / first visit</option>
-                <option value="Maintenance clean">Maintenance clean</option>
-                <option value="Move clean">Move-in / Move-out</option>
-                <option value="Commercial clean">Commercial / studio</option>
-                <option value="Other">Other</option>
-              </select>
-            </label>
-            <label>
-              <span>Timeline</span>
-              <select name="timeline">
-                <option value="This week">This week</option>
-                <option value="Next 2 weeks">Next 2 weeks</option>
-                <option value="Flexible">Flexible</option>
-              </select>
-            </label>
-            <label>
-              <span>Notes</span>
-              <textarea
-                name="notes"
-                rows="2"
-                placeholder="Share rooms, pets, or anything you'd like us to know..."
-              ></textarea>
-            </label>
-            <button type="submit" class="btn btn-primary btn-full">
-              Send details
-            </button>
-            <p class="chatbot-hint">
-              You’ll hear back within 12 hours. We only use this to reply to you. <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>
-            </p>
-            <p id="chatbotLeadStatus" class="chatbot-status"></p>
-          </form>
-        </div>
-      </div>
-    </div>
-
-
     <!-- Main JS -->
     <script src="/main.js"></script>
+    <script src="/js/estimate.js"></script>
   </body>
 </html>
