@@ -627,8 +627,9 @@ body.dark .header {
 
 .brand-logo {
   display: block;
-  height: 27px;
-  aspect-ratio: 628.5 / 91.3;
+  /* Leaves room for the two header buttons on small phones */
+  height: clamp(24px, calc(10vw - 8px), 32px);
+  aspect-ratio: 760.4 / 106;
   color: #0f3a33;
 }
 
@@ -4899,6 +4900,12 @@ body.dark #process {
 
   .burger span {
     width: 24px;
+  }
+
+  body.dark .burger {
+    border-color: rgba(191, 227, 214, 0.35);
+    background: rgba(255, 255, 255, 0.04);
+    box-shadow: none;
   }
 
   /* Mobile-first layout: keep only core conversion sections visible */
