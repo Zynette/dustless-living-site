@@ -55,19 +55,19 @@ function readMessage(body, rates) {
   return null;
 }
 
-module.exports = async (req, res) => {
+module.exports = async (req, res, env = process.env) => {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     return res.status(405).json({ error: "Method not allowed" });
   }
-  const { QUOTE_INBOX_URL, QUOTE_INBOX_KEY } = process.env;
+  const { QUOTE_INBOX_URL, QUOTE_INBOX_KEY } = env;
   if (!QUOTE_INBOX_URL || !QUOTE_INBOX_KEY) {
     return res.status(503).json({ error: "The request list is not connected" });
   }
   let rates = null;
   try {
-    rates = JSON.parse(process.env.ESTIMATE_RATES);
+    rates = JSON.parse(env.ESTIMATE_RATES);
   } catch {
     // A request can still come in without a price
   }

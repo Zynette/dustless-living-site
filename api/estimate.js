@@ -264,7 +264,7 @@ function estimate(body, rates) {
   };
 }
 
-module.exports = (req, res) => {
+module.exports = (req, res, env = process.env) => {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -272,7 +272,7 @@ module.exports = (req, res) => {
   }
   let rates;
   try {
-    rates = JSON.parse(process.env.ESTIMATE_RATES);
+    rates = JSON.parse(env.ESTIMATE_RATES);
   } catch {
     return res.status(503).json({ error: "Prices are not set up" });
   }
