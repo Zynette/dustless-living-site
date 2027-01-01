@@ -242,7 +242,7 @@
                     If you ask for something extra on the day, we’ll tell you whether we can fit it in. We confirm the task and the new total with you in writing before we start it.
                   </li>
                   <li>
-                    The instant estimate on this website is a starting point. Your price is the one in your <strong>confirmed quote</strong>. If the work stays the same, so does the price, even if it takes us longer than we planned.
+                    The instant estimate on this website is a starting point. Your price is the one in your <strong>written quote</strong>. If the work stays the same, so does the price, even if it takes us longer than we planned.
                   </li>
                   <li>
                     All payments go to Dustless Living. A helper who comes along can’t take payment, change your price or arrange visits.
@@ -381,9 +381,9 @@
                     visitor tracking tools.
                   </li>
                   <li>
-                    <strong>Other companies:</strong> Formspree (forms), Mapbox
-                    (maps and address suggestions), Google Fonts and Vercel
-                    (website hosting) help run this website. Each has its own
+                    <strong>Other companies:</strong> Formspree (quote form), Mapbox
+                    (maps and address suggestions), Google (email, saved requests
+                    and fonts) and Vercel (website hosting) help run this website. Each has its own
                     privacy policy.
                   </li>
                   <li>
@@ -551,7 +551,7 @@
       <button
         class="chatbot-toggle"
         id="chatbotToggle"
-        aria-label="Open lead capture form"
+        aria-label="Get an instant estimate"
       >
         <span class="chat-icon" aria-hidden="true"></span>
       </button>
@@ -563,58 +563,12 @@
           </button>
         </div>
         <div class="chatbot-body">
-          <form
-            id="chatbotLeadForm"
-            class="chatbot-form"
-            action="https://formspree.io/f/mpqqzyrv"
-            method="POST"
-          >
-            <label>
-              <span>Name *</span>
-              <input type="text" name="name" required />
-            </label>
-            <label>
-              <span>Email *</span>
-              <input type="email" name="email" required />
-            </label>
-            <label>
-              <span>Phone</span>
-              <input type="tel" name="phone" placeholder="Optional" />
-            </label>
-            <label>
-              <span>Service interest</span>
-              <select name="service">
-                <option value="Deep clean">Deep clean / first visit</option>
-                <option value="Maintenance clean">Maintenance clean</option>
-                <option value="Move clean">Move-in / Move-out</option>
-                <option value="Commercial clean">Commercial / studio</option>
-                <option value="Other">Other</option>
-              </select>
-            </label>
-            <label>
-              <span>Timeline</span>
-              <select name="timeline">
-                <option value="This week">This week</option>
-                <option value="Next 2 weeks">Next 2 weeks</option>
-                <option value="Flexible">Flexible</option>
-              </select>
-            </label>
-            <label>
-              <span>Notes</span>
-              <textarea
-                name="notes"
-                rows="2"
-                placeholder="Share rooms, pets, or anything you'd like us to know..."
-              ></textarea>
-            </label>
-            <button type="submit" class="btn btn-primary btn-full">
-              Send details
-            </button>
-            <p class="chatbot-hint">
-              You’ll hear back within 12 hours. We only use this to reply to you. <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>
-            </p>
-            <p id="chatbotLeadStatus" class="chatbot-status"></p>
-          </form>
+          <p>What would you like cleaned? See your price in about a minute.</p>
+          <a class="btn btn-soft btn-full" href="/quote.html?service=regular">Regular cleaning</a>
+          <a class="btn btn-soft btn-full" href="/quote.html?service=deep">Deep clean</a>
+          <a class="btn btn-soft btn-full" href="/quote.html?service=move">Move-in or move-out</a>
+          <a class="btn btn-soft btn-full" href="/quote.html?service=commercial">Office or studio</a>
+          <p class="chatbot-hint">Something else? Text <a href="sms:+12896989281">289-698-9281</a>.</p>
         </div>
       </div>
     </div>

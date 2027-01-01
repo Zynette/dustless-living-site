@@ -320,7 +320,7 @@
                     <p class="sq-label sq-sr" id="serviceLabel">Type of cleaning</p>
                     <small class="field-error" aria-live="polite"></small>
                     <div class="sq-list" role="radiogroup" aria-labelledby="serviceLabel">
-                      <label class="sq-row est-row"><input type="radio" name="service" value="recurring" /><span><strong>Regular cleaning</strong><small>Weekly, every two weeks or monthly</small><em>from $130</em></span></label>
+                      <label class="sq-row est-row"><input type="radio" name="service" value="recurring" /><span><strong>Regular cleaning</strong><small>Weekly, every 2 weeks or monthly</small><em>from $130</em></span></label>
                       <label class="sq-row est-row"><input type="radio" name="service" value="once" /><span><strong>One-time cleaning</strong><small>A standard clean for a home in good shape</small><em>from $165</em></span></label>
                       <label class="sq-row est-row"><input type="radio" name="service" value="deep" /><span><strong>Deep cleaning</strong><small>Adds baseboards, doors, switches, cabinet fronts and built-up grime</small><em>from $235</em></span></label>
                       <label class="sq-row est-row"><input type="radio" name="service" value="move" /><span><strong>Move-in or move-out</strong><small>A deep clean of an empty home</small><em>from $325</em></span></label>
@@ -334,7 +334,7 @@
                     <small class="field-error" aria-live="polite"></small>
                     <div class="sq-chips sq-chips--three" role="radiogroup" aria-labelledby="frequencyLabel">
                       <label class="sq-chip"><input type="radio" name="frequency" value="weekly" /><span>Weekly</span></label>
-                      <label class="sq-chip"><input type="radio" name="frequency" value="biweekly" /><span>Every two weeks</span></label>
+                      <label class="sq-chip"><input type="radio" name="frequency" value="biweekly" /><span>Every 2 weeks</span></label>
                       <label class="sq-chip"><input type="radio" name="frequency" value="monthly" /><span>Monthly</span></label>
                     </div>
                   </div>
@@ -355,7 +355,7 @@
                   <div class="sq-tip" id="firstVisitTip" hidden>
                     <p id="firstVisitText"></p>
                     <div class="sq-chips" id="firstVisitField" role="radiogroup" aria-labelledby="firstVisitText">
-                      <label class="sq-chip"><input type="radio" name="firstVisit" value="deep" checked /><span>Start with a deep clean</span></label>
+                      <label class="sq-chip"><input type="radio" name="firstVisit" value="deep" /><span>Start with a deep clean</span></label>
                       <label class="sq-chip"><input type="radio" name="firstVisit" value="once" /><span>Start with a standard clean</span></label>
                     </div>
                   </div>
@@ -405,9 +405,15 @@
                     </div>
                     <div class="est-extra"><label class="sq-check"><input type="checkbox" name="somethingElse" /><span><strong>Something else</strong><small>Tell us below and we’ll price it in your quote</small></span></label></div>
                   </div>
+                  <div class="field sq-q">
+                    <label class="sq-check est-check">
+                      <input type="checkbox" name="parking" value="yes" />
+                      <span>Visitors have to pay for parking here</span>
+                    </label>
+                  </div>
                   <div class="field">
                     <label for="notes">Anything we should know? <span class="sq-optional">Optional</span></label>
-                    <textarea id="notes" name="notes" rows="3" maxlength="600" placeholder="Parking, pets, allergies, days that suit you, rooms that matter most" aria-describedby="notesHint"></textarea>
+                    <textarea id="notes" name="notes" rows="3" maxlength="600" placeholder="Pets, allergies, days that suit you, rooms that matter most" aria-describedby="notesHint"></textarea>
                     <small class="sq-hint" id="notesHint">Please leave out door codes and anything private.</small>
                   </div>
                 </div>
@@ -419,115 +425,115 @@
                 <p class="sq-help" id="resultIntro"></p>
                 <div id="resultSummarySlot"></div>
 
-                <section class="est-block est-request" id="requestBlock" aria-labelledby="requestTitle">
-                  <div id="requestStart">
-                    <button type="button" class="btn btn-primary btn-full" id="requestBtn">Request My Confirmed Quote</button>
-                    <p class="est-note">Free, and it doesn’t book anything. <span class="reply-time">We reply within 12 hours.</span></p>
-                  </div>
-                  <div id="requestPanel" hidden>
-                    <h3 id="requestTitle" tabindex="-1">How would you like to send it?</h3>
-                    <div class="sq-chips est-methods" role="radiogroup" aria-labelledby="requestTitle">
-                      <label class="sq-chip"><input type="radio" name="method" value="text" /><span>Text us</span></label>
-                      <label class="sq-chip"><input type="radio" name="method" value="email" /><span>Email us</span></label>
-                      <label class="sq-chip"><input type="radio" name="method" value="kijiji" /><span>Copy for Kijiji</span></label>
-                      <label class="sq-chip"><input type="radio" name="method" value="site" /><span>Send it from here</span></label>
-                    </div>
+                <p class="est-note est-other" id="otherFirst" hidden><span id="otherFirstText"></span> <button type="button" class="est-link" id="otherFirstBtn"></button></p>
 
-                    <div data-method="text" hidden>
-                      <p>This opens your messages with everything filled in. Nothing is sent until you press send.</p>
-                      <a class="btn btn-primary btn-full" id="textLink" href="sms:+12896989281">Open my messages</a>
-                      <p class="est-note">On a computer? Copy the request and text it to <strong>289-698-9281</strong>.</p>
-                      <button type="button" class="btn btn-soft" data-copy>Copy the request</button>
+                <section class="est-block" id="regularBlock" aria-labelledby="regularTitle" hidden>
+                  <h3 id="regularTitle">After your first visit</h3>
+                  <p class="est-note" id="regularIntro">Each regular visit is a standard clean of the same rooms. Picking one doesn’t sign you up.</p>
+                  <div class="est-regular" id="regularOptions" role="radiogroup" aria-labelledby="regularTitle"></div>
+                  <fieldset class="est-repeat" id="repeatExtras" hidden>
+                    <legend>Your extras are for the first visit. Want any every time?</legend>
+                    <div id="repeatList"></div>
+                  </fieldset>
+                  <p class="est-note" id="regularNote"></p>
+                </section>
+
+                <section class="est-block est-request" id="requestBlock" aria-label="Get your written quote">
+                  <div id="requestStart">
+                    <button type="button" class="btn btn-primary btn-full" id="requestBtn">Get my written quote</button>
+                    <p class="est-note">Free, and it doesn’t book anything. We reply <span data-reply-promise>by the end of the next working day</span>.</p>
+                  </div>
+
+                  <div class="est-sent" id="receipt" hidden>
+                    <div id="receiptBody">
+                      <p class="est-receipt-brand">Dustless Living · 289-698-9281</p>
+                      <h3 id="receiptTitle" tabindex="-1">Your request is in</h3>
+                      <dl class="est-lines" id="receiptList"></dl>
+                      <p id="receiptNext"></p>
+                      <p id="receiptEmail" hidden></p>
                     </div>
-                    <div data-method="email" hidden>
-                      <p>This opens your email with everything filled in. Nothing is sent until you press send.</p>
-                      <a class="btn btn-primary btn-full" id="emailLink" href="mailto:dustlessliving@gmail.com">Open my email</a>
-                      <p class="est-note">Nothing opened? Copy the request and email it to <strong>dustlessliving@gmail.com</strong>.</p>
-                      <button type="button" class="btn btn-soft" data-copy>Copy the request</button>
+                    <div class="est-receipt-actions">
+                      <button type="button" class="btn btn-soft" id="printBtn">Print or save</button>
+                      <button type="button" class="btn btn-soft" data-copy="receipt">Copy</button>
+                      <button type="button" class="est-link" id="fixBtn">Fix my contact details</button>
                     </div>
-                    <div data-method="kijiji" hidden>
-                      <p>Copy the request, then paste it into your Kijiji message to us.</p>
-                      <button type="button" class="btn btn-primary btn-full" data-copy>Copy the request</button>
+                    <p class="est-copy-status" id="receiptStatus" role="status"></p>
+                    <div class="est-ask" id="receiptAsk">
+                      <p id="receiptAskText"></p>
+                      <p>Please keep people and personal items out of photos. Rather not send one? A short description or a quick walkthrough works too.</p>
+                      <a class="btn btn-soft" id="photoLink" href="sms:+12896989281">Text it to 289-698-9281</a>
+                    </div>
+                  </div>
+                  <p class="est-changed" id="changedNote" role="status" hidden>You’ve changed your answers since you sent them. Send them again so we quote the right clean.</p>
+
+                  <form id="siteForm" novalidate hidden aria-label="Where to send your quote">
+                    <input type="text" name="_gotcha" class="sq-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+                    <div class="field">
+                      <label for="clientName">Your name</label>
+                      <input type="text" id="clientName" name="name" autocomplete="name" maxlength="80" />
+                      <small class="field-error" aria-live="polite"></small>
+                    </div>
+                    <div class="field sq-q">
+                      <p class="sq-label" id="replyLabel">How should we reply?</p>
+                      <small class="field-error" aria-live="polite"></small>
+                      <div class="sq-chips sq-chips--three" role="radiogroup" aria-labelledby="replyLabel">
+                        <label class="sq-chip"><input type="radio" name="reply" value="Text" /><span>Text</span></label>
+                        <label class="sq-chip"><input type="radio" name="reply" value="Call" /><span>Call</span></label>
+                        <label class="sq-chip"><input type="radio" name="reply" value="Email" /><span>Email</span></label>
+                      </div>
+                    </div>
+                    <div class="field" id="phoneField" hidden>
+                      <label for="clientPhone">Phone number</label>
+                      <input type="tel" id="clientPhone" name="phone" autocomplete="tel" maxlength="30" />
+                      <small class="field-error" aria-live="polite"></small>
+                    </div>
+                    <div class="field" id="emailField" hidden>
+                      <label for="clientEmail">Email</label>
+                      <input type="email" id="clientEmail" name="email" autocomplete="email" maxlength="120" />
+                      <small class="field-error" aria-live="polite"></small>
+                    </div>
+                    <details class="sq-more">
+                      <summary>Add an address, referral code or offers (optional)</summary>
+                      <div class="field address-field">
+                        <label for="clientAddress">Address of the place <span class="sq-optional">Optional</span></label>
+                        <input type="text" id="clientAddress" name="address" placeholder="Start typing your street address" autocomplete="street-address" aria-describedby="clientAddressHint" />
+                        <small class="sq-hint" id="clientAddressHint">We only need this once you’re ready to book.</small>
+                        <div class="address-map" id="addressMap" hidden></div>
+                      </div>
+                      <div class="field">
+                        <label for="referralCode">Referral code <span class="sq-optional">Optional</span></label>
+                        <input type="text" id="referralCode" name="referral" maxlength="40" />
+                        <small class="sq-hint">You get a discount, and they get one on a future clean.</small>
+                      </div>
+                      <label class="sq-check">
+                        <input type="checkbox" name="offers" value="yes" />
+                        <span>Dustless Living may text or email me seasonal offers. I can unsubscribe at any time. (Dustless Living Cleaning Services, Hamilton, Ontario, 289-698-9281)</span>
+                      </label>
+                      <label class="sq-check">
+                        <input type="checkbox" name="photoConsent" value="yes" />
+                        <span>You may use before-and-after photos or short clips of cleaned areas for marketing, with no personal belongings visible.</span>
+                      </label>
+                    </details>
+                    <button type="submit" class="btn btn-primary btn-full" id="sendBtn">Send my request</button>
+                    <p class="field-error" id="sendError" role="alert"></p>
+                    <p class="sq-hint">By sending this, you’re telling us your answers are accurate as far as you know, and you agree to our <a href="/terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>. We use your details to prepare your quote and reply. See our <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
+                  </form>
+
+                  <details class="sq-more est-ways">
+                    <summary>Other ways to send</summary>
+                    <p>These open or copy a message with your answers filled in. It reaches us once you press send.</p>
+                    <div class="est-way-list">
+                      <a class="btn btn-soft" id="textLink" href="sms:+12896989281">Text us</a>
+                      <a class="btn btn-soft" id="emailLink" href="mailto:dustlessliving@gmail.com">Draft an email</a>
+                      <button type="button" class="btn btn-soft" data-copy="request">Copy for Kijiji</button>
                     </div>
                     <p class="est-copy-status" id="copyStatus" role="status"></p>
                     <div class="field" id="manualCopy" hidden>
                       <label for="requestText">Your request</label>
                       <textarea id="requestText" rows="8" readonly></textarea>
                     </div>
-
-                    <form data-method="site" id="siteForm" novalidate hidden>
-                      <input type="text" name="_gotcha" class="sq-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
-                      <div class="field">
-                        <label for="clientName">Your name</label>
-                        <input type="text" id="clientName" name="name" autocomplete="name" maxlength="80" />
-                        <small class="field-error" aria-live="polite"></small>
-                      </div>
-                      <div class="field sq-q">
-                        <p class="sq-label" id="replyLabel">How should we reply?</p>
-                        <small class="field-error" aria-live="polite"></small>
-                        <div class="sq-chips sq-chips--three" role="radiogroup" aria-labelledby="replyLabel">
-                          <label class="sq-chip"><input type="radio" name="reply" value="Text" /><span>Text</span></label>
-                          <label class="sq-chip"><input type="radio" name="reply" value="Call" /><span>Call</span></label>
-                          <label class="sq-chip"><input type="radio" name="reply" value="Email" /><span>Email</span></label>
-                        </div>
-                      </div>
-                      <div class="field" id="phoneField" hidden>
-                        <label for="clientPhone">Phone number</label>
-                        <input type="tel" id="clientPhone" name="phone" autocomplete="tel" maxlength="30" />
-                        <small class="field-error" aria-live="polite"></small>
-                      </div>
-                      <div class="field" id="emailField" hidden>
-                        <label for="clientEmail">Email</label>
-                        <input type="email" id="clientEmail" name="email" autocomplete="email" maxlength="120" />
-                        <small class="field-error" aria-live="polite"></small>
-                      </div>
-                      <details class="sq-more">
-                        <summary>Address, referral code and offers</summary>
-                        <div class="field address-field">
-                          <label for="clientAddress">Address of the place <span class="sq-optional">Optional</span></label>
-                          <input type="text" id="clientAddress" name="address" placeholder="Start typing your street address" autocomplete="street-address" aria-describedby="clientAddressHint" />
-                          <small class="sq-hint" id="clientAddressHint">We only need this once you’re ready to book.</small>
-                          <div class="address-map" id="addressMap" hidden></div>
-                        </div>
-                        <div class="field">
-                          <label for="referralCode">Referral code <span class="sq-optional">Optional</span></label>
-                          <input type="text" id="referralCode" name="referral" maxlength="40" />
-                          <small class="sq-hint">You get a discount, and they get one on a future clean.</small>
-                        </div>
-                        <label class="sq-check">
-                          <input type="checkbox" name="offers" value="yes" />
-                          <span>Dustless Living may text or email me seasonal offers. I can unsubscribe at any time. (Dustless Living Cleaning Services, Hamilton, Ontario, 289-698-9281)</span>
-                        </label>
-                        <label class="sq-check">
-                          <input type="checkbox" name="photoConsent" value="yes" />
-                          <span>You may use before-and-after photos or short clips of cleaned areas for marketing, with no personal belongings visible.</span>
-                        </label>
-                      </details>
-                      <div class="field terms-agreement">
-                        <label class="sq-check" for="termsAgree">
-                          <input type="checkbox" id="termsAgree" name="terms" />
-                          <span>My answers are accurate as far as I know, and I agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a></span>
-                        </label>
-                        <small class="field-error" aria-live="polite"></small>
-                      </div>
-                      <button type="submit" class="btn btn-primary btn-full" id="sendBtn">Send my request</button>
-                      <p class="field-error" id="sendError" role="alert"></p>
-                      <p class="sq-hint">We use your details to prepare your quote and reply. See our <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
-                    </form>
-                    <div class="est-sent" id="sentNote" hidden>
-                      <h3 id="sentTitle" tabindex="-1">Your request is in</h3>
-                      <p>We’ll check the details and reply within 12 hours. Nothing is booked yet.</p>
-                      <p>Photos help us confirm the price faster. Text us a few of the kitchen, bathrooms and any trouble spots, and leave out anything private.</p>
-                      <a class="btn btn-soft" id="photoLink" href="sms:+12896989281">Text photos to 289-698-9281</a>
-                    </div>
-                  </div>
-                </section>
-
-                <section class="est-block" id="regularBlock" aria-labelledby="regularTitle" hidden>
-                  <h3 id="regularTitle">Keep it that way</h3>
-                  <p class="est-note" id="regularIntro"></p>
-                  <div class="est-regular" id="regularOptions"></div>
-                  <p class="est-note" id="regularNote"></p>
+                    <p class="est-note">On a computer? Copy it, then text it to 289-698-9281 or email dustlessliving@gmail.com.</p>
+                  </details>
                 </section>
 
                 <details class="sq-more est-block" id="budgetBlock">
@@ -555,18 +561,19 @@
                   <h3 id="nextTitle">From estimate to cleaning day</h3>
                   <ol class="est-status" id="statusList">
                     <li aria-current="step"><strong>Instant estimate</strong><span>A starting point, not a final price</span></li>
-                    <li><strong>Request sent</strong><span>You choose how</span></li>
-                    <li><strong>We review it</strong><span>By a person, within 12 hours</span></li>
-                    <li><strong>We may ask for more</strong><span>A few photos or a quick visit, if something isn’t clear</span></li>
-                    <li><strong>Confirmed quote</strong><span>What’s included, every fee, any tax and the total, in writing</span></li>
+                    <li><strong>You send it to us</strong><span>We read every one ourselves and reply <span data-reply-promise>by the end of the next working day</span></span></li>
+                    <li><strong>We may ask for more</strong><span>A photo or a quick visit, if something isn’t clear</span></li>
+                    <li><strong>Written quote for the first visit</strong><span>What’s included, every fee, any tax and the total</span></li>
                     <li><strong>You accept</strong><span>Or change it, or say no thanks</span></li>
-                    <li><strong>Visit booked</strong><span>Once we agree on a date and your deposit is in</span></li>
+                    <li><strong>Date and deposit</strong><span>We agree on a day and you send a small deposit</span></li>
+                    <li><strong>Booking confirmed</strong><span>We tell you in writing once both are set</span></li>
+                    <li><strong>After the first visit</strong><span>If you’d like regular cleaning, we confirm that price and you decide then</span></li>
                   </ol>
                 </section>
 
                 <details class="sq-more est-block">
                   <summary>How pricing, deposits and photos work</summary>
-                  <p>Your confirmed quote is one flat price for the rooms and tasks we agree on. If nothing changes, neither does the price, even if the job takes us longer than we expected. If your place is very different in person, you choose: agree to a new price, have us clean what the agreed price covers, or cancel. We never charge more unless you agree first.</p>
+                  <p>Your written quote is one flat price for the rooms and tasks we agree on. If nothing changes, neither does the price, even if the job takes us longer than we expected. If your place is very different in person, you choose: agree to a new price, have us clean what the agreed price covers, or cancel. We never charge more unless you agree first.</p>
                   <p>A small deposit secures your booking and is applied to your final invoice. Reschedule or cancel with at least 48 hours’ notice and you get it back in full. With less notice, it’s kept to cover the reserved time. Cash is preferred, and e-transfer is fine too. Payment always goes directly to Dustless Living.</p>
                   <p>To protect both you and Dustless Living, we may take limited before-and-after photos or short video clips of cleaned areas. They’re for your visit recap, quality checks, training and sorting out disputes, and never for marketing without your permission. If you’d rather we didn’t take any, tell us before the visit.</p>
                 </details>
@@ -695,6 +702,7 @@
 
     <!-- Main JS -->
     <script src="/main.js"></script>
+    <script src="/js/reply-time.js"></script>
     <script src="/js/estimate.js"></script>
   </body>
 </html>

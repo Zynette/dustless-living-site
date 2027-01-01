@@ -466,7 +466,7 @@
                   </button>
                   <div class="accordion-body">
                     <p>
-                      Yes: weekly, every two weeks or monthly. Each regular visit <strong>costs less than a one-time standard clean</strong> of the same home, because there’s less to do each time. The lower price starts once the home is in maintained shape, so the first visit is priced on its own.
+                      Yes: weekly, every 2 weeks or monthly. Each regular visit <strong>costs less than a one-time standard clean</strong> of the same home, because there’s less to do each time. The lower price starts once the home is in maintained shape, so the first visit is priced on its own.
                     </p>
                     <p>
                       If a regular price ever has to change, we’ll tell you in writing at least 30 days ahead, and it starts only if you agree. If you skip a visit, the next one may take longer and cost more. We’ll give you the price before we come.
@@ -592,7 +592,7 @@
       <button
         class="chatbot-toggle"
         id="chatbotToggle"
-        aria-label="Open lead capture form"
+        aria-label="Get an instant estimate"
       >
         <span class="chat-icon" aria-hidden="true"></span>
       </button>
@@ -604,58 +604,12 @@
           </button>
         </div>
         <div class="chatbot-body">
-          <form
-            id="chatbotLeadForm"
-            class="chatbot-form"
-            action="https://formspree.io/f/mpqqzyrv"
-            method="POST"
-          >
-            <label>
-              <span>Name *</span>
-              <input type="text" name="name" required />
-            </label>
-            <label>
-              <span>Email *</span>
-              <input type="email" name="email" required />
-            </label>
-            <label>
-              <span>Phone</span>
-              <input type="tel" name="phone" placeholder="Optional" />
-            </label>
-            <label>
-              <span>Service interest</span>
-              <select name="service">
-                <option value="Deep clean">Deep clean / first visit</option>
-                <option value="Maintenance clean">Maintenance clean</option>
-                <option value="Move clean">Move-in / Move-out</option>
-                <option value="Commercial clean">Commercial / studio</option>
-                <option value="Other">Other</option>
-              </select>
-            </label>
-            <label>
-              <span>Timeline</span>
-              <select name="timeline">
-                <option value="This week">This week</option>
-                <option value="Next 2 weeks">Next 2 weeks</option>
-                <option value="Flexible">Flexible</option>
-              </select>
-            </label>
-            <label>
-              <span>Notes</span>
-              <textarea
-                name="notes"
-                rows="2"
-                placeholder="Share rooms, pets, or anything you'd like us to know..."
-              ></textarea>
-            </label>
-            <button type="submit" class="btn btn-primary btn-full">
-              Send details
-            </button>
-            <p class="chatbot-hint">
-              You’ll hear back within 12 hours. We only use this to reply to you. <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>
-            </p>
-            <p id="chatbotLeadStatus" class="chatbot-status"></p>
-          </form>
+          <p>What would you like cleaned? See your price in about a minute.</p>
+          <a class="btn btn-soft btn-full" href="/quote.html?service=regular">Regular cleaning</a>
+          <a class="btn btn-soft btn-full" href="/quote.html?service=deep">Deep clean</a>
+          <a class="btn btn-soft btn-full" href="/quote.html?service=move">Move-in or move-out</a>
+          <a class="btn btn-soft btn-full" href="/quote.html?service=commercial">Office or studio</a>
+          <p class="chatbot-hint">Something else? Text <a href="sms:+12896989281">289-698-9281</a>.</p>
         </div>
       </div>
     </div>

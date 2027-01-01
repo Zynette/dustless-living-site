@@ -4225,60 +4225,20 @@ body.dark .footer {
   padding: 0.8rem;
   max-height: 360px;
   overflow-y: auto;
-  font-size: 0.78rem;
+  font-size: 0.95rem;
 }
 
-.chatbot-form {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+.chatbot-body p {
+  margin: 0 0 0.7rem;
 }
 
-.chatbot-form label {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  font-size: 0.72rem;
+.chatbot-body .btn {
+  justify-content: center;
+  margin-bottom: 0.5rem;
 }
 
-.chatbot-form label span {
-  color: var(--color-muted);
-  font-weight: 600;
-}
-
-.chatbot-form input,
-.chatbot-form select,
-.chatbot-form textarea {
-  border-radius: 12px;
-  font-size: 0.78rem;
-}
-
-.chatbot-form textarea {
-  resize: vertical;
-}
-
-.chatbot-form button {
-  margin-top: 0.2rem;
-}
-
-.chatbot-hint {
-  font-size: 0.68rem;
-  color: var(--color-muted);
+.chatbot-body .chatbot-hint {
   margin: 0.4rem 0 0;
-}
-
-.chatbot-status {
-  min-height: 1em;
-  font-size: 0.72rem;
-  margin-top: 0.2rem;
-}
-
-.chatbot-status.success {
-  color: #16a34a;
-}
-
-.chatbot-status.error {
-  color: #dc2626;
 }
 
 /* =========================
@@ -6249,8 +6209,14 @@ body.dark .est-intro h1 {
   font-size: 1.45rem;
 }
 
-.est-summary[aria-busy] .est-price {
-  opacity: 0.6;
+/* Old prices stay hidden until the new ones arrive */
+.is-updating :is(#sumBody, .est-row em, #budgetStatus, #savings, #repeatList, #otherFirst),
+.is-unsafe .est-row em {
+  visibility: hidden;
+}
+
+.is-updating .est-request {
+  opacity: 0.55;
 }
 
 .est-summary-sub {
@@ -6413,12 +6379,80 @@ body.dark #bookingForm input[type="checkbox"] {
   text-align: center;
 }
 
-#requestPanel {
-  padding-top: 0.6rem;
+.est-other {
+  margin: 1rem 0 0;
 }
 
-.est-methods {
-  margin: 0.8rem 0 1.2rem;
+.est-row em {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  column-gap: 0.3rem;
+  align-items: baseline;
+}
+
+.est-row em small,
+.est-row small:empty {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+.est-repeat {
+  margin: 1rem 0 0;
+  padding: 0;
+  border: none;
+}
+
+.est-repeat legend {
+  padding: 0;
+  font-weight: 600;
+}
+
+.est-request form {
+  margin-bottom: 1.2rem;
+}
+
+.est-ways {
+  margin-top: 0.6rem;
+}
+
+.est-way-list,
+.est-receipt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.est-way-list .btn,
+.est-receipt-actions .btn,
+.est-ask .btn {
+  min-height: 48px;
+}
+
+.est-receipt-brand {
+  display: none;
+}
+
+.est-sent .est-lines {
+  margin: 0.6rem 0 1rem;
+}
+
+.est-sent .est-lines dd {
+  text-align: right;
+  white-space: normal;
+}
+
+.est-ask {
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--sq-line);
+}
+
+.est-changed {
+  margin: 1rem 0;
+  font-weight: 600;
 }
 
 .est-copy-status {
@@ -6717,7 +6751,7 @@ body.dark .est-scope :is(h2, h3) {
 
   /* The price sits beside the name, and the details get the full width */
   .est-row > span {
-    row-gap: 0.15rem;
+    gap: 0.15rem 0.5rem;
   }
 
   .est-row small {
@@ -6839,5 +6873,85 @@ body.dark .price-list em {
   .price-layout {
     grid-template-columns: 1fr;
     gap: 1.8rem;
+  }
+}
+
+/* =========================
+   A customer's written quote
+   ========================= */
+
+.yq-card {
+  max-width: 680px;
+  padding: 2rem clamp(1.1rem, 5vw, 2.4rem);
+  border-top: 3px solid #b8955a;
+  border-radius: 4px 4px 20px 20px;
+  background: var(--color-surface-2);
+  box-shadow: var(--shadow-soft);
+}
+
+.yq-card :is(h1, h2) {
+  color: #0f3a33;
+  outline: none;
+}
+
+body.dark .yq-card :is(h1, h2) {
+  color: #bfe3d6;
+}
+
+.yq-card h1 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.6rem, 6vw, 2.1rem);
+}
+
+.yq-card h2 {
+  margin: 1.6rem 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.yq-total {
+  margin: 0.8rem 0 0.2rem;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.yq-list {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.yq-list li {
+  margin: 0.35rem 0;
+}
+
+#quoteAnswer {
+  margin-top: 1.6rem;
+}
+
+/* =========================
+   Printed receipt
+   ========================= */
+
+@media print {
+  body:has(#receipt:not([hidden])) * {
+    visibility: hidden;
+  }
+
+  body:has(#receipt:not([hidden])) #receiptBody,
+  #receiptBody * {
+    visibility: visible !important;
+    color: #000000 !important;
+  }
+
+  body:has(#receipt:not([hidden])) #receiptBody {
+    position: fixed;
+    inset: 0;
+    padding: 1.5cm;
+    background: #ffffff;
+  }
+
+  .est-receipt-brand {
+    display: block;
+    font-weight: 700;
   }
 }

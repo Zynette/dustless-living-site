@@ -1,5 +1,6 @@
 // Instant estimate on the quote page.
 // Prices come from /api/estimate. Answers stay in this page's memory only.
+// "plan" is what they'd like after the first visit. It never signs them up.
 (() => {
   const form = document.getElementById("estimateForm");
   if (!form) return;
@@ -18,13 +19,22 @@
   let view = 0;
   let editing = false;
   let answer = null; // last reply from the price service
+  let answeredFor = null; // the answers that reply belongs to
+  let updating = false;
   let pricesDown = false;
+  let plan = null; // "first", "weekly", "biweekly", "monthly", or null until they choose
+  let firstVisit = null; // only when they pick one themselves
+  let everyVisit = new Set(); // extras they want on every regular visit
   let steamOffered = false;
 
-  // The same reference on every try, so a repeat is easy to spot
+  // The same reference and key on every try, so a repeat is easy to spot
   const reference = Array.from(
     crypto.getRandomValues(new Uint8Array(5)),
     (byte) => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[byte % 32]
+  ).join("");
+  const requestKey = Array.from(
+    crypto.getRandomValues(new Uint8Array(16)),
+    (byte) => byte.toString(16).padStart(2, "0")
   ).join("");
 
   const dollars = (amount) =>
@@ -76,17 +86,23 @@
     partial: Boolean(chosen("partial")),
     secondKitchen: checkedAlso().includes("Second kitchen"),
     service: value("service"),
-    frequency: value("service") === "recurring" ? value("frequency") : null,
-    firstVisit: value("firstVisit"),
+    firstVisit,
     condition: value("condition"),
     unsafe: Boolean(chosen("unsafe")),
     equipment: value("equipment"),
+    parking: Boolean(chosen("parking")),
+    everyVisit: [...everyVisit],
     extras: Object.fromEntries(
       extraRows.map((row) => [row.dataset.extra, extraAmount(row)]).filter(([, amount]) => amount)
     ),
     steamAreas: steamOffered && !$("steamExtra").hidden ? Number(value("steamAreas")) : 0,
     somethingElse: Boolean(chosen("somethingElse")),
   });
+
+  const choose = (name, picked) => {
+    const input = form.querySelector(`input[name="${name}"][value="${picked}"]`);
+    if (input) input.checked = true;
+  };
 
   // ---------- Prices ----------
   const cache = new Map();
@@ -95,6 +111,7 @@
   const askForPrice = async () => {
     const ticket = ++latest;
     const key = JSON.stringify(readAnswers());
+    let reply = null;
     try {
       if (!cache.has(key)) {
         const response = await fetch("/api/estimate", {
@@ -106,23 +123,31 @@
         if (!response.ok) throw new Error(`Status ${response.status}`);
         cache.set(key, await response.json());
       }
-      if (ticket !== latest) return;
-      answer = cache.get(key);
-      pricesDown = false;
+      reply = cache.get(key);
     } catch (err) {
-      if (ticket !== latest) return;
-      console.warn("The estimate could not load:", err);
-      answer = null;
-      pricesDown = true;
+      if (ticket === latest) console.warn("The estimate could not load:", err);
     }
-    summary.removeAttribute("aria-busy");
+    if (ticket !== latest) return;
+    answer = reply;
+    answeredFor = reply && key;
+    pricesDown = !reply;
+    setUpdating(false);
     render();
   };
+  // While a new price is on its way, the old one can't be seen or sent
+  const setUpdating = (on) => {
+    updating = on;
+    summary.setAttribute("aria-busy", String(on));
+    layout.classList.toggle("is-updating", on);
+    [$("requestBlock"), $("budgetBlock")].forEach((block) => { block.inert = on; });
+  };
   const refresh = () => {
-    syncQuestions();
-    summary.setAttribute("aria-busy", "true");
     clearTimeout(waiting);
-    waiting = setTimeout(askForPrice, 120);
+    latest += 1; // a reply to older answers no longer counts
+    const same = answeredFor === JSON.stringify(readAnswers());
+    setUpdating(!same && !chosen("unsafe"));
+    if (updating) waiting = setTimeout(askForPrice, 120);
+    render();
   };
 
   // ---------- Questions that depend on other answers ----------
@@ -144,16 +169,20 @@
       $("sizeHint").textContent = "Answer for just the rooms you want cleaned. Add them in the notes on the last step.";
     }
 
-    const canStartStandard = ["upkeep", "little"].includes(condition);
-    const regular = service === "recurring" && Boolean(condition);
+    // Offer a different first visit only where both would do
+    const light = condition === "upkeep" && ["recurring", "help"].includes(service);
+    const extra = condition === "little" && ["recurring", "help", "once"].includes(service);
     const mustBeDeep = condition === "noticeable" && ["recurring", "once", "help"].includes(service);
-    $("firstVisitTip").hidden = !(mustBeDeep || (regular && canStartStandard));
+    if (!light && !extra) firstVisit = null;
+    $("firstVisitTip").hidden = !(light || extra || mustBeDeep);
     $("firstVisitField").hidden = mustBeDeep;
-    $("firstVisitText").textContent = mustBeDeep
-      ? service === "recurring"
-        ? "With noticeable buildup, the first visit needs to be a deep clean. After that, regular visits keep it up at the lower price."
-        : "With noticeable buildup, this needs to be a deep clean. A standard clean wouldn’t get through it."
-      : "How would you like to start? We recommend a deep clean for the first visit, so regular visits can keep it up.";
+    $("firstVisitText").textContent = light
+      ? "A standard clean is enough to start. A deep clean also gets the baseboards, doors, switches and cabinet fronts."
+      : extra
+        ? "It’s been a month or two, so we’d start with a deep clean. It adds the baseboards, doors, switches and cabinet fronts."
+        : "With buildup, the first visit needs to be a deep clean. A standard clean wouldn’t get through it.";
+    const start = firstVisit || (light || service === "once" ? "once" : "deep");
+    form.querySelectorAll('input[name="firstVisit"]').forEach((input) => { input.checked = input.value === start; });
 
     const deep = answer?.first?.types || [];
     const includesDeep = ["deep", "move"].includes(deep[deep.length - 1]);
@@ -167,6 +196,15 @@
       : "For a standard clean, up to 1,000 sq ft";
     $("steamExtra").hidden = !(steamOffered && deep.length === 1 && deep[0] === "deep");
   };
+
+  form.addEventListener("change", ({ target }) => {
+    if (target.name === "firstVisit") firstVisit = target.value;
+    if (target.name === "frequency") plan = target.value;
+    if (target.name === "service") {
+      firstVisit = null;
+      plan = { recurring: value("frequency"), once: "first", deep: "first", move: "first" }[target.value] || null;
+    }
+  });
 
   // ---------- Extras ----------
   extraRows.forEach((row) => {
@@ -211,7 +249,7 @@
 
   // ---------- Words for the estimate ----------
   const SERVICE = { once: "Standard clean", deep: "Deep clean", move: "Move-in or move-out clean" };
-  const OFTEN = { weekly: "Weekly", biweekly: "Every two weeks", monthly: "Monthly" };
+  const OFTEN = { weekly: "Weekly", biweekly: "Every 2 weeks", monthly: "Monthly" };
   const plural = (amount, one, many) => `${amount} ${amount === 1 ? one : many}`;
   const lineName = (line, types) => {
     const extra = form.querySelector(`[data-extra="${line.id}"] strong`)?.textContent;
@@ -232,17 +270,36 @@
       travel: line.high ? "Travel, estimated" : "Travel",
     }[line.id] || extra;
   };
-  const PENDING = {
-    travel: "Travel fee. We’ll work it out from your location.",
-    secondKitchen: "Second kitchen, priced separately",
-    baseboards: "Detailed baseboards for a home this size",
-    somethingElse: "The something else you added",
+  // Work with no price yet, then answers that could change the price: [full line, short name]
+  const OPEN = {
+    travel: ["The travel fee. We’ll work it out from your location.", "travel"],
+    parking: ["Paid parking near you", "parking"],
+    secondKitchen: ["The second kitchen", "second kitchen"],
+    baseboards: ["Detailed baseboards for a home this size, if it’s a standard clean", "baseboards"],
+    somethingElse: ["The something else you added", "something else"],
+    condition: ["The condition. A few photos will settle it.", "condition"],
+    equipment: ["Whether we bring the vacuum and mop", "vacuum and mop"],
+    basement: ["Whether to include the basement", "basement"],
+    rooms: ["Which rooms to clean", "rooms"],
+    size: ["The size. That’s a lot of bedrooms for the size you picked.", "size"],
   };
-  const CONFIRM = {
-    condition: "The condition. A few photos will settle it.",
-    basement: "Whether to include the basement",
-    rooms: "Which rooms to clean",
-    size: "The size. That’s a lot of bedrooms for the size you picked.",
+  const openItems = (visit) => [...visit.pending, ...visit.confirm];
+  const shortNames = (ids) => ids.map((id) => OPEN[id][1]);
+  const andList = (words) =>
+    words.length > 1 ? `${words.slice(0, -1).join(", ")} and ${words[words.length - 1]}` : words[0];
+  const REASON = {
+    light: {
+      once: "You’ve kept it up, so a standard clean is a good place to start.",
+      deep: "You chose a deep clean to start. It also gets the baseboards, doors, switches and cabinet fronts.",
+    },
+    extra: {
+      deep: "It’s been a month or two, so we’d start with a deep clean. It also gets the baseboards, doors, switches and cabinet fronts.",
+      once: "You picked a standard clean. It’s been a month or two, so a deep clean would also get the baseboards, doors, switches and cabinet fronts.",
+    },
+    buildup: "You mentioned soap scum, grease or dusty trim, so the first visit needs to be a deep clean. A standard clean wouldn’t get through it.",
+    unsure: "You weren’t sure how it looks right now, so this runs from a standard clean to a deep clean. A photo or a short description will settle it.",
+    asked: "You asked for a deep clean, so that’s what this covers.",
+    empty: "An empty home gets a deep clean, plus the edges, corners and sills we can reach.",
   };
   const INCLUDED = {
     once: [
@@ -275,12 +332,14 @@
   const NOT_SAFE = "We’re not able to take on homes with mould, pests, biohazards or blocked rooms. A restoration or specialist cleaning company can help you safely.";
 
   const describe = () => {
+    // Checked here first, so it holds even when the price service is down
+    if (chosen("unsafe")) return { kind: "unavailable", title: "We can’t take this one on", sub: NOT_SAFE };
+    if (updating) return { kind: "updating", title: "", sub: "Updating your price…" };
     if (pricesDown) {
-      const row = chosen("service")?.closest("label").querySelector("em");
       return {
         kind: "down",
-        title: row ? `F${row.textContent.slice(1)}` : "",
-        sub: "We can’t load your exact price right now. You can try again, or send your answers and we’ll price it for you.",
+        title: "",
+        sub: "We can’t load prices right now. Your answers are safe. Try again, or send them and we’ll price it for you.",
       };
     }
     if (!answer || answer.outcome === "incomplete") {
@@ -293,20 +352,18 @@
           : "Answer a few questions and your price shows up here.",
       };
     }
-    if (answer.outcome === "unavailable") return { kind: "unavailable", title: "We can’t take this one on", sub: NOT_SAFE };
     if (answer.outcome === "assessment") {
       return answer.reasons.includes("area")
         ? { kind: "assessment", title: "That’s outside our usual area", sub: "We clean in Hamilton and Burlington. If the postal code is a typo, please fix it. If not, send your answers and we’ll tell you if we can fit it in." }
         : { kind: "assessment", title: "Let’s take a closer look", sub: ASSESSMENT };
     }
     const { first } = answer;
-    const regular = value("service") === "recurring";
     return {
       kind: "estimate",
       title: span(first.totalLow, first.totalHigh),
-      sub: `${firstSentence(first.types)}${regular ? ", first visit" : ""}`,
+      sub: `${firstSentence(first.types)}, first visit`,
       tax: first.tax ? "Tax included" : "Before any applicable tax",
-      then: regular ? answer.regular.find((visit) => visit.frequency === value("frequency")) : null,
+      then: answer.regular.find((visit) => visit.frequency === plan),
     };
   };
 
@@ -315,14 +372,15 @@
     syncQuestions();
     const now = describe();
     const first = answer?.first;
-    const open = first && (first.pending.length || answer.unanswered.length);
+    const open = now.kind === "estimate" && first.pending.length;
+    form.classList.toggle("is-unsafe", now.kind === "unavailable");
     summary.dataset.kind = now.kind;
     $("sumLabel").textContent =
-      now.kind !== "estimate" ? "Your estimate" : open ? "Your estimate so far" : "Estimated total";
+      now.kind !== "estimate" ? "Your estimate" : open ? "Subtotal so far" : "Estimated total";
     $("sumPrice").textContent = now.title;
     $("sumSub").textContent = now.sub;
     $("peekPrice").textContent =
-      { estimate: now.title, assessment: "Needs a look", unavailable: "Not available", down: now.title || "Try again" }[now.kind] || "–";
+      { estimate: now.title, assessment: "Needs a look", unavailable: "Not available", updating: "…", down: "Try again" }[now.kind] || "–";
 
     const body = [];
     if (now.kind === "down") {
@@ -334,7 +392,7 @@
       if (now.then) {
         body.push(make("p", { className: "est-then" },
           make("span", { textContent: `Then ${OFTEN[now.then.frequency].toLowerCase()}` }),
-          make("strong", { textContent: `${span(now.then.low, now.then.high)} a visit` })));
+          make("strong", { textContent: `${span(now.then.totalLow, now.then.totalHigh)} a visit` })));
       }
       const rows = first.lines.map((line) => [
         lineName(line, first.types),
@@ -347,22 +405,21 @@
         ...rows.map(([name, price]) =>
           make("div", {}, make("dt", { textContent: name }), make("dd", { textContent: price }))),
         make("div", { className: "est-total" },
-          make("dt", { textContent: open ? "So far" : "Estimated total" }),
+          make("dt", { textContent: open ? "Subtotal so far" : "Estimated total" }),
           make("dd", { textContent: now.title })));
-      const details = make("details", { className: "est-more", open: true }, make("summary", { textContent: "What makes up the price" }), table);
-      const toConfirm = [
-        ...first.pending.map((id) => PENDING[id]),
-        ...answer.confirm.map((id) => CONFIRM[id]),
-      ];
+      const details = make("details", { className: "est-more", open: view !== RESULT || !narrow.matches }, make("summary", { textContent: "What makes up the price" }), table);
+      const toConfirm = openItems(first).map((id) => OPEN[id][0]);
       body.push(details);
       if (toConfirm.length) {
         body.push(make("div", { className: "est-pending" },
           make("p", { textContent: "Still to confirm" }), list(toConfirm)));
       }
-      const last = first.types[first.types.length - 1];
       body.push(make("details", { className: "est-more" },
         make("summary", { textContent: "What’s included" }),
-        list(INCLUDED[last], "est-included"),
+        list(INCLUDED[first.types[0]], "est-included"),
+        ...(first.types.length > 1
+          ? [make("p", { className: "est-note", textContent: "If it needs a deep clean, that also covers:" }), list(INCLUDED.deep.slice(1), "est-included")]
+          : []),
         make("p", { className: "est-note", textContent: "Insides of appliances, cabinets and closets are extra." })));
       body.push(make("p", { className: "est-fine", textContent: `${now.tax}. This is a preliminary estimate. We review your home’s details and confirm the price in writing before you book.` }));
     }
@@ -371,19 +428,24 @@
   };
 
   const renderResult = (now) => {
+    if (now.kind === "updating") return; // the old prices are hidden until the new ones arrive
     const priced = now.kind === "estimate";
     const gone = now.kind === "unavailable";
     $("resultTitle").textContent = priced ? "Here’s your estimate" : gone ? "Thank you for telling us" : "Thanks, that helps";
+    const reason = priced && REASON[answer.first.reason];
     $("resultIntro").textContent = priced
-      ? answer.suggested
-        ? `From your answers, we’d suggest a ${firstSentence(answer.suggested).toLowerCase()}.`
-        : answer.deepNeeded
-          ? "With the buildup you described, this is priced as a deep clean."
-          : ""
+      ? reason[answer.first.type] || reason
       : gone
         ? "If you ticked that box by mistake, go back and change it."
-        : "Send us your answers and we’ll ask for a few photos or a quick visit, then give you one flat price.";
-    $("resultIntro").hidden = !$("resultIntro").textContent;
+        : now.kind === "down"
+          ? "Send us your answers and we’ll work out one flat price."
+          : "Send us your answers and we’ll ask for a few photos or a quick visit, then give you one flat price.";
+    const other = priced && answer.other;
+    $("otherFirst").hidden = !other;
+    if (other) {
+      $("otherFirstText").textContent = other.type === "deep" ? "Prefer a deep clean first?" : "Prefer a standard clean first?";
+      $("otherFirstBtn").textContent = `Switch to ${span(other.totalLow, other.totalHigh)}`;
+    }
     $("requestBlock").hidden = gone;
     $("budgetBlock").hidden = !priced;
     renderRegular(priced);
@@ -391,38 +453,60 @@
     renderAnswers();
     renderRequest();
   };
+  $("otherFirstBtn").addEventListener("click", () => {
+    firstVisit = answer.other.type;
+    refresh();
+    $("resultTitle").focus({ preventScroll: true });
+  });
 
-  // Ongoing prices, compared with a one-time standard clean of the same home
+  // What each regular visit would cost, and the choice of just the first one
+  const planRow = (id, title, note, price) => {
+    const input = make("input", { type: "radio", name: "plan", value: id, checked: plan === id });
+    input.addEventListener("change", () => {
+      plan = id;
+      choose("frequency", id);
+      render();
+      document.querySelector(`input[name="plan"][value="${id}"]`).focus({ preventScroll: true });
+    });
+    return make("label", { className: "sq-row est-row" }, input,
+      make("span", {}, make("strong", { textContent: title }), make("small", { textContent: note }), ...price));
+  };
   const renderRegular = (priced) => {
     const visits = priced ? answer.regular : [];
     $("regularBlock").hidden = !visits.length;
     if (!visits.length) return;
-    const regular = value("service") === "recurring";
-    $("regularTitle").textContent = regular ? "Your regular visits" : "Keep it that way";
-    $("regularIntro").textContent = `For this home, a one-time standard clean is ${span(answer.once.low, answer.once.high)}. Regular visits cost less because there’s less to do each time.`;
     $("regularOptions").replaceChildren(
       ...visits.map((visit) => {
-        const input = make("input", { type: "radio", name: "interest", value: visit.frequency });
-        input.checked = visit.frequency === (regular ? value("frequency") : interest);
+        const open = shortNames(visit.pending);
+        return planRow(
+          visit.frequency,
+          OFTEN[visit.frequency],
+          [
+            visit.frequency === "monthly" && "Once a calendar month",
+            open.length && `Subtotal so far • ${andList(open)} still to confirm`,
+          ].filter(Boolean).join(". "),
+          [make("em", {}, span(visit.totalLow, visit.totalHigh), " ", make("small", { textContent: "per visit" }))]
+        );
+      }),
+      planRow("first", "Only the first visit", "Decide about the rest later", [])
+    );
+    const added = answer.repeat.filter((extra) => extra.price !== null);
+    $("repeatExtras").hidden = !added.length;
+    $("repeatList").replaceChildren(
+      ...added.map(({ id, price }) => {
+        const input = make("input", { type: "checkbox", checked: everyVisit.has(id) });
         input.addEventListener("change", () => {
-          if (regular) {
-            form.querySelector(`input[name="frequency"][value="${visit.frequency}"]`).checked = true;
-            refresh();
-          } else {
-            interest = visit.frequency;
-            renderRequest();
-          }
+          if (input.checked) everyVisit.add(id);
+          else everyVisit.delete(id);
+          refresh();
         });
-        return make("label", { className: "sq-row est-row" }, input,
-          make("span", {},
-            make("strong", { textContent: OFTEN[visit.frequency] }),
-            make("small", { textContent: visit.saves ? `${dollars(visit.saves)} less than a one-time standard clean` : "Standard clean" }),
-            make("em", { textContent: span(visit.low, visit.high) })));
+        return make("label", { className: "sq-check" }, input,
+          make("span", { textContent: `${form.querySelector(`[data-extra="${id}"] strong`).textContent}, every visit (+${dollars(price)})` }));
       })
     );
-    $("regularNote").textContent = `These are per visit, once the home is in maintained shape, and include the same travel and equipment. Extras aren’t included.${regular ? "" : " Picking one just tells us you’re interested. It doesn’t reserve any dates."}`;
+    $("regularNote").textContent =
+      `${answer.first.tax ? "Tax included" : "Before any applicable tax"}. We confirm the regular price once we’ve seen the home.`;
   };
-  let interest = null;
 
   // ---------- Budget ----------
   const saveName = (option) => {
@@ -434,35 +518,35 @@
       bedroom: "Skip one bedroom",
       bathroom: "Skip one full bathroom",
       halfBath: "Skip one half bathroom",
-      standard: "Switch to a standard clean",
-      standardFirst: "Start with a standard clean instead",
+      standard: "Start with a standard clean",
     }[option.id];
-  };
-  const choose = (name, picked) => {
-    const input = form.querySelector(`input[name="${name}"][value="${picked}"]`);
-    if (input) input.checked = true;
   };
   const snapshot = () => ({
     inputs: Array.from(form.elements).filter((input) => "checked" in input).map((input) => [input, input.checked]),
     counts: Array.from(form.querySelectorAll("output"), (output) => [output, output.value]),
+    firstVisit,
+    plan,
   });
   let undo = null;
   const renderSavings = () => {
     const limit = Number($("budget").value.replace(/\D/g, ""));
     const total = answer.first.totalHigh;
+    const open = openItems(answer.first);
+    const gap = `${dollars(Math.abs(limit - total))} ${total <= limit ? "under" : "over"} ${dollars(limit)}`;
     $("budgetStatus").textContent = !limit
       ? ""
-      : total <= limit
-        ? `Your estimate fits within ${dollars(limit)}.`
-        : `Your estimate is ${dollars(total - limit)} over ${dollars(limit)}.`;
+      : open.length
+        ? `So far the first visit is ${gap}. We still need to confirm: ${shortNames(open).join(", ")}.`
+        : `The first visit is ${gap}${answer.first.tax ? "" : ", before any applicable tax"}.`;
     $("savings").replaceChildren(
       ...answer.save.map((option) => {
         const button = make("button", { type: "button", className: "btn btn-soft", textContent: "Apply" });
-        button.setAttribute("aria-label", `${saveName(option)}, saves ${dollars(option.save)}`);
+        button.setAttribute("aria-label", `${saveName(option)}, ${dollars(option.save)} less`);
         button.addEventListener("click", () => {
           undo = snapshot();
           for (const [name, next] of Object.entries(option.change)) {
             if (name === "partial") form.elements.partial.checked = true;
+            else if (name === "firstVisit") firstVisit = next;
             else if (name === "extras") {
               extraRows.forEach((row) => {
                 if (next[row.dataset.extra]) return;
@@ -477,7 +561,7 @@
           $("undoBtn").focus({ preventScroll: true });
         });
         return make("li", {},
-          make("span", {}, make("strong", { textContent: saveName(option) }), make("small", { textContent: `Saves ${dollars(option.save)}` })),
+          make("span", {}, make("strong", { textContent: saveName(option) }), make("small", { textContent: `${dollars(option.save)} less` })),
           button);
       })
     );
@@ -488,6 +572,7 @@
   $("undoBtn").addEventListener("click", () => {
     undo?.inputs.forEach(([input, was]) => { input.checked = was; });
     undo?.counts.forEach(([output, was]) => { output.value = was; });
+    if (undo) ({ firstVisit, plan } = undo);
     extraRows.forEach((row) => {
       const stepper = row.querySelector(".sq-stepper");
       if (stepper) stepper.hidden = !row.querySelector("input").checked;
@@ -499,7 +584,7 @@
   ["budget", "priorities"].forEach((id) =>
     $(id).addEventListener("input", () => {
       if (answer?.first) renderSavings();
-      renderRequest();
+      if (!updating) renderRequest();
     })
   );
 
@@ -514,7 +599,7 @@
     ).join("; ");
 
   const serviceText = () =>
-    value("service") === "recurring" ? `Regular cleaning, ${label("frequency").toLowerCase()}` : label("service");
+    value("service") === "recurring" && OFTEN[plan] ? `Regular cleaning, ${OFTEN[plan].toLowerCase()}` : label("service");
 
   const renderAnswers = () => {
     const rows = [
@@ -538,20 +623,35 @@
     );
   };
 
-  const estimateText = () => {
-    if (!answer?.first) return answer?.outcome === "assessment" ? "Needs an assessment" : "Not shown";
-    const { first } = answer;
-    const regular = value("service") === "recurring" && answer.regular.find((visit) => visit.frequency === value("frequency"));
-    return `${span(first.totalLow, first.totalHigh)} for the ${firstSentence(first.types).toLowerCase()}` +
-      (regular ? `, then ${span(regular.low, regular.high)} ${label("frequency").toLowerCase()}` : "") +
-      (first.tax ? " (tax included)" : " (before tax)");
+  const priced = () => describe().kind === "estimate";
+  const taxText = () => (answer.first.tax ? "tax included" : "before tax");
+  const soFar = (visit) => (visit.pending.length ? " so far" : "");
+  const firstText = () =>
+    `${firstSentence(answer.first.types)} ${span(answer.first.totalLow, answer.first.totalHigh)}${soFar(answer.first)}`;
+  const estimateText = () =>
+    priced()
+      ? `${firstText()}, ${taxText()}`
+      : answer?.outcome === "assessment" && !pricesDown
+        ? "Needs an assessment"
+        : "Not shown, prices could not load";
+  const regularText = (visits) =>
+    `${visits.map((visit) => `${OFTEN[visit.frequency]} ${span(visit.totalLow, visit.totalHigh)}`).join(", ")} per visit${soFar(visits[0])}`;
+  // What's still open, and which visits it touches
+  const openText = () => {
+    const later = new Set(answer.regular.flatMap(openItems));
+    return openItems(answer.first)
+      .map((id) => `${OPEN[id][1]}${later.size && !later.has(id) ? " (first visit)" : ""}`)
+      .join("; ");
   };
+  const planText = () => (plan === "first" ? "Only the first visit" : OFTEN[plan] || "");
 
   // Plain labelled lines, easy to read in a text, an email or a message
-  const requestText = () => {
+  const requestBody = () => {
     const oneLine = (text) => text.replace(/\s*\n\s*/g, " / ").trim();
-    const interested = interest && value("service") !== "recurring" ? OFTEN[interest] : "";
-    const lines = [
+    const budget = $("budget").value.replace(/\D/g, "");
+    const regular = priced() && answer.regular.length;
+    const repeated = regular ? answer.repeat.filter((extra) => everyVisit.has(extra.id)) : [];
+    return [
       ["Area", form.elements.area.value.trim() || "Not given"],
       ["Home", label("home")],
       ["Basement", $("basementField").hidden ? "" : label("basement")],
@@ -561,72 +661,68 @@
       ["Full bathrooms", label("baths")],
       ["Half bathrooms", label("halfBaths")],
       ["Also clean", checkedAlso().join("; ")],
-      ["Cleaning", serviceText()],
-      ["First visit", !$("firstVisitTip").hidden && !$("firstVisitField").hidden ? label("firstVisit") : ""],
+      ["Cleaning", label("service")],
+      ["First visit", priced() ? firstSentence(answer.first.types) : ""],
       ["Condition", label("condition")],
       ["Vacuum and mop", label("equipment")],
+      ["Parking", chosen("parking") ? "Paid parking" : ""],
       ["Extras", extrasText() || "None"],
-      ["Also interested in", interested ? `${interested} visits` : ""],
-      ["Budget", $("budget").value.replace(/\D/g, "") && `$${$("budget").value.replace(/\D/g, "")}`],
+      ["Every visit", repeated.map(({ id }) => form.querySelector(`[data-extra="${id}"] strong`).textContent).join("; ")],
+      ["After that", value("service") === "move" ? "" : planText() || "Not decided"],
+      ["Budget", budget && `$${budget}`],
       ["Priority areas", oneLine($("priorities").value)],
       ["Notes", oneLine(form.elements.notes.value)],
       ["Estimate shown", estimateText()],
-      ["Still to confirm", answer?.first ? answer.first.pending.map((id) => ({ travel: "travel", secondKitchen: "second kitchen", baseboards: "baseboards", somethingElse: "something else" })[id]).join("; ") : ""],
-      ["Reference", `${reference}, format 3`],
-    ].filter(([, text]) => text);
-    return `Dustless Living estimate request\n${lines.map(([name, text]) => `${name}: ${text}`).join("\n")}`;
+      ["Regular visits shown", regular ? `${regularText(answer.regular)}, ${taxText()}` : ""],
+      ["Still to confirm", priced() ? openText() : ""],
+    ].filter(([, text]) => text).map(([name, text]) => `${name}: ${text}`).join("\n");
   };
-
-  const messageText = () => `Hi, I’d like a confirmed quote please.\n\n${requestText()}`;
+  let sent = null; // { body, revision } of the last request that got through
+  const revision = () => (sent ? sent.revision + (sent.body === requestBody() ? 0 : 1) : 1);
+  const requestText = () =>
+    `Dustless Living estimate request\n${requestBody()}\nReference: ${reference}, revision ${revision()}, format 4`;
+  const messageText = () => `Hi, I’d like a written quote please.\n\n${requestText()}`;
 
   // ---------- Sending the request ----------
   let sending = false;
-  let sentText = null;
-  const method = () => document.querySelector('input[name="method"]:checked')?.value || null;
+  const siteForm = $("siteForm");
   const renderRequest = () => {
     const text = messageText();
     // The extra & keeps the message on both iPhone and Android
     $("textLink").href = `sms:${PHONE}?&body=${encodeURIComponent(text)}`;
-    $("emailLink").href = `mailto:${EMAIL}?subject=${encodeURIComponent("Cleaning quote request")}&body=${encodeURIComponent(text.replace(/\n/g, "\r\n"))}`;
+    $("emailLink").href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Cleaning quote request ${reference}`)}&body=${encodeURIComponent(text.replace(/\n/g, "\r\n"))}`;
     $("requestText").value = text;
-    document.querySelectorAll("[data-method]").forEach((panel) => {
-      panel.hidden = panel.dataset.method !== method();
-    });
-    const alreadySent = sentText !== null && sentText === requestText();
-    if (alreadySent) $("siteForm").hidden = true;
-    $("sentNote").hidden = !(alreadySent && method() === "site");
-    $("sendBtn").textContent = sentText === null ? "Send my request" : "Send my updated request";
+    const same = sent?.body === requestBody();
+    $("receipt").hidden = !sent;
+    $("changedNote").hidden = !sent || same;
+    $("requestStart").hidden = Boolean(sent) || !siteForm.hidden;
+    if (sent && !sending) siteForm.hidden = same;
+    $("sendBtn").textContent = sent ? "Send my updated request" : "Send my request";
   };
   $("requestBtn").addEventListener("click", () => {
-    $("requestStart").hidden = true;
-    $("requestPanel").hidden = false;
+    siteForm.hidden = false;
     renderRequest();
-    $("requestTitle").focus({ preventScroll: true });
-    $("requestPanel").scrollIntoView({ block: "nearest" });
+    siteForm.elements.name.focus();
   });
-  document.querySelectorAll('input[name="method"]').forEach((input) =>
-    input.addEventListener("change", () => {
-      $("copyStatus").textContent = "";
-      $("manualCopy").hidden = true;
-      renderRequest();
-    })
-  );
   document.querySelectorAll("[data-copy]").forEach((button) =>
     button.addEventListener("click", async () => {
+      const receipt = button.dataset.copy === "receipt";
+      const text = receipt ? $("receiptBody").innerText : messageText();
+      const status = $(receipt ? "receiptStatus" : "copyStatus");
       try {
-        await navigator.clipboard.writeText(messageText());
-        $("copyStatus").textContent = "Copied. Paste it into your message and press send.";
+        await navigator.clipboard.writeText(text);
+        status.textContent = receipt ? "Copied." : "Copied. Paste it into your message and press send.";
         $("manualCopy").hidden = true;
       } catch {
-        $("copyStatus").textContent = "Your browser blocked copying. Select the text below and copy it.";
-        $("manualCopy").hidden = false;
-        $("requestText").focus();
-        $("requestText").select();
+        status.textContent = receipt
+          ? "Your browser blocked copying. Take a screenshot to keep it."
+          : "Your browser blocked copying. Select the text below and copy it.";
+        $("manualCopy").hidden = receipt;
+        if (!receipt) $("requestText").select();
       }
     })
   );
 
-  const siteForm = $("siteForm");
   const fieldError = (input, message) => {
     const field = input.closest(".field");
     field.classList.toggle("has-error", Boolean(message));
@@ -639,20 +735,66 @@
       $("emailField").hidden = event.target.value !== "Email";
       $("phoneField").hidden = event.target.value === "Email";
     }
+  });
+  // Cleared while they type. Waiting until they leave the field would move
+  // the send button out from under the tap that leaves it.
+  siteForm.addEventListener("input", (event) => {
     if (event.target.closest(".field.has-error")) fieldError(event.target, "");
   });
+
+  // The request list saves it, tells repeats apart and gives the real reply time.
+  // The form service takes over while the list isn't connected, or if it fails twice.
+  let listFailures = 0;
+  const post = async (url, body, headers) => {
+    const response = await fetch(url, { method: "POST", headers, body, signal: AbortSignal.timeout(30000) });
+    if (response.ok) return response.json();
+    throw Object.assign(new Error(`Status ${response.status}`), { status: response.status });
+  };
+  const deliver = async (contact, text) => {
+    if (listFailures < 2) {
+      try {
+        return await post("/api/request", JSON.stringify({
+          action: "request", key: requestKey, reference, contact, text, plan,
+          answers: readAnswers(), shown: estimateText(),
+        }), { "Content-Type": "application/json" });
+      } catch (err) {
+        if (![404, 405, 503].includes(err.status)) {
+          listFailures += 1;
+          throw err;
+        }
+        listFailures = 2; // not connected, so don't ask again
+      }
+    }
+    const data = new FormData();
+    const fields = {
+      _subject: `Estimate request ${reference}, revision ${revision()}`,
+      name: contact.name,
+      reply_by: contact.reply,
+      email: contact.email,
+      _replyto: contact.email,
+      phone: contact.phone,
+      address: contact.address,
+      referral_code: contact.referral,
+      offers_opt_in: contact.offers ? "Yes" : "No",
+      photo_marketing_consent: contact.photos ? "Yes" : "No",
+      message: text,
+    };
+    Object.entries(fields).forEach(([name, text]) => text && data.append(name, text));
+    await post(FORM_ENDPOINT, data, { Accept: "application/json" });
+    return {};
+  };
   siteForm.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (sending || sentText === requestText()) return;
-    const { name, phone, email, terms, referral, offers, photoConsent, _gotcha } = siteForm.elements;
+    if (sending || updating || sent?.body === requestBody()) return;
+    const { name, phone, email, referral, offers, photoConsent, _gotcha } = siteForm.elements;
     const address = $("clientAddress"); // by id, because the address lookup renames the field
     const reply = siteForm.querySelector('input[name="reply"]:checked')?.value;
+    const byEmail = reply === "Email";
     const problems = [
       [name, name.value.trim() ? "" : "Please add your name."],
       [siteForm.querySelector('input[name="reply"]'), reply ? "" : "Please choose how we should reply."],
-      [phone, reply && reply !== "Email" && phone.value.replace(/\D/g, "").length < 10 ? "Please enter your full phone number with the area code." : ""],
-      [email, reply === "Email" && !(email.value.trim() && email.validity.valid) ? "Please enter a valid email address." : ""],
-      [terms, terms.checked ? "" : "Please agree to the Terms & Conditions to continue."],
+      [phone, reply && !byEmail && phone.value.replace(/\D/g, "").length < 10 ? "Please enter your full phone number with the area code." : ""],
+      [email, byEmail && !(email.value.trim() && email.validity.valid) ? "Please enter a valid email address." : ""],
     ].filter(([input, message]) => fieldError(input, message));
     if (problems.length) {
       problems[0][0].focus();
@@ -660,39 +802,27 @@
     }
     if (_gotcha.value) return;
 
-    const request = requestText();
-    const yes = (box) => (box.checked ? "Yes" : "No");
-    const data = new FormData();
-    data.append("_subject", `Estimate request ${reference}`);
-    data.append("name", name.value.trim());
-    data.append("reply_by", reply);
-    if (reply === "Email") {
-      data.append("email", email.value.trim());
-      data.append("_replyto", email.value.trim());
-    } else data.append("phone", phone.value.trim());
-    if (address.value.trim()) data.append("address", address.value.trim());
-    if (referral.value.trim()) data.append("referral_code", referral.value.trim());
-    data.append("offers_opt_in", yes(offers));
-    data.append("photo_marketing_consent", yes(photoConsent));
-    data.append("message", request);
-
+    const contact = {
+      name: name.value.trim(),
+      reply,
+      email: byEmail ? email.value.trim() : "",
+      phone: byEmail ? "" : phone.value.trim(),
+      address: address.value.trim(),
+      referral: referral.value.trim(),
+      offers: offers.checked,
+      photos: photoConsent.checked,
+    };
+    const body = requestBody();
+    const receipt = { revision: revision(), contact, rows: receiptRows(), ask: whatToSend() };
     sending = true;
     $("sendError").textContent = "";
     $("sendBtn").disabled = true;
     $("sendBtn").textContent = "Sending…";
     try {
-      const response = await fetch(FORM_ENDPOINT, {
-        method: "POST",
-        headers: { Accept: "application/json" },
-        body: data,
-        signal: AbortSignal.timeout(20000),
-      });
-      if (!response.ok) throw new Error(`Status ${response.status}`);
-      sentText = request;
+      const saved = await deliver(contact, requestText());
+      sent = { body, revision: saved.revision || receipt.revision };
+      renderReceipt({ ...receipt, ...saved });
       setStatus(2);
-      renderRequest();
-      $("sentTitle").focus({ preventScroll: true });
-      $("sentNote").scrollIntoView({ block: "nearest" });
     } catch (err) {
       console.warn("The request was not sent:", err);
       $("sendError").textContent =
@@ -700,8 +830,61 @@
     } finally {
       sending = false;
       $("sendBtn").disabled = false;
-      if (sentText === null) $("sendBtn").textContent = "Send my request";
+      renderRequest();
     }
+    if (sent?.body === body) {
+      $("receiptTitle").focus({ preventScroll: true });
+      $("receipt").scrollIntoView({ block: "nearest" });
+    }
+  });
+
+  // ---------- The receipt ----------
+  const receiptRows = () => {
+    const visit = priced() && answer.regular.find(({ frequency }) => frequency === plan);
+    const others = priced() ? answer.regular.filter(({ frequency }) => frequency !== plan) : [];
+    return [
+      ["First visit", priced() ? firstText() : estimateText()],
+      ["Extras", extrasText() || "None"],
+      ["After that", visit ? regularText([visit]) : priced() && answer.regular.length ? planText() || "Not decided yet" : ""],
+      [visit ? "Other choices" : "Regular visits", others.length ? regularText(others) : ""],
+      ["Still to confirm", priced() ? openText() : ""],
+      ["Prices", priced() ? `Estimates in Canadian dollars, ${taxText()}` : ""],
+    ].filter(([, text]) => text);
+  };
+  // The one or two things that would settle the price
+  const whatToSend = () => {
+    const open = priced() ? openItems(answer.first) : [];
+    const buildup = ["noticeable", "heavy", "extensive"].includes(value("condition"));
+    return [
+      buildup && "A photo of the shower and the stove",
+      value("condition") === "unknown" && "A photo of the kitchen and a bathroom",
+      !form.elements.area.value.trim() && "Your neighbourhood or postal code",
+      open.includes("secondKitchen") && "A photo of the second kitchen",
+      open.includes("somethingElse") && !form.elements.notes.value.trim() && "What the something else is",
+      open.includes("rooms") && !form.elements.notes.value.trim() && "Which rooms you’d like cleaned",
+      answer?.outcome === "assessment" && !buildup && "A few photos of the main rooms",
+    ].filter(Boolean).slice(0, 2);
+  };
+  const renderReceipt = ({ contact, rows, ask, revision, at, replyBy, email }) => {
+    const when = new Intl.DateTimeFormat("en-CA", { dateStyle: "long", timeStyle: "short", timeZone: "America/Toronto" })
+      .format(at ? new Date(at) : new Date());
+    const deadline = replyBy ? new Date(replyBy) : replyTime.by();
+    const reach = contact.reply === "Email" ? `email ${contact.email}` : `${contact.reply.toLowerCase()} ${contact.phone}`;
+    $("receiptList").replaceChildren(
+      ...[["Request number", revision > 1 ? `${reference}, update ${revision}` : reference], [at ? "Saved" : "Sent", when], ...rows].map(([name, text]) =>
+        make("div", {}, make("dt", { textContent: name }), make("dd", { textContent: text }))));
+    $("receiptNext").textContent = `We’ll check your answers and ${reach} by ${replyTime.say(deadline)}. Nothing is booked, and the price isn’t final until we send it in writing.`;
+    $("receiptEmail").hidden = email !== "accepted";
+    $("receiptEmail").textContent = `We’ve emailed a copy to ${contact.email}. If you don’t see it, check your junk folder.`;
+    $("receiptAsk").hidden = !ask.length;
+    $("receiptAskText").textContent = `This would help us finish your price: ${andList(ask.map((item) => item[0].toLowerCase() + item.slice(1)))}.`;
+    $("photoLink").href = `sms:${PHONE}?&body=${encodeURIComponent(`Request ${reference}: `)}`;
+  };
+  $("printBtn").addEventListener("click", () => window.print());
+  $("fixBtn").addEventListener("click", () => {
+    sent.body = null; // sending again makes it an update to the same request
+    renderRequest();
+    siteForm.elements.name.focus();
   });
   const setStatus = (index) => {
     Array.from($("statusList").children).forEach((item, i) => {
@@ -822,7 +1005,10 @@
     commercial: ["home", "office"],
     airbnb: ["home", "rental"],
   }[new URLSearchParams(window.location.search).get("service")];
-  if (start) choose(...start);
+  if (start) {
+    choose(...start);
+    if (["once", "deep", "move"].includes(start[1])) plan = "first";
+  }
 
   show(0);
   refresh();

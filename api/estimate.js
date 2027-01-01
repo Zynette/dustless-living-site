@@ -5,6 +5,8 @@
 
 const SERVICES = ["recurring", "once", "deep", "move", "help"];
 const FREQUENCIES = ["weekly", "biweekly", "monthly"];
+// Extras someone can ask for on every regular visit. The rest are for the first visit only.
+const REPEATABLE = ["oven", "fridge", "microwave", "windows", "baseboards", "pethair", "linens"];
 const HOMES = ["house", "townhouse", "condo", "basement", "rental", "office", "other"];
 const CONDITIONS = ["upkeep", "little", "noticeable", "heavy", "extensive", "unknown"];
 const BASEMENTS = ["none", "include", "exclude", "unknown"];
@@ -34,12 +36,13 @@ function readAnswers(body, rates) {
     partial: body.partial === true,
     secondKitchen: body.secondKitchen === true,
     service: oneOf(SERVICES, body.service),
-    frequency: oneOf(FREQUENCIES, body.frequency),
     firstVisit: oneOf(["deep", "once"], body.firstVisit),
     condition: oneOf(CONDITIONS, body.condition),
     unsafe: body.unsafe === true,
     equipment: oneOf(EQUIPMENT, body.equipment),
+    parking: body.parking === true,
     extras,
+    everyVisit: REPEATABLE.filter((id) => extras[id] && body.everyVisit?.includes?.(id)),
     steamAreas: rates.steam.on ? wholeNumber(body.steamAreas, 2) || 0 : 0,
     somethingElse: body.somethingElse === true,
   };
@@ -57,9 +60,18 @@ function travelFee(area, rates) {
 const sum = (lines) =>
   lines.reduce((total, line) => [total[0] + line.low, total[1] + line.high], [0, 0]);
 
-// One visit, with each charge on its own line
-function priceVisit(answers, type, rates, { withExtras }) {
+// An extra's price, or null when a home this size needs its own price
+function extraPrice(extra, amount, size) {
+  if (extra.sizeMax && size.max > extra.sizeMax) return null;
+  return extra.covers
+    ? extra.price + Math.max(amount - extra.covers, 0) * extra.more
+    : extra.price * amount;
+}
+
+// One visit, with each charge on its own line. "pending" is work that has no price yet.
+function priceVisit(answers, type, rates) {
   const size = rates.sizes.find((item) => item.id === answers.size);
+  const regular = FREQUENCIES.includes(type);
   const { rooms } = rates;
   const lines = [];
   const pending = [];
@@ -75,27 +87,23 @@ function priceVisit(answers, type, rates, { withExtras }) {
   add("baths", baths * rooms.bath, baths * rooms.bath, baths);
   add("halfBaths", answers.halfBaths * rooms.half, answers.halfBaths * rooms.half, answers.halfBaths);
 
-  if (withExtras) {
-    for (const [id, amount] of Object.entries(answers.extras)) {
-      const extra = rates.extras[id];
-      if (extra.includedIn?.includes(type)) {
-        included.push(id);
-      } else if (extra.sizeMax && size.max > extra.sizeMax) {
-        pending.push(id);
-      } else {
-        const price = extra.covers
-          ? extra.price + Math.max(amount - extra.covers, 0) * extra.more
-          : extra.price * amount;
-        add(id, price, price, amount);
-      }
+  for (const [id, amount] of Object.entries(answers.extras)) {
+    if (regular && !answers.everyVisit.includes(id)) continue;
+    const extra = rates.extras[id];
+    if (extra.includedIn?.includes(type)) {
+      included.push(id);
+      continue;
     }
-    // Steam detailing is only for deep cleans
-    if (answers.steamAreas && type === "deep") {
-      const price = answers.steamAreas === 2 ? rates.steam.two : rates.steam.one;
-      add("steam", price, price, answers.steamAreas);
-    }
-    if (answers.somethingElse) pending.push("somethingElse");
+    const price = extraPrice(extra, amount, size);
+    if (price === null) pending.push(id);
+    else add(id, price, price, amount);
   }
+  // Steam detailing is only for deep cleans
+  if (answers.steamAreas && type === "deep") {
+    const price = answers.steamAreas === 2 ? rates.steam.two : rates.steam.one;
+    add("steam", price, price, answers.steamAreas);
+  }
+  if (answers.somethingElse && !regular) pending.push("somethingElse");
   if (answers.secondKitchen) pending.push("secondKitchen");
 
   const tools = answers.equipment || "unknown";
@@ -104,6 +112,7 @@ function priceVisit(answers, type, rates, { withExtras }) {
   const travel = travelFee(answers.area, rates);
   if (travel) lines.push({ id: "travel", amount: 1, low: travel[0], high: travel[1] });
   else pending.push("travel");
+  if (answers.parking) pending.push("parking");
 
   const [low, high] = sum(lines);
   return { type, lines, pending, included, low, high };
@@ -121,15 +130,20 @@ function needsAssessment(answers, rates) {
   return reasons;
 }
 
-// Which cleans the first visit could be, given the condition
-function firstVisitTypes(answers) {
-  const { service, condition, firstVisit } = answers;
-  if (service === "move" || service === "deep") return [service];
-  if (condition === "noticeable") return ["deep"];
-  if (condition === "unknown") return ["once", "deep"];
-  if (service === "recurring") return [firstVisit || "deep"];
-  if (service === "help") return [condition === "little" ? "deep" : "once"];
-  return ["once"];
+// Which cleans the first visit could be, and why.
+// "other" is a clean they can switch to. Regular visits never set the first price.
+function firstVisitPlan({ service, condition, firstVisit }) {
+  if (service === "move") return { types: ["move"], reason: "empty" };
+  if (service === "deep") return { types: ["deep"], reason: "asked" };
+  if (condition === "noticeable") return { types: ["deep"], reason: "buildup" };
+  if (condition === "unknown") return { types: ["once", "deep"], reason: "unsure" };
+  const recommended = condition === "little" ? "deep" : "once";
+  const type = firstVisit || (service === "once" ? "once" : recommended);
+  return {
+    types: [type],
+    reason: condition === "little" ? "extra" : "light",
+    other: type === "deep" ? "once" : "deep",
+  };
 }
 
 function withTax(visit, rates) {
@@ -144,11 +158,10 @@ function withTax(visit, rates) {
 }
 
 function firstVisitPrice(answers, rates) {
-  const options = firstVisitTypes(answers).map((type) =>
-    priceVisit(answers, type, rates, { withExtras: true })
-  );
+  const { types, reason } = firstVisitPlan(answers);
+  const options = types.map((type) => priceVisit(answers, type, rates));
   const [standard, deep] = options;
-  const visit = { ...options[options.length - 1], types: options.map((option) => option.type) };
+  const visit = { ...options[options.length - 1], types, reason };
   if (deep) {
     // Condition not known yet: show from the standard price to the deep price.
     // Anything a deep clean already covers goes into the low end of that line.
@@ -159,6 +172,7 @@ function firstVisitPrice(answers, rates) {
       .map((line) =>
         line.id === "base" ? { ...line, low: standard.lines[0].low + extraWork } : line
       );
+    visit.pending = [...new Set([...standard.pending, ...deep.pending])];
     [visit.low, visit.high] = sum(visit.lines);
   }
   return withTax(visit, rates);
@@ -178,12 +192,8 @@ function waysToSave(answers, first, rates) {
   if (answers.steamAreas) changes.push(["extra:steam", { steamAreas: 0 }]);
   // A standard clean only suits a home without noticeable buildup
   const canBeStandard = ["upkeep", "little"].includes(answers.condition);
-  if (canBeStandard && answers.service === "deep") changes.push(["standard", { service: "once" }]);
-  if (canBeStandard && answers.service === "help" && first.type === "deep") {
-    changes.push(["standard", { service: "once" }]);
-  }
-  if (canBeStandard && answers.service === "recurring" && first.type === "deep") {
-    changes.push(["standardFirst", { firstVisit: "once" }]);
+  if (canBeStandard && first.type === "deep") {
+    changes.push(["standard", answers.service === "deep" ? { service: "once", firstVisit: "once" } : { firstVisit: "once" }]);
   }
   return changes
     .map(([id, change]) => {
@@ -205,7 +215,7 @@ function estimate(body, rates) {
     equipment: rates.equipment,
     steam: rates.steam.on ? { one: rates.steam.one, two: rates.steam.two } : null,
   };
-  const reply = { format: 3, rates: rates.version, menu };
+  const reply = { format: 4, rates: rates.version, menu };
 
   if (answers.unsafe) return { ...reply, outcome: "unavailable" };
   const reasons = needsAssessment(answers, rates);
@@ -214,43 +224,42 @@ function estimate(body, rates) {
   const missing = ["home", "size", "beds", "baths", "halfBaths", "service"].filter(
     (key) => answers[key] === null
   );
-  if (answers.service === "recurring" && !answers.frequency) missing.push("frequency");
   if (missing.length) return { ...reply, outcome: "incomplete", missing };
 
   // Until the condition is chosen, price it as not sure
   const unanswered = ["condition", "equipment"].filter((key) => answers[key] === null);
   answers.condition ||= "unknown";
 
-  const first = firstVisitPrice(answers, rates);
-  const plain = (type) => {
-    const { totalLow: low, totalHigh: high, lines } = withTax(
-      priceVisit(answers, type, rates, { withExtras: false }),
-      rates
-    );
-    return { low, high, lines };
-  };
-  const once = plain("once");
-  const regular = FREQUENCIES.map((frequency) => {
-    const visit = plain(frequency);
-    return { frequency, ...visit, saves: Math.max(once.high - visit.high, 0) };
-  });
   const size = rates.sizes.find((item) => item.id === answers.size);
+  // Answers that could still change the price of every visit
+  const confirm = [
+    answers.equipment === null || answers.equipment === "unknown" ? "equipment" : null,
+    answers.basement === "unknown" ? "basement" : null,
+    answers.partial ? "rooms" : null,
+    answers.beds > size.bedsUsual ? "size" : null,
+  ].filter(Boolean);
+  const first = firstVisitPrice(answers, rates);
+  const { other } = firstVisitPlan(answers);
 
   return {
     ...reply,
     outcome: "estimate",
-    first,
-    regular: answers.service === "move" ? [] : regular,
-    once: { low: once.low, high: once.high },
-    deepNeeded: answers.condition === "noticeable" && !["deep", "move"].includes(answers.service),
-    suggested: answers.service === "help" ? first.types : null,
+    first: { ...first, confirm: answers.condition === "unknown" ? ["condition", ...confirm] : confirm },
+    other: other ? firstVisitPrice({ ...answers, service: "recurring", firstVisit: other }, rates) : null,
+    regular:
+      answers.service === "move"
+        ? []
+        : FREQUENCIES.map((frequency) => ({
+            frequency,
+            ...withTax(priceVisit(answers, frequency, rates), rates),
+            confirm,
+          })),
+    // What each chosen extra would add to every regular visit. null needs its own price.
+    repeat: REPEATABLE.filter((id) => answers.extras[id]).map((id) => ({
+      id,
+      price: extraPrice(rates.extras[id], answers.extras[id], size),
+    })),
     unanswered,
-    confirm: [
-      answers.condition === "unknown" && "condition",
-      answers.basement === "unknown" && "basement",
-      answers.partial && "rooms",
-      answers.beds > size.bedsUsual && "size",
-    ].filter(Boolean),
     save: waysToSave(answers, first, rates),
   };
 }

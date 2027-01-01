@@ -171,7 +171,7 @@
                 <div class="icon-circle">🏡</div>
                 <h3>Residential Cleaning</h3>
                 <p>
-                  Weekly, every two weeks, monthly or one time, for homes in good shape.
+                  Weekly, every 2 weeks, monthly or one time, for homes in good shape.
                 </p>
                 <p class="service-from">Regular from $130 · One-time from $165</p>
                 <button
@@ -382,8 +382,8 @@
               </article>
               <article class="glass">
                 <span class="flow-step">2</span>
-                <h4>Get your confirmed quote</h4>
-                <p>We review the details and reply within 12 hours. Your quote lists the work, every fee, any tax and the total. We book a date once you accept.</p>
+                <h4>Get your written quote</h4>
+                <p>We review the details and reply <span data-reply-promise>by the end of the next working day</span>. Your quote lists the work, every fee, any tax and the total. We book a date once you accept.</p>
               </article>
               <article class="glass">
                 <span class="flow-step">3</span>
@@ -485,7 +485,7 @@
     </div>
 
     <div class="chatbot" id="chatbot">
-      <button class="chatbot-toggle" id="chatbotToggle">💬</button>
+      <button class="chatbot-toggle" id="chatbotToggle" aria-label="Get an instant estimate">💬</button>
       <div class="chatbot-window" id="chatbotWindow">
         <div class="chatbot-header">
           <h4>Quick Quote Assistant</h4>
@@ -494,54 +494,12 @@
           </button>
         </div>
         <div class="chatbot-body">
-          <form
-            id="chatbotLeadForm"
-            class="chatbot-form"
-            action="https://formspree.io/f/mpqqzyrv"
-            method="POST"
-          >
-            <label>
-              <span>Name *</span>
-              <input type="text" name="name" required />
-            </label>
-            <label>
-              <span>Email *</span>
-              <input type="email" name="email" required />
-            </label>
-            <label>
-              <span>Phone</span>
-              <input type="tel" name="phone" placeholder="Optional" />
-            </label>
-            <label>
-              <span>Service interest</span>
-              <select name="service">
-                <option value="Deep clean">Deep clean / first visit</option>
-                <option value="Maintenance clean">Maintenance clean</option>
-                <option value="Move clean">Move-in / Move-out</option>
-                <option value="Commercial clean">Commercial / studio</option>
-                <option value="Other">Other</option>
-              </select>
-            </label>
-            <label>
-              <span>Timeline</span>
-              <select name="timeline">
-                <option value="This week">This week</option>
-                <option value="Next 2 weeks">Next 2 weeks</option>
-                <option value="Flexible">Flexible</option>
-              </select>
-            </label>
-            <label>
-              <span>Notes</span>
-              <textarea
-                name="notes"
-                rows="2"
-                placeholder="Share rooms, pets, or anything you'd like us to know..."
-              ></textarea>
-            </label>
-            <button type="submit" class="btn btn-primary btn-full">Send details</button>
-            <p class="chatbot-hint">You’ll hear back within 12 hours. We only use this to reply to you. <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a></p>
-            <p id="chatbotLeadStatus" class="chatbot-status"></p>
-          </form>
+          <p>What would you like cleaned? See your price in about a minute.</p>
+          <a class="btn btn-soft btn-full" href="/quote.html?service=regular">Regular cleaning</a>
+          <a class="btn btn-soft btn-full" href="/quote.html?service=deep">Deep clean</a>
+          <a class="btn btn-soft btn-full" href="/quote.html?service=move">Move-in or move-out</a>
+          <a class="btn btn-soft btn-full" href="/quote.html?service=commercial">Office or studio</a>
+          <p class="chatbot-hint">Something else? Text <a href="sms:+12896989281">289-698-9281</a>.</p>
         </div>
       </div>
     </div>
@@ -550,5 +508,6 @@
 
     <!-- Main JS -->
     <script src="/main.js"></script>
+    <script src="/js/reply-time.js"></script>
   </body>
 </html>

@@ -425,7 +425,7 @@
     residential: {
       title: "Residential Cleaning",
       intro:
-        "A standard clean for homes in good shape: weekly, every two weeks, monthly or one time.",
+        "A standard clean for homes in good shape: weekly, every 2 weeks, monthly or one time.",
       subcopy: "Regular visits from $130. One-time from $165.",
       bullets: [
         "Dusting the surfaces we can safely reach",
