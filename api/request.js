@@ -1,6 +1,6 @@
 // api/request.js
-// Hands a quote request, or a customer's answer to a written quote, to the
-// private request list. QUOTE_INBOX_URL and QUOTE_INBOX_KEY connect the list.
+// Hands a quote request, a photo, or a customer's answer to a written quote to
+// the private request list. QUOTE_INBOX_URL and QUOTE_INBOX_KEY connect the list.
 // Without them this replies 503, and the page sends the request another way.
 // Nothing is stored or logged here. A price from the browser is only passed on
 // as what the customer saw. The list works out its own.
@@ -11,6 +11,8 @@ const text = (value, max) => (typeof value === "string" ? value.trim().slice(0, 
 const PLANS = ["first", "weekly", "biweekly", "monthly"];
 const REPLIES = ["Text", "Call", "Email"];
 const SECRET = /^[A-Za-z0-9-]{20,80}$/;
+const SHOWS = ["kitchen", "bathroom", "floors", "spots", "blocked", "petHair", "secondKitchen", "rooms", "other"];
+const PHOTO_MAX = 500000; // characters of base64. Small enough for the free hosting to pass on quickly
 
 // Keep only what we expect. Returns null when something needed is missing.
 function readRequest(body, rates) {
@@ -45,9 +47,23 @@ function readRequest(body, rates) {
   };
 }
 
+// One photo for a request that's already in. It's only ever passed to the private list.
+// The browser has already made it smaller and taken out its location.
+function readPhoto(body) {
+  const who = [body.key, body.token].filter((id) => SECRET.test(id));
+  if (who.length !== 1 || body.consent !== true || !SHOWS.includes(body.shows)) return null;
+  if (typeof body.photo !== "string" || body.photo.length > PHOTO_MAX) return null;
+  if (!/^\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(body.photo)) return null; // a JPEG, and nothing else
+  return { action: "photo", key: body.key, token: body.token, shows: body.shows, photo: body.photo };
+}
+
 function readMessage(body, rates) {
   if (body?.action === "request") return readRequest(body, rates);
+  if (body?.action === "photo") return readPhoto(body);
   if (!SECRET.test(body?.token)) return null;
+  if (body.action === "details") return { action: "details", token: body.token };
+  // Sent last, so the words can be empty when they only added photos
+  if (body.action === "addDetails") return { action: "addDetails", token: body.token, words: text(body.words, 1500) };
   if (body.action === "quote") return { action: "quote", token: body.token };
   if (body.action === "answer" && ["accept", "no"].includes(body.answer)) {
     return { action: "answer", token: body.token, answer: body.answer };
@@ -73,7 +89,8 @@ module.exports = async (req, res, env = process.env) => {
   }
   let message = null;
   try {
-    if (JSON.stringify(req.body).length < 20000) message = readMessage(req.body, rates);
+    const most = req.body?.action === "photo" ? PHOTO_MAX + 1000 : 20000;
+    if (JSON.stringify(req.body).length < most) message = readMessage(req.body, rates);
   } catch {
     // Handled below, like any request we can't read
   }

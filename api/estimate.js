@@ -11,10 +11,26 @@ const HOMES = ["house", "townhouse", "condo", "basement", "rental", "office", "o
 const CONDITIONS = ["upkeep", "little", "noticeable", "heavy", "extensive", "unknown"];
 const BASEMENTS = ["none", "include", "exclude", "unknown"];
 const EQUIPMENT = ["both", "need-vacuum", "need-mop", "need-both", "unknown"];
+// What they picked from the example photos for each part of the home.
+// "skip" is a part they don't want cleaned.
+const AREAS = ["kitchen", "bathroom", "floors"];
+const LOOKS = ["kept", "lived", "buildup", "heavy", "unknown", "skip"];
 
 const oneOf = (list, value) => (list.includes(value) ? value : null);
 const wholeNumber = (value, max) =>
   Number.isInteger(value) && value >= 0 && value <= max ? value : null;
+
+// The part that needs the most work decides, so nobody has to sum up their whole home.
+// null means there's still a part to answer.
+function conditionFrom(looks) {
+  const seen = AREAS.map((area) => looks[area]).filter((look) => look !== "skip");
+  const heavy = seen.filter((look) => look === "heavy").length;
+  if (heavy) return heavy > 1 ? "extensive" : "heavy";
+  if (seen.includes("buildup")) return "noticeable";
+  if (!seen.length || seen.includes(null)) return null;
+  if (seen.includes("unknown")) return "unknown";
+  return seen.includes("lived") ? "little" : "upkeep";
+}
 
 // Keep only known answers. Anything else counts as not answered.
 function readAnswers(body, rates) {
@@ -25,6 +41,7 @@ function readAnswers(body, rates) {
     const amount = wholeNumber(body.extras?.[id], extra.max);
     if (amount) extras[id] = amount;
   }
+  const looks = body.looks && Object.fromEntries(AREAS.map((area) => [area, oneOf(LOOKS, body.looks[area])]));
   return {
     area: typeof body.area === "string" ? body.area.trim().slice(0, 60) : "",
     home: oneOf(HOMES, body.home),
@@ -37,8 +54,13 @@ function readAnswers(body, rates) {
     secondKitchen: body.secondKitchen === true,
     service: oneOf(SERVICES, body.service),
     firstVisit: oneOf(["deep", "once"], body.firstVisit),
-    condition: oneOf(CONDITIONS, body.condition),
+    looks: looks || {},
+    condition: looks ? conditionFrom(looks) : oneOf(CONDITIONS, body.condition),
     unsafe: body.unsafe === true,
+    spots: body.spots === true, // dark spots that could be mould
+    blocked: body.blocked === true, // rooms that are hard to walk through
+    petHair: body.petHair === true, // a lot of it, in most rooms
+    contents: body.contents === true, // a move, but the home won't be empty
     equipment: oneOf(EQUIPMENT, body.equipment),
     parking: body.parking === true,
     extras,
@@ -127,7 +149,21 @@ function needsAssessment(answers, rates) {
   if (answers.size === "unknown" || answers.size === "over-3000") reasons.push(answers.size);
   if ([answers.beds, answers.baths, answers.halfBaths].includes("more")) reasons.push("rooms");
   if (answers.condition === "heavy" || answers.condition === "extensive") reasons.push("buildup");
+  if (answers.spots) reasons.push("spots");
+  if (answers.blocked) reasons.push("blocked");
   return reasons;
+}
+
+// Where a photo or a few words would settle the price. Most homes don't need any.
+function worthShowing(answers, reasons) {
+  return [
+    ...AREAS.filter((area) => ["heavy", "unknown"].includes(answers.looks[area])),
+    ...["spots", "blocked"].filter((reason) => reasons.includes(reason)),
+    answers.petHair && "petHair",
+    answers.secondKitchen && "secondKitchen",
+    ["office", "rental", "layout"].some((reason) => reasons.includes(reason)) && "rooms",
+    ["unknown", "over-3000", "rooms"].some((reason) => reasons.includes(reason)) && "size",
+  ].filter(Boolean);
 }
 
 // Which cleans the first visit could be, and why.
@@ -219,13 +255,15 @@ function estimate(body, rates) {
 
   if (answers.unsafe) return { ...reply, outcome: "unavailable" };
   const reasons = needsAssessment(answers, rates);
-  if (reasons.length) return { ...reply, outcome: "assessment", reasons };
+  const ask = worthShowing(answers, reasons);
+  if (reasons.length) return { ...reply, outcome: "assessment", reasons, ask };
 
   const missing = ["home", "size", "beds", "baths", "halfBaths", "service"].filter(
     (key) => answers[key] === null
   );
   if (missing.length) return { ...reply, outcome: "incomplete", missing };
 
+  const unsure = answers.condition === "unknown" || Object.values(answers.looks).includes("unknown");
   // Until the condition is chosen, price it as not sure
   const unanswered = ["condition", "equipment"].filter((key) => answers[key] === null);
   answers.condition ||= "unknown";
@@ -237,6 +275,8 @@ function estimate(body, rates) {
     answers.basement === "unknown" ? "basement" : null,
     answers.partial ? "rooms" : null,
     answers.beds > size.bedsUsual ? "size" : null,
+    answers.petHair ? "petHair" : null,
+    answers.contents && answers.service === "move" ? "contents" : null,
   ].filter(Boolean);
   const first = firstVisitPrice(answers, rates);
   const { other } = firstVisitPlan(answers);
@@ -244,7 +284,8 @@ function estimate(body, rates) {
   return {
     ...reply,
     outcome: "estimate",
-    first: { ...first, confirm: answers.condition === "unknown" ? ["condition", ...confirm] : confirm },
+    ask,
+    first: { ...first, confirm: unsure || answers.condition === "unknown" ? ["condition", ...confirm] : confirm },
     other: other ? firstVisitPrice({ ...answers, service: "recurring", firstVisit: other }, rates) : null,
     regular:
       answers.service === "move"
@@ -277,7 +318,9 @@ module.exports = (req, res, env = process.env) => {
     return res.status(503).json({ error: "Prices are not set up" });
   }
   try {
-    return res.status(200).json(estimate(req.body, rates));
+    // Photos can only be sent once the private request list is connected
+    const photos = Boolean(env.QUOTE_INBOX_URL && env.QUOTE_INBOX_KEY);
+    return res.status(200).json({ ...estimate(req.body, rates), photos });
   } catch {
     return res.status(400).json({ error: "Could not read the answers" });
   }

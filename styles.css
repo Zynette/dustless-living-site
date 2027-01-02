@@ -5617,7 +5617,7 @@ body.dark #bookingForm .field-error {
   outline-offset: 2px;
 }
 
-body.dark #bookingForm :is(input:not([type="radio"], [type="checkbox"]), textarea) {
+body.dark :is(#bookingForm, .yq-card) :is(input:not([type="radio"], [type="checkbox"]), textarea) {
   background: #132e3a;
 }
 
@@ -5625,7 +5625,7 @@ body.dark #bookingForm :is(input, textarea)::placeholder {
   color: #a9bfbb;
 }
 
-body.dark #bookingForm .btn-primary {
+body.dark :is(#bookingForm, .yq-card) .btn-primary {
   background: #bfe3d6;
   border-color: #bfe3d6;
   color: #0b2f2a;
@@ -5986,7 +5986,7 @@ body.dark .est-intro h1 {
 /* Where you are */
 .est-steps {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 0.6rem;
   margin: 0 0 1.5rem;
   padding: 0;
@@ -6084,6 +6084,253 @@ body.dark .est-intro h1 {
 
 .sq-tip .sq-chips {
   margin-top: 0.8rem;
+}
+
+/* Example photos for how each part of the home looks */
+.looks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.looks .sq-chip {
+  grid-column: span 2;
+}
+
+.looks .sq-chip > span {
+  justify-content: center;
+}
+
+.look {
+  position: relative;
+  cursor: pointer;
+}
+
+#bookingForm .look {
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+.look input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.look > span {
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  border: 1.5px solid var(--sq-line);
+  border-radius: 14px;
+  background: var(--sq-fill);
+  color: var(--color-text);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.look img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--sq-pick);
+}
+
+.look strong,
+.look small {
+  display: block;
+  padding-inline: 0.75rem;
+}
+
+.look strong {
+  margin-top: 0.6rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.look small {
+  margin: 0.15rem 0 0.75rem;
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--color-muted);
+}
+
+@media (hover: hover) {
+  .look:hover > span {
+    border-color: var(--color-brand-dark);
+  }
+}
+
+.look input:checked + span {
+  border-color: var(--sq-strong);
+  background: var(--sq-pick);
+  box-shadow: 0 0 0 1.5px var(--sq-strong);
+}
+
+/* The tick on the photo they picked */
+.look input:checked + span::after {
+  content: "";
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #0f3a33 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 18px no-repeat;
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
+.look input:focus-visible + span {
+  outline: 3px solid rgba(78, 124, 115, 0.5);
+  outline-offset: 2px;
+}
+
+.look-more {
+  margin-top: 1rem;
+  animation: fadeUp 0.3s ease;
+}
+
+#bookingForm .look-credit {
+  margin: -0.3rem 0 1.5rem;
+}
+
+/* A little extra detail, when it would settle the price */
+.detail {
+  margin: 0 0 1.3rem;
+  padding: 1.1rem 1.2rem;
+  border-left: 3px solid var(--est-gold);
+  border-radius: 4px 14px 14px 4px;
+  background: var(--sq-pick);
+}
+
+.detail h4 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--sq-strong);
+}
+
+.detail p {
+  margin: 0.3rem 0 0.9rem;
+}
+
+:is(#bookingForm, .yq-card) .detail > .field {
+  margin: 0.4rem 0 0;
+}
+
+.detail-slot {
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--sq-line);
+}
+
+.detail-slot small {
+  display: block;
+  color: var(--color-muted);
+}
+
+.detail-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+:is(#bookingForm, .yq-card) .detail-btn {
+  position: relative;
+  min-height: 48px;
+  margin: 0;
+  cursor: pointer;
+}
+
+:is(#bookingForm, .yq-card) .detail-btn input {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.detail-btn:focus-within {
+  outline: 3px solid rgba(78, 124, 115, 0.5);
+  outline-offset: 2px;
+}
+
+.detail-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.detail-list figure {
+  width: 132px;
+  margin: 0 0 0.8rem;
+}
+
+.detail-list img {
+  display: block;
+  width: 132px;
+  height: 99px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.detail-list button {
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--sq-strong);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+:is(#bookingForm, .yq-card) .detail .detail-note {
+  margin: 0.5rem 0 0;
+  font-size: 0.92rem;
+}
+
+.detail-note:empty {
+  display: none;
+}
+
+.detail-ok {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--sq-line);
+}
+
+#bookingForm .est-other-task {
+  grid-column: 1 / -1;
+  margin: 0.7rem 0 0.3rem;
+}
+
+@media (max-width: 768px) {
+  .looks {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .looks .sq-chip {
+    grid-column: 1 / -1;
+  }
+
+  .est-steps {
+    gap: 0.4rem;
+  }
+
+  .est-steps li {
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .detail-buttons {
+    display: grid;
+  }
+
+  .detail-btn {
+    justify-content: center;
+  }
 }
 
 #bookingForm .sq-tip {
@@ -6317,7 +6564,7 @@ body.dark .est-intro h1 {
   cursor: pointer;
 }
 
-body.dark #bookingForm input[type="checkbox"] {
+body.dark :is(#bookingForm, .yq-card) input[type="checkbox"] {
   color-scheme: dark;
 }
 
@@ -6906,6 +7153,10 @@ body.dark .yq-card :is(h1, h2) {
 .yq-card h2 {
   margin: 1.6rem 0 0.5rem;
   font-size: 1.15rem;
+}
+
+.detail-page > * {
+  margin: 1rem 0 0;
 }
 
 .yq-total {

@@ -160,7 +160,7 @@
             <p class="eyebrow">Dustless Living SmartQuote™</p>
             <h1>See what your clean would cost</h1>
             <p class="est-lede">
-              A few quick questions, one flat price. It takes about a minute.
+              A few quick questions, one flat price. It takes a minute or two.
             </p>
             <p class="est-assure">No account required. No phone call necessary.</p>
           </div>
@@ -171,6 +171,7 @@
                 <ol class="est-steps" aria-label="Progress">
                   <li>Home</li>
                   <li>Cleaning</li>
+                  <li>Right now</li>
                   <li>Extras</li>
                 </ol>
                 <h2 class="wizard-step-title" id="wizardStepTitle" tabindex="-1">Tell us about your home</h2>
@@ -340,15 +341,122 @@
                   </div>
 
                   <div class="field sq-q" data-required>
-                    <p class="sq-label" id="conditionLabel">How does it look right now?</p>
+                    <p class="sq-label" id="equipmentLabel">Do you have a working vacuum and clean mop available?</p>
+                    <p class="sq-hint est-hint-top">Using yours means less equipment shared between homes. We bring our own cleaning products, cloths and small tools.</p>
                     <small class="field-error" aria-live="polite"></small>
-                    <div class="sq-list" role="radiogroup" aria-labelledby="conditionLabel">
-                      <label class="sq-row"><input type="radio" name="condition" value="upkeep" /><span><strong>Regular upkeep</strong><small>Cleaned in the last few weeks. Everyday dust and crumbs.</small></span></label>
-                      <label class="sq-row"><input type="radio" name="condition" value="little" /><span><strong>Needs a little extra attention</strong><small>A month or two since a full clean. Some dust on baseboards, spots on taps.</small></span></label>
-                      <label class="sq-row"><input type="radio" name="condition" value="noticeable" /><span><strong>Noticeable buildup</strong><small>Soap scum in the shower, grease around the stove, dusty trim.</small></span></label>
-                      <label class="sq-row"><input type="radio" name="condition" value="heavy" /><span><strong>Heavy buildup</strong><small>Thick grease or mineral buildup in the kitchen or bathrooms.</small></span></label>
-                      <label class="sq-row"><input type="radio" name="condition" value="extensive" /><span><strong>Extensive cleaning required</strong><small>Most rooms need a full reset.</small></span></label>
-                      <label class="sq-row"><input type="radio" name="condition" value="unknown" /><span><strong>Unsure</strong><small>That’s okay. We’ll show a range.</small></span></label>
+                    <div class="sq-chips" role="radiogroup" aria-labelledby="equipmentLabel">
+                      <label class="sq-chip"><input type="radio" name="equipment" value="both" /><span>Yes, I have both</span></label>
+                      <label class="sq-chip"><input type="radio" name="equipment" value="need-vacuum" /><span>I need a vacuum <em data-tool="need-vacuum">+$15</em></span></label>
+                      <label class="sq-chip"><input type="radio" name="equipment" value="need-mop" /><span>I need a mop <em data-tool="need-mop">+$10</em></span></label>
+                      <label class="sq-chip"><input type="radio" name="equipment" value="need-both" /><span>I need both <em data-tool="need-both">+$20</em></span></label>
+                      <label class="sq-chip"><input type="radio" name="equipment" value="unknown" /><span>I’m not sure</span></label>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- How it looks right now -->
+                <div class="wizard-step" data-title="How does it look right now?">
+                  <p class="sq-help">Pick the photo closest to yours. Every home gets lived in, so there’s no wrong answer.</p>
+                  <div class="field sq-q" id="kitchenLook" data-required>
+                    <p class="sq-label" id="kitchenLabel">Kitchen</p>
+                    <small class="field-error" aria-live="polite"></small>
+                    <div class="looks" role="radiogroup" aria-labelledby="kitchenLabel">
+                      <label class="look"><input type="radio" name="kitchen" value="kept" /><span><img src="/images/condition/kitchen-1.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><strong>Well kept</strong><small>Wiped down often. A crumb or two.</small></span></label>
+                      <label class="look"><input type="radio" name="kitchen" value="lived" /><span><img src="/images/condition/kitchen-2.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><strong>Lived in</strong><small>Splashes on the stove, spots on the counter.</small></span></label>
+                      <label class="look"><input type="radio" name="kitchen" value="buildup" /><span><img src="/images/condition/kitchen-3.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><strong>Some buildup</strong><small>Grease around the burners and nearby.</small></span></label>
+                      <label class="look"><input type="radio" name="kitchen" value="heavy" /><span><img src="/images/condition/kitchen-4.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><strong>Heavier buildup</strong><small>Baked-on grease, or a film on the walls.</small></span></label>
+                      <label class="sq-chip"><input type="radio" name="kitchen" value="unknown" /><span>I’m not sure</span></label>
+                      <label class="sq-chip" data-skip hidden><input type="radio" name="kitchen" value="skip" /><span>Not part of this clean</span></label>
+                    </div>
+                    <div class="look-more" id="greaseField" hidden>
+                      <p class="sq-label" id="greaseLabel">Where do you notice it most? <span class="sq-optional">Optional</span></p>
+                      <div class="sq-chips" role="group" aria-labelledby="greaseLabel">
+                        <label class="sq-chip"><input type="checkbox" name="grease" value="Stove" /><span>Stove</span></label>
+                        <label class="sq-chip"><input type="checkbox" name="grease" value="Range hood" /><span>Range hood</span></label>
+                        <label class="sq-chip"><input type="checkbox" name="grease" value="Cabinets or walls" /><span>Cabinets or walls</span></label>
+                      </div>
+                    </div>
+                    <div class="look-more" id="secondLookField" hidden>
+                      <p class="sq-label" id="secondLookLabel">And the second kitchen? <span class="sq-optional">Optional</span></p>
+                      <div class="sq-chips" role="radiogroup" aria-labelledby="secondLookLabel">
+                        <label class="sq-chip"><input type="radio" name="secondLook" value="same" /><span>About the same</span></label>
+                        <label class="sq-chip"><input type="radio" name="secondLook" value="more" /><span>Needs more</span></label>
+                        <label class="sq-chip"><input type="radio" name="secondLook" value="less" /><span>Hardly used</span></label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="field sq-q" id="bathroomLook" data-required>
+                    <p class="sq-label" id="bathroomLabel">Bathroom</p>
+                    <small class="field-error" aria-live="polite"></small>
+                    <div class="looks" role="radiogroup" aria-labelledby="bathroomLabel">
+                      <label class="look"><input type="radio" name="bathroom" value="kept" /><span><img src="/images/condition/bathroom-1.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><strong>Well kept</strong><small>Wiped down often. A few water drops.</small></span></label>
+                      <label class="look"><input type="radio" name="bathroom" value="lived" /><span><img src="/images/condition/bathroom-2.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><strong>Lived in</strong><small>Water spots, and a light film in the sink.</small></span></label>
+                      <label class="look"><input type="radio" name="bathroom" value="buildup" /><span><img src="/images/condition/bathroom-3.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><strong>Some buildup</strong><small>Soap scum or mineral marks to scrub off.</small></span></label>
+                      <label class="look"><input type="radio" name="bathroom" value="heavy" /><span><img src="/images/condition/bathroom-4.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><strong>Heavier buildup</strong><small>Thick scale, or stains that have set.</small></span></label>
+                      <label class="sq-chip"><input type="radio" name="bathroom" value="unknown" /><span>I’m not sure</span></label>
+                      <label class="sq-chip" data-skip hidden><input type="radio" name="bathroom" value="skip" /><span>Not part of this clean</span></label>
+                    </div>
+                    <div class="look-more" id="marksField" hidden>
+                      <p class="sq-label" id="marksLabel">What do you notice? <span class="sq-optional">Optional</span></p>
+                      <div class="sq-chips" role="group" aria-labelledby="marksLabel">
+                        <label class="sq-chip"><input type="checkbox" name="marks" value="Soap scum" /><span>Soap scum</span></label>
+                        <label class="sq-chip"><input type="checkbox" name="marks" value="Mineral marks" /><span>White mineral marks</span></label>
+                        <label class="sq-chip"><input type="checkbox" name="marks" value="Stains" /><span>Rust or stains</span></label>
+                        <label class="sq-chip"><input type="checkbox" name="spots" value="yes" /><span>Dark spots that could be mould</span></label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="field sq-q" id="floorsLook" data-required>
+                    <p class="sq-label" id="floorsLabel">Floors and living areas</p>
+                    <small class="field-error" aria-live="polite"></small>
+                    <div class="looks" role="radiogroup" aria-labelledby="floorsLabel">
+                      <label class="look"><input type="radio" name="floors" value="kept" /><span><img src="/images/condition/floors-1.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><strong>Well kept</strong><small>Vacuumed often. A little dust.</small></span></label>
+                      <label class="look"><input type="radio" name="floors" value="lived" /><span><img src="/images/condition/floors-2.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><strong>Lived in</strong><small>Crumbs, and dust along the edges.</small></span></label>
+                      <label class="look"><input type="radio" name="floors" value="buildup" /><span><img src="/images/condition/floors-3.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><strong>Some buildup</strong><small>Dust or pet hair along the baseboards.</small></span></label>
+                      <label class="look"><input type="radio" name="floors" value="heavy" /><span><img src="/images/condition/floors-4.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><strong>Heavier buildup</strong><small>Thick dust or hair, dried spills or marks.</small></span></label>
+                      <label class="sq-chip"><input type="radio" name="floors" value="unknown" /><span>I’m not sure</span></label>
+                      <label class="sq-chip" data-skip hidden><input type="radio" name="floors" value="skip" /><span>Not part of this clean</span></label>
+                    </div>
+                  </div>
+
+                  <p class="sq-hint look-credit">These are example photos, edited to show each level. They aren’t homes we’ve cleaned.</p>
+
+                  <div class="field sq-q">
+                    <div class="look-plan" id="aroundField">
+                      <p class="sq-label" id="aroundLabel">Anything to plan around? <span class="sq-optional">Optional</span></p>
+                      <div class="sq-chips" role="group" aria-labelledby="aroundLabel">
+                        <label class="sq-chip"><input type="checkbox" name="pets" value="yes" /><span>Pets</span></label>
+                        <label class="sq-chip"><input type="checkbox" name="belongings" value="yes" /><span>Belongings in the way</span></label>
+                        <label class="sq-chip" data-homes="house townhouse"><input type="checkbox" name="high" value="yes" /><span>High or hard-to-reach spots</span></label>
+                        <label class="sq-chip" data-homes="condo basement rental"><input type="checkbox" name="stairs" value="yes" /><span>Stairs, no elevator</span></label>
+                        <label class="sq-chip"><input type="checkbox" name="parking" value="yes" /><span>Paid parking</span></label>
+                      </div>
+                    </div>
+                    <div class="look-more" id="petHairField" hidden>
+                      <p class="sq-label" id="petHairLabel">How much pet hair is there? <span class="sq-optional">Optional</span></p>
+                      <div class="sq-chips" role="radiogroup" aria-labelledby="petHairLabel">
+                        <label class="sq-chip"><input type="radio" name="petHair" value="little" /><span>Not much</span></label>
+                        <label class="sq-chip"><input type="radio" name="petHair" value="some" /><span>Some, on floors and furniture</span></label>
+                        <label class="sq-chip"><input type="radio" name="petHair" value="lots" /><span>A lot, in most rooms</span></label>
+                      </div>
+                    </div>
+                    <div class="look-more" id="reachField" hidden>
+                      <p class="sq-label" id="reachLabel">Can we get around easily? <span class="sq-optional">Optional</span></p>
+                      <div class="sq-chips" role="radiogroup" aria-labelledby="reachLabel">
+                        <label class="sq-chip"><input type="radio" name="reach" value="clear" /><span>Yes, mostly</span></label>
+                        <label class="sq-chip"><input type="radio" name="reach" value="partly" /><span>Some surfaces are covered</span></label>
+                        <label class="sq-chip"><input type="radio" name="reach" value="blocked" /><span>Some rooms are hard to walk through</span></label>
+                      </div>
+                    </div>
+                    <div class="look-more" id="contentsField" hidden>
+                      <p class="sq-label" id="contentsLabel">Will it be empty when we clean? <span class="sq-optional">Optional</span></p>
+                      <div class="sq-chips" role="radiogroup" aria-labelledby="contentsLabel">
+                        <label class="sq-chip"><input type="radio" name="contents" value="empty" /><span>Yes, empty</span></label>
+                        <label class="sq-chip"><input type="radio" name="contents" value="some" /><span>A few things will be there</span></label>
+                        <label class="sq-chip"><input type="radio" name="contents" value="furnished" /><span>It’ll still be furnished</span></label>
+                      </div>
                     </div>
                   </div>
 
@@ -367,19 +475,6 @@
                     </label>
                     <small class="sq-hint" id="unsafeHint">Please tick this if any of it applies. These jobs need a specialist.</small>
                   </div>
-
-                  <div class="field sq-q" data-required>
-                    <p class="sq-label" id="equipmentLabel">Do you have a working vacuum and clean mop available?</p>
-                    <p class="sq-hint est-hint-top">Using yours means less equipment shared between homes. We bring our own cleaning products, cloths and small tools.</p>
-                    <small class="field-error" aria-live="polite"></small>
-                    <div class="sq-chips" role="radiogroup" aria-labelledby="equipmentLabel">
-                      <label class="sq-chip"><input type="radio" name="equipment" value="both" /><span>Yes, I have both</span></label>
-                      <label class="sq-chip"><input type="radio" name="equipment" value="need-vacuum" /><span>I need a vacuum <em data-tool="need-vacuum">+$15</em></span></label>
-                      <label class="sq-chip"><input type="radio" name="equipment" value="need-mop" /><span>I need a mop <em data-tool="need-mop">+$10</em></span></label>
-                      <label class="sq-chip"><input type="radio" name="equipment" value="need-both" /><span>I need both <em data-tool="need-both">+$20</em></span></label>
-                      <label class="sq-chip"><input type="radio" name="equipment" value="unknown" /><span>I’m not sure</span></label>
-                    </div>
-                  </div>
                 </div>
 
                 <!-- Extras -->
@@ -394,7 +489,7 @@
                     <p class="est-group">Around the home</p>
                     <div class="est-extra" data-extra="windows"><label class="sq-check"><input type="checkbox" /><span><strong>Inside of windows</strong><small>Reachable panes, glass only</small></span></label><em>$10 each</em></div>
                     <div class="est-extra" data-extra="baseboards"><label class="sq-check"><input type="checkbox" /><span><strong>Detailed baseboards</strong><small id="baseboardsNote">For a standard clean, up to 1,000 sq ft</small></span></label><em>$35</em></div>
-                    <div class="est-extra" data-extra="pethair"><label class="sq-check"><input type="checkbox" /><span><strong>Extra pet hair</strong><small>One area we agree on</small></span></label><em>$25</em></div>
+                    <div class="est-extra" data-extra="pethair"><label class="sq-check"><input type="checkbox" /><span><strong>Extra pet hair</strong><small id="petHairNote">One area we agree on</small></span></label><em>$25</em></div>
                     <div class="est-extra" data-extra="linens"><label class="sq-check"><input type="checkbox" /><span><strong>Change the bedsheets</strong><small>Leave clean sheets out for us</small></span></label><em>$10 a bed</em></div>
                     <div class="est-extra" id="steamExtra" hidden><p class="est-steam"><strong>Steam detailing</strong><small>For one or two areas we agree on, where the surface is suitable. Deep cleans only.</small></p>
                       <div class="sq-chips sq-chips--three" role="radiogroup" aria-label="Steam detailing">
@@ -403,17 +498,16 @@
                         <label class="sq-chip"><input type="radio" name="steamAreas" value="2" /><span>Two areas <em data-steam="two"></em></span></label>
                       </div>
                     </div>
-                    <div class="est-extra"><label class="sq-check"><input type="checkbox" name="somethingElse" /><span><strong>Something else</strong><small>Tell us below and we’ll price it in your quote</small></span></label></div>
-                  </div>
-                  <div class="field sq-q">
-                    <label class="sq-check est-check">
-                      <input type="checkbox" name="parking" value="yes" />
-                      <span>Visitors have to pay for parking here</span>
-                    </label>
+                    <div class="est-extra"><label class="sq-check"><input type="checkbox" name="somethingElse" /><span><strong>Something else</strong><small>We’ll price it in your quote</small></span></label>
+                      <div class="field est-other-task" id="otherTaskField" hidden>
+                        <label for="otherTask">What is it, and about how big?</label>
+                        <input type="text" id="otherTask" name="otherTask" maxlength="200" autocomplete="off" placeholder="Garage floor, one car" />
+                      </div>
+                    </div>
                   </div>
                   <div class="field">
                     <label for="notes">Anything we should know? <span class="sq-optional">Optional</span></label>
-                    <textarea id="notes" name="notes" rows="3" maxlength="600" placeholder="Pets, allergies, days that suit you, rooms that matter most" aria-describedby="notesHint"></textarea>
+                    <textarea id="notes" name="notes" rows="3" maxlength="600" placeholder="Allergies, days that suit you, rooms that matter most" aria-describedby="notesHint"></textarea>
                     <small class="sq-hint" id="notesHint">Please leave out door codes and anything private.</small>
                   </div>
                 </div>
@@ -458,9 +552,13 @@
                       <button type="button" class="est-link" id="fixBtn">Fix my contact details</button>
                     </div>
                     <p class="est-copy-status" id="receiptStatus" role="status"></p>
+                    <div class="est-ask" id="photoRetry" hidden>
+                      <p id="photoRetryText"></p>
+                      <button type="button" class="btn btn-soft" id="photoRetryBtn">Try the photos again</button>
+                    </div>
                     <div class="est-ask" id="receiptAsk">
                       <p id="receiptAskText"></p>
-                      <p>Please keep people and personal items out of photos. Rather not send one? A short description or a quick walkthrough works too.</p>
+                      <p>Please keep people and personal items out of photos. Rather not send one? A short description works too.</p>
                       <a class="btn btn-soft" id="photoLink" href="sms:+12896989281">Text it to 289-698-9281</a>
                     </div>
                   </div>
@@ -492,6 +590,15 @@
                       <input type="email" id="clientEmail" name="email" autocomplete="email" maxlength="120" />
                       <small class="field-error" aria-live="polite"></small>
                     </div>
+                    <section class="detail" id="detailBlock" aria-labelledby="detailTitle" hidden>
+                      <h4 id="detailTitle">A little extra detail</h4>
+                      <p id="detailIntro"></p>
+                      <div id="detailPhotos"></div>
+                      <div class="field">
+                        <label for="detailWords" id="detailWordsLabel"></label>
+                        <textarea id="detailWords" rows="3" maxlength="1000"></textarea>
+                      </div>
+                    </section>
                     <details class="sq-more">
                       <summary>Add an address, referral code or offers (optional)</summary>
                       <div class="field address-field">
@@ -562,18 +669,19 @@
                   <ol class="est-status" id="statusList">
                     <li aria-current="step"><strong>Instant estimate</strong><span>A starting point, not a final price</span></li>
                     <li><strong>You send it to us</strong><span>We read every one ourselves and reply <span data-reply-promise>by the end of the next working day</span></span></li>
-                    <li><strong>We may ask for more</strong><span>A photo or a quick visit, if something isn’t clear</span></li>
+                    <li><strong>A little extra detail, only if needed</strong><span>Most homes can be quoted entirely online. If something needs a closer look, you can share a photo or a few extra details from your phone. No separate home visit is usually necessary.</span></li>
                     <li><strong>Written quote for the first visit</strong><span>What’s included, every fee, any tax and the total</span></li>
                     <li><strong>You accept</strong><span>Or change it, or say no thanks</span></li>
                     <li><strong>Date and deposit</strong><span>We agree on a day and you send a small deposit</span></li>
                     <li><strong>Booking confirmed</strong><span>We tell you in writing once both are set</span></li>
+                    <li><strong>A short walkthrough when we arrive</strong><span>We go over the plan together, then start. If nothing has changed, neither has your price</span></li>
                     <li><strong>After the first visit</strong><span>If you’d like regular cleaning, we confirm that price and you decide then</span></li>
                   </ol>
                 </section>
 
                 <details class="sq-more est-block">
                   <summary>How pricing, deposits and photos work</summary>
-                  <p>Your written quote is one flat price for the rooms and tasks we agree on. If nothing changes, neither does the price, even if the job takes us longer than we expected. If your place is very different in person, you choose: agree to a new price, have us clean what the agreed price covers, or cancel. We never charge more unless you agree first.</p>
+                  <p>Your written quote is one flat price for the rooms and tasks we agree on. If nothing changes, neither does the price, even if the job takes us longer than we expected. We start with a short walkthrough when we arrive. If your place is very different from what you told us, we’ll show you, and you choose: agree to a new flat total, have us clean what the agreed price covers, or cancel. We don’t start any extra work until you’ve approved it in writing.</p>
                   <p>A small deposit secures your booking and is applied to your final invoice. Reschedule or cancel with at least 48 hours’ notice and you get it back in full. With less notice, it’s kept to cover the reserved time. Cash is preferred, and e-transfer is fine too. Payment always goes directly to Dustless Living.</p>
                   <p>To protect both you and Dustless Living, we may take limited before-and-after photos or short video clips of cleaned areas. They’re for your visit recap, quality checks, training and sorting out disputes, and never for marketing without your permission. If you’d rather we didn’t take any, tell us before the visit.</p>
                 </details>
@@ -703,6 +811,7 @@
     <!-- Main JS -->
     <script src="/main.js"></script>
     <script src="/js/reply-time.js"></script>
+    <script src="/js/photos.js"></script>
     <script src="/js/estimate.js"></script>
   </body>
 </html>

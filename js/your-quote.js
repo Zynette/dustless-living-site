@@ -15,10 +15,14 @@
     return (await response.json()).quote;
   };
   const STATE = {
-    accepted: (quote) => quote.kind === "plan"
+    accepted: (quote) => quote.kind === "change"
+      ? "You agreed to this change. Thank you. This is your new total."
+      : quote.kind === "plan"
       ? "You accepted this plan. We’ll get in touch to agree on your days."
       : "You accepted this quote. We’ll get in touch to agree on a day. It’s booked once that’s set, your deposit is in and we confirm it in writing.",
-    no: () => "You said no thanks to this one. If you change your mind, text us.",
+    no: (quote) => quote.kind === "change"
+      ? "You said no to this change. Your accepted quote and its price stay exactly as they are."
+      : "You said no thanks to this one. If you change your mind, text us.",
     replaced: () => "This quote was replaced by a newer one. Please use the link in our latest message, or text us if you don’t have it.",
     changing: () => "You sent us new answers, so we’re updating this quote. We’ll send you a new one.",
     closed: () => "This quote is closed. Text us and we’ll send you an up-to-date one.",
@@ -28,7 +32,7 @@
     $("quoteTitle").textContent = quote.title;
     $("quoteStatus").textContent = STATE[quote.state]?.(quote) || `Quote ${quote.reference}. Good until ${quote.goodUntil}.`;
     $("quoteTotal").textContent = quote.total;
-    $("quoteHome").textContent = quote.home;
+    $("quoteHome").textContent = quote.home || "";
     $("quoteIncluded").replaceChildren(...items(quote.included));
     $("quoteNotes").replaceChildren(...items(quote.notes));
     $("quoteLines").replaceChildren(
@@ -43,6 +47,14 @@
     );
     $("askLink").href = `sms:+12896989281?&body=${encodeURIComponent(`Quote ${quote.reference}: `)}`;
     $("quoteBody").hidden = false;
+    // A change to a visit that's already agreed
+    if (quote.kind === "change") {
+      $("includedTitle").textContent = "What you’d get";
+      $("answerNote").textContent = "Your accepted quote stays the same unless you agree to this.";
+      $("agreeText").textContent = "I approve this change and the new total";
+      $("acceptBtn").textContent = "Agree to the change";
+      $("noBtn").textContent = "No, keep it as it was";
+    }
     $("quoteAnswer").hidden = quote.state !== "open";
   };
   const problem = (err) => {
