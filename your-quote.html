@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Basic Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your written quote | Dustless Living</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+
+    <!-- Favicon -->
+    <link rel="icon" href="/images/icon-48.png" sizes="48x48" type="image/png" />
+    <link rel="icon" href="/images/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/images/icon-180.png" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="quote-page">
+    <!-- Floating Dust Particles Background -->
+    <div class="particles-layer" id="particlesLayer"></div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+      <div class="container header-inner">
+        <div class="logo">
+          <svg class="brand-logo" role="img" aria-label="Dustless Living"><use href="/images/logo.svg#logo"></use></svg>
+        </div>
+        <nav class="nav nav-primary" aria-label="Main">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="services.html" class="nav-link">Services</a>
+          <a href="gallery.html" class="nav-link">Gallery</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="faq.html" class="nav-link">FAQ</a>
+          <a href="index.html#serviceArea" class="nav-link">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <a class="btn btn-primary nav-cta" href="/quote.html">
+            Get My Instant Estimate
+          </a>
+          <div class="header-icons">
+            <button
+              class="icon-btn theme-toggle-btn"
+              id="themeToggle"
+              aria-label="Toggle dark mode"
+            >
+              <span class="theme-icon" aria-hidden="true">
+                <svg
+                  class="icon-svg theme-icon-svg theme-icon-sun"
+                  viewBox="0 0 24 24"
+                  role="presentation"
+                  focusable="false"
+                >
+                  <circle cx="12" cy="12" r="4.2"></circle>
+                  <line x1="12" y1="3" x2="12" y2="1"></line>
+                  <line x1="12" y1="23" x2="12" y2="21"></line>
+                  <line x1="4.2" y1="4.2" x2="2.8" y2="2.8"></line>
+                  <line x1="21.2" y1="21.2" x2="19.8" y2="19.8"></line>
+                  <line x1="3" y1="12" x2="1" y2="12"></line>
+                  <line x1="23" y1="12" x2="21" y2="12"></line>
+                  <line x1="4.2" y1="19.8" x2="2.8" y2="21.2"></line>
+                  <line x1="21.2" y1="4.2" x2="19.8" y2="2.8"></line>
+                </svg>
+                <svg
+                  class="icon-svg theme-icon-svg theme-icon-moon"
+                  viewBox="0 0 24 24"
+                  role="presentation"
+                  focusable="false"
+                >
+                  <path
+                    d="M20.8 14.2A8.2 8.2 0 0 1 9.8 3.2a8.3 8.3 0 1 0 11 11z"
+                  ></path>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+        <button
+          class="burger"
+          id="burger"
+          aria-label="Open navigation"
+          aria-controls="navMobile"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+    <nav class="nav-mobile" id="navMobile" aria-hidden="true" aria-label="Menu">
+      <div class="nav-mobile-panel">
+        <div class="nav-mobile-top">
+          <div class="nav-mobile-brand">
+            <svg class="brand-logo" role="img" aria-label="Dustless Living"><use href="/images/logo.svg#logo"></use></svg>
+          </div>
+          <button
+            class="nav-mobile-close"
+            id="navClose"
+            aria-label="Close menu"
+          >
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+        <div class="nav-mobile-links">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="services.html" class="nav-link">Services</a>
+          <a href="gallery.html" class="nav-link">Gallery</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="faq.html" class="nav-link">FAQ</a>
+          <a href="index.html#serviceArea" class="nav-link">Contact</a>
+        </div>
+        <a class="btn btn-primary btn-full" href="/quote.html">Get My Instant Estimate</a>
+        <a class="btn btn-outline btn-full" href="tel:+12896989281">
+          Call or text 289-698-9281
+        </a>
+      </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main id="home">
+      <section class="section est-section yq">
+        <div class="container yq-card" id="quoteCard">
+          <h1 id="quoteTitle" tabindex="-1">Your written quote</h1>
+          <p id="quoteStatus" role="status">Loading your quote…</p>
+          <div id="quoteBody" hidden>
+            <p class="yq-total" id="quoteTotal"></p>
+            <p id="quoteHome"></p>
+            <h2 id="includedTitle">What’s included</h2>
+            <ul class="yq-list" id="quoteIncluded"></ul>
+            <h2>The price</h2>
+            <dl class="est-lines" id="quoteLines"></dl>
+            <h2>Good to know</h2>
+            <ul class="yq-list" id="quoteNotes"></ul>
+          </div>
+          <div id="quoteAnswer" hidden>
+            <p id="answerNote">Accepting doesn’t book a day yet. We’ll get in touch to agree on one.</p>
+            <label class="sq-check">
+              <input type="checkbox" id="agree" />
+              <span id="agreeText">I accept this quote and the <a href="/terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a></span>
+            </label>
+            <p class="field-error" id="answerError" role="alert"></p>
+            <div class="est-receipt-actions">
+              <button type="button" class="btn btn-primary" id="acceptBtn">Accept this quote</button>
+              <button type="button" class="btn btn-soft" id="noBtn">No thanks</button>
+            </div>
+          </div>
+          <p class="est-note">Questions or changes? Call or text <a id="askLink" href="sms:+12896989281">289-698-9281</a>.</p>
+          <noscript><p>This page needs JavaScript. You can also reply to our message, or text 289-698-9281.</p></noscript>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-column footer-brand">
+          <div class="footer-logo">
+            <svg class="brand-logo" role="img" aria-label="Dustless Living"><use href="/images/logo.svg#logo"></use></svg>
+            <div>
+              <p class="footer-tagline">
+                Flat-price house cleaning in Hamilton and Burlington.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h4>Services</h4>
+          <ul class="footer-list">
+            <li>
+              <a href="index.html#service-residential">Residential Cleaning</a>
+            </li>
+            <li><a href="index.html#service-deep">Deep Cleaning Reset</a></li>
+            <li><a href="index.html#service-move">Move-In / Move-Out</a></li>
+            <li>
+              <a href="index.html#service-commercial"
+                >Commercial &amp; Studio</a
+              >
+            </li>
+            <li><a href="index.html#service-addons">Thoughtful Add-Ons</a></li>
+          </ul>
+        </div>
+        <div class="footer-column footer-company">
+          <h4>Company</h4>
+          <ul class="footer-list">
+            <li><a href="about.html">About</a></li>
+            <li><a href="/quote.html">SmartQuote™</a></li>
+            <li><a href="/quote.html">Book a Visit</a></li>
+            <li><a href="policies.html">Service Policies</a></li>
+            <li><a href="terms.html">Terms &amp; Conditions</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-social-row">
+        <a
+          href="https://www.linkedin.com/company/dustlessliving"
+          class="social-btn"
+          aria-label="LinkedIn"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9h4v11H4z" />
+            <circle cx="6" cy="6" r="2" />
+            <path d="M14 9c2 0 4 1.5 4 4.5V20h-4v-6c0-1.2-.6-2-1.7-2-1 0-1.6.7-1.9 1.4V20H8V9h4v1.6C12.7 9.7 13.6 9 14 9z" />
+          </svg>
+        </a>
+        <a
+          href="https://www.facebook.com/dustlessliving"
+          class="social-btn"
+          aria-label="Facebook"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14 8h3V4h-3c-2.2 0-4 1.8-4 4v3H7v4h3v8h4v-8h3l1-4h-4V8c0-.6.4-1 1-1z" />
+          </svg>
+        </a>
+      </div>
+      <div class="container footer-bottom">
+        <p>© 2027 Dustless Living Cleaning Services. All rights reserved.</p>
+      </div>
+    </footer>
+
+
+    <!-- Main JS -->
+    <script src="/main.js"></script>
+    <script src="/js/your-quote.js"></script>
+  </body>
+</html>

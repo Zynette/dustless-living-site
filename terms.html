@@ -11,44 +11,130 @@
       name="description"
       content="Terms and Conditions for Dustless Living cleaning services in Hamilton and Burlington, Ontario."
     />
-    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon.png" />
-    <link rel="icon" type="image/png" sizes="48x48" href="/images/favicon.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon.png" />
-    <link rel="apple-touch-icon" href="/images/favicon.png" />
-    <link rel="shortcut icon" href="/images/favicon.png" />
+    <link rel="icon" href="/images/icon-48.png" sizes="48x48" type="image/png" />
+    <link rel="icon" href="/images/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/images/icon-180.png" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/css/terms.css" />
   </head>
   <body>
-    <header class="terms-header">
-      <div class="terms-header-inner">
-        <a href="index.html" class="terms-brand">Dustless Living</a>
-        <a href="index.html#contact" class="terms-contact">Contact</a>
+    <header class="header" id="header">
+      <div class="container header-inner">
+        <div class="logo">
+          <svg class="brand-logo" role="img" aria-label="Dustless Living"><use href="/images/logo.svg#logo"></use></svg>
+        </div>
+        <nav class="nav nav-primary" aria-label="Main">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="services.html" class="nav-link">Services</a>
+          <a href="gallery.html" class="nav-link">Gallery</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="faq.html" class="nav-link">FAQ</a>
+          <a href="index.html#serviceArea" class="nav-link">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <a class="btn btn-primary nav-cta" href="quote.html">
+            Get My Instant Estimate
+          </a>
+          <div class="header-icons">
+            <button
+              class="icon-btn theme-toggle-btn"
+              id="themeToggle"
+              aria-label="Toggle dark mode"
+            >
+              <span class="theme-icon" aria-hidden="true">
+                <svg
+                  class="icon-svg theme-icon-svg theme-icon-sun"
+                  viewBox="0 0 24 24"
+                  role="presentation"
+                  focusable="false"
+                >
+                  <circle cx="12" cy="12" r="4.2"></circle>
+                  <line x1="12" y1="3" x2="12" y2="1"></line>
+                  <line x1="12" y1="23" x2="12" y2="21"></line>
+                  <line x1="4.2" y1="4.2" x2="2.8" y2="2.8"></line>
+                  <line x1="21.2" y1="21.2" x2="19.8" y2="19.8"></line>
+                  <line x1="3" y1="12" x2="1" y2="12"></line>
+                  <line x1="23" y1="12" x2="21" y2="12"></line>
+                  <line x1="4.2" y1="19.8" x2="2.8" y2="21.2"></line>
+                  <line x1="21.2" y1="4.2" x2="19.8" y2="2.8"></line>
+                </svg>
+                <svg
+                  class="icon-svg theme-icon-svg theme-icon-moon"
+                  viewBox="0 0 24 24"
+                  role="presentation"
+                  focusable="false"
+                >
+                  <path
+                    d="M20.8 14.2A8.2 8.2 0 0 1 9.8 3.2a8.3 8.3 0 1 0 11 11z"
+                  ></path>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+        <button
+          class="burger"
+          id="burger"
+          aria-label="Open navigation"
+          aria-controls="navMobile"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </header>
+    <nav class="nav-mobile" id="navMobile" aria-hidden="true" aria-label="Menu">
+      <div class="nav-mobile-panel">
+        <div class="nav-mobile-top">
+          <div class="nav-mobile-brand">
+            <svg class="brand-logo" role="img" aria-label="Dustless Living"><use href="/images/logo.svg#logo"></use></svg>
+          </div>
+          <button
+            class="nav-mobile-close"
+            id="navClose"
+            aria-label="Close menu"
+          >
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+        <div class="nav-mobile-links">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="services.html" class="nav-link">Services</a>
+          <a href="gallery.html" class="nav-link">Gallery</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="faq.html" class="nav-link">FAQ</a>
+          <a href="index.html#serviceArea" class="nav-link">Contact</a>
+        </div>
+        <a class="btn btn-primary btn-full" href="quote.html">Get My Instant Estimate</a>
+        <a class="btn btn-outline btn-full" href="tel:+12896989281">
+          Call or text 289-698-9281
+        </a>
+      </div>
+    </nav>
 
     <main class="terms-page">
       <section class="terms-content">
-        <p class="terms-updated">Last updated: January 2, 2026</p>
+        <p class="terms-updated">Last updated: January 2, 2027</p>
         <h1>Terms &amp; Conditions</h1>
         <p class="terms-intro">
-          These terms apply to all Dustless Living services and bookings for
-          residential and commercial cleaning in Hamilton and Burlington,
-          Ontario.
+          These terms apply to all residential and commercial cleaning booked in Hamilton and Burlington, Ontario with Dustless Living Cleaning Services, called “Dustless Living” or “we” here.
         </p>
 
         <h2>1) Service Scope</h2>
         <ul>
           <li>Services include residential and commercial cleaning.</li>
           <li>
-            What is included depends on the selected package, add-ons, and what
-            is listed in the booking confirmation.
+            What is included depends on what is listed in your written quote or booking confirmation.
           </li>
           <li>
-            Exclusions include mold remediation, pest removal, biohazards,
-            hoarding or extreme unsanitary conditions, construction or
-            renovation debris unless explicitly agreed, and lifting or moving
-            heavy furniture over 25 lb (11 kg) unless arranged in advance.
+            We don’t take on mould, pests, needles, animal waste or other biohazards, hoarding or extreme unsanitary conditions, or blocked rooms. We don’t clean up construction or renovation debris unless we agree to it in writing.
+          </li>
+          <li>
+            We clean only what we can safely reach. We don’t climb on ladders or furniture, lift heavy things, move furniture or large appliances, sort belongings, or handle valuables.
+          </li>
+          <li>
+            The inside of appliances, cabinets, drawers and closets is included only if it’s listed in your quote. Please empty them first.
           </li>
         </ul>
 
@@ -63,6 +149,9 @@
             electricity) working.
           </li>
           <li>
+            Please put away cash, jewellery and breakables before we arrive, and tell us about any indoor cameras.
+          </li>
+          <li>
             We may refuse or stop service if unsafe conditions exist, including
             aggressive pets, hazardous materials, severe clutter, or strong
             smoke or fumes.
@@ -72,8 +161,8 @@
         <h2>3) Before/After Photos &amp; Documentation</h2>
         <ul>
           <li>
-            We may take before-and-after photos for quality checks, training,
-            and dispute resolution.
+            We may take before-and-after photos for your visit recap, quality
+            checks, training, and dispute resolution.
           </li>
           <li>
             We avoid personal or identifying items as much as possible.
@@ -90,8 +179,8 @@
             video clips during cleaning.
           </li>
           <li>
-            Documentation is limited to quality assurance, training, and
-            dispute resolution.
+            Documentation is limited to your visit recap, quality assurance,
+            training, and dispute resolution.
           </li>
           <li>
             We do not intentionally capture faces, personal photos, mail,
@@ -110,8 +199,7 @@
             for an active dispute.
           </li>
           <li>
-            Booking and agreement to these terms constitutes consent for
-            documentation only.
+            Agreeing to these terms means you agree to photos for these purposes only. If you’d rather we didn’t take any, tell us before the visit.
           </li>
         </ul>
 
@@ -127,16 +215,14 @@
           </li>
         </ul>
 
-        <h2>5) Breakage &amp; Damage Limits</h2>
+        <h2>5) Breakage &amp; Damage</h2>
         <ul>
           <li>
             If we cause accidental damage, we will notify the client as soon as
             possible.
           </li>
           <li>
-            Our liability is limited to the cost to repair or replace the
-            damaged item, or the amount paid for that cleaning visit, whichever
-            is lower.
+            If we damage something in your home, we will cover the fair cost to repair it, or to replace it with a similar item if it can’t be repaired.
           </li>
           <li>
             We are not liable for indirect or consequential losses, including
@@ -144,8 +230,14 @@
           </li>
         </ul>
 
-        <h2>6) Results / No Guarantee on Permanent Stains</h2>
+        <h2>6) Results, Missed Spots &amp; Permanent Stains</h2>
         <ul>
+          <li>
+            If we missed something on your agreed list, tell us within 12 hours of the end of your visit, with a photo if you can. We’ll take a look, and if we missed it, we’ll come back and fix it for free.
+          </li>
+          <li>
+            This doesn’t cover new mess after we leave, permanent stains, areas we couldn’t reach, or work that wasn’t on your list.
+          </li>
           <li>
             Some stains, buildup, discoloration, scratches, rust, and etching
             may be permanent.
@@ -159,6 +251,9 @@
         <h2>7) Client-Provided Products</h2>
         <ul>
           <li>
+            We bring cleaning products, cloths and small tools. We ask you to have a working vacuum and a clean mop ready. If you need us to bring either, the fee is in your quote.
+          </li>
+          <li>
             If a client requests use of their products or equipment, we are not
             responsible for damage caused by those items or incorrect product
             and surface compatibility.
@@ -169,7 +264,7 @@
         <ul>
           <li>Appointment windows and arrival times may vary.</li>
           <li>
-            A small deposit may be required to reserve your time. Deposits
+            A small deposit is required to reserve your time. Deposits
             apply to your final invoice.
           </li>
           <li>
@@ -178,42 +273,61 @@
           <li>
             Less than 48 hours: deposit is kept to cover reserved time.
           </li>
-        </ul>
-
-        <h2>Deposits, Cancellations, and Rescheduling</h2>
-        <ul>
           <li>
-            A small deposit may be required to reserve your time. Deposits
-            apply to your final invoice.
-          </li>
-          <li>
-            Reschedule/cancel with 48 hours’ notice: full deposit refund.
-          </li>
-          <li>
-            Less than 48 hours: deposit is kept to cover reserved time.
+            If we have to cancel and no new date works for you, you get your full deposit back.
           </li>
         </ul>
 
         <h2>9) Pricing &amp; Quotes</h2>
         <ul>
           <li>
-            Quotes are based on the information provided, including photos or
-            videos if supplied.
+            The instant estimate on our website is preliminary. Your price is the one in your written quote, which lists the work, every fee, any applicable tax and the total. A visit is booked once you accept the quote, we agree on a date and your deposit is in.
           </li>
           <li>
-            If the actual condition is significantly different, price or time
-            may change.
+            If the work stays the same, so does the price, even if it takes us longer than we planned.
           </li>
           <li>
-            If no photos or videos are provided, we may require a quick 5 to 10
-            minute in-person visit before confirming the final quote.
+            If you ask for extra work on the day, we can say no. If we can do it, we confirm the task and the new total with you in writing before we start it.
+          </li>
+          <li>
+            Quotes are based on what you tell us about the size, the areas to clean, the condition, pets and anything unusual, plus any photos or videos you send. Please be as complete and accurate as you can.
+          </li>
+          <li>
+            Each visit starts with a short walkthrough. If anything is significantly different from what you told us, we’ll show you what we found before doing any extra work. You can agree to a new flat total, have us clean what the agreed price covers, agree to leave something out, or cancel the visit.
+          </li>
+          <li>
+            We won’t start extra work, or charge more than the agreed price, until you approve the task and the new total in writing. A text or the button on your quote page is enough.
+          </li>
+          <li>
+            We may also cancel the visit if we can’t agree on a price or plan.
+          </li>
+          <li>
+            If the visit is cancelled because of something significant you knew about and didn’t tell us, it counts as a late cancellation and the deposit is kept. If you couldn’t have known, you get the deposit back.
+          </li>
+          <li>
+            If a visit has to stop partway, you pay a fair share of the price for the part we finished. Your deposit counts toward it.
+          </li>
+          <li>
+            Prices for regular visits can change. We’ll tell you in writing at least 30 days ahead, and the new price starts only if you agree to it. If you say no, your regular visits end when the 30 days are up, at no charge.
+          </li>
+          <li>
+            If you skip a regular visit, the next one may take longer and cost more. We’ll give you the price before we come, and you can say no.
+          </li>
+          <li>
+            We don’t usually need to see your home before we quote it. If something needs a closer look, we may ask for a photo or a short description first.
           </li>
         </ul>
 
         <h2>10) Payment</h2>
         <ul>
-          <li>Payment methods are e-transfer or cash.</li>
+          <li>
+            Cash is preferred. E-transfer is also accepted, including for
+            deposits.
+          </li>
           <li>Payment is due at the end of service unless agreed in writing.</li>
+          <li>
+            All payments go to Dustless Living. A helper who comes along can’t take payment, change your price or arrange visits.
+          </li>
           <li>
             Late payment may pause future bookings until the balance is paid.
           </li>
@@ -222,8 +336,7 @@
         <h2>11) Right to Refuse Service</h2>
         <ul>
           <li>
-            We may refuse service for unsafe, abusive, or discriminatory
-            behavior, or for conditions outside our scope.
+            We may refuse service for unsafe, abusive, or discriminatory behaviour, or for conditions outside our scope. That includes stopping a visit if we find something we can’t clean safely.
           </li>
         </ul>
 
@@ -234,14 +347,26 @@
             beyond our control, including severe weather, power outages, and
             emergencies.
           </li>
+          <li>
+            If travel is unsafe due to weather, we will reschedule your visit.
+            Your deposit moves to the new date, or you get it back if no new date works for you.
+          </li>
         </ul>
 
-        <h2>13) Contact</h2>
+        <h2>13) Your Rights in Ontario</h2>
+
         <p>
-          For questions about these terms, contact Dustless Living via the
-          Contact page.
+
+          Ontario law applies to these terms. Nothing here takes away your rights under Ontario’s Consumer Protection Act, 2002, including any right to cancel and get a refund.
+
+        </p>
+
+        <h2>14) Contact</h2>
+        <p>
+          For questions about these terms, call or text Dustless Living Cleaning Services at <a href="tel:+12896989281">289-698-9281</a>.
         </p>
       </section>
     </main>
+    <script src="/main.js"></script>
   </body>
 </html>

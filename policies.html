@@ -4,10 +4,10 @@
     <!-- Basic Meta -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dustless Living | Policies</title>
+    <title>Service Policies | Dustless Living, Hamilton</title>
     <meta
       name="description"
-      content="Dustless Living delivers calm, detail-focused cleaning for homes, rentals, and small businesses in Hamilton & Burlington. Deep cleans, move-in/move-out, recurring care & more."
+      content="Deposits, cancellations, access, damage, privacy and service areas for Dustless Living cleaning visits in Hamilton, Ontario."
     />
     <meta
       name="keywords"
@@ -18,25 +18,28 @@
     <!-- Open Graph -->
     <meta
       property="og:title"
-      content="Dustless Living | Premium Cleaning Services"
+      content="Service Policies | Dustless Living, Hamilton"
     />
     <meta
       property="og:description"
-      content="A clean space. A clear mind. Premium home & business cleaning in Hamilton & Burlington."
+      content="Deposits, cancellations, access, damage, privacy and service areas for Dustless Living cleaning visits in Hamilton, Ontario."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://dustlessliving.com/" />
+    <link rel="canonical" href="https://dustless-living-site.vercel.app/policies.html" />
+    <meta property="og:url" content="https://dustless-living-site.vercel.app/policies.html" />
     <meta
       property="og:image"
-      content="https://dustlessliving.com/images/og-image.jpg"
+      content="https://dustless-living-site.vercel.app/images/share-card.png"
     />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Dustless Living, flat-price house cleaning in Hamilton, Ontario" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon.png" />
-    <link rel="icon" type="image/png" sizes="48x48" href="/images/favicon.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon.png" />
-    <link rel="apple-touch-icon" href="/images/favicon.png" />
-    <link rel="shortcut icon" href="/images/favicon.png" />
+    <link rel="icon" href="/images/icon-48.png" sizes="48x48" type="image/png" />
+    <link rel="icon" href="/images/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/images/icon-180.png" />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -57,29 +60,20 @@
     <header class="header" id="header">
       <div class="container header-inner">
         <div class="logo">
-          <img
-            src="/images/favicon.png"
-            alt="Dustless Living logo"
-            class="logo-icon"
-          />
-          <span class="logo-text">Dustless Living</span>
-          <span class="app-label" id="appLabel">Portal</span>
+          <svg class="brand-logo" role="img" aria-label="Dustless Living"><use href="/images/logo.svg#logo"></use></svg>
         </div>
-        <nav class="nav nav-primary">
-          <a href="#home" class="nav-link">Home</a>
-          <a href="#services" class="nav-link">Services</a>
-          <a href="#serviceArea" class="nav-link">Service Area</a>
-          <a href="#reviews" class="nav-link">Reviews</a>
-          <a href="#faq" class="nav-link">FAQ</a>
-          <a href="#contact" class="nav-link">Contact</a>
+        <nav class="nav nav-primary" aria-label="Main">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="services.html" class="nav-link">Services</a>
+          <a href="gallery.html" class="nav-link">Gallery</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="faq.html" class="nav-link">FAQ</a>
+          <a href="index.html#serviceArea" class="nav-link">Contact</a>
         </nav>
         <div class="header-actions">
-          <button
-            class="btn btn-primary nav-cta"
-            onclick="window.location.href='quote.html'"
-          >
-            Get My Free Quote
-          </button>
+          <a class="btn btn-primary nav-cta" href="quote.html">
+            Get My Instant Estimate
+          </a>
           <div class="header-icons">
             <button
               class="icon-btn theme-toggle-btn"
@@ -103,65 +97,60 @@
                   <line x1="4.2" y1="19.8" x2="2.8" y2="21.2"></line>
                   <line x1="21.2" y1="4.2" x2="19.8" y2="2.8"></line>
                 </svg>
-<svg
+                <svg
                   class="icon-svg theme-icon-svg theme-icon-moon"
                   viewBox="0 0 24 24"
                   role="presentation"
                   focusable="false"
                 >
-                  <path d="M20.8 14.2A8.2 8.2 0 0 1 9.8 3.2a8.3 8.3 0 1 0 11 11z"></path>
+                  <path
+                    d="M20.8 14.2A8.2 8.2 0 0 1 9.8 3.2a8.3 8.3 0 1 0 11 11z"
+                  ></path>
                 </svg>
               </span>
             </button>
           </div>
         </div>
-        <button class="burger" id="burger" aria-label="Open navigation">
+        <button
+          class="burger"
+          id="burger"
+          aria-label="Open navigation"
+          aria-controls="navMobile"
+          aria-expanded="false"
+        >
           <span></span><span></span><span></span>
         </button>
       </div>
-      <nav class="nav-mobile" id="navMobile" aria-hidden="true">
-        <div class="nav-mobile-panel">
-          <div class="nav-mobile-top">
-            <div class="nav-mobile-brand">
-              <img
-                src="/images/favicon.png"
-                alt="Dustless Living logo"
-                class="logo-icon"
-              />
-              <span>Dustless Living</span>
-            </div>
-            <button
-              class="nav-mobile-close"
-              id="navClose"
-              aria-label="Close menu"
-            >
-              <span></span>
-              <span></span>
-            </button>
-          </div>
-          <div class="nav-mobile-links">
-            <a href="#home" class="nav-link">Home</a>
-            <a href="#services" class="nav-link">Services</a>
-            <a href="#serviceArea" class="nav-link">Service Area</a>
-            <a href="#reviews" class="nav-link">Reviews</a>
-            <a href="#faq" class="nav-link">FAQ</a>
-            <a href="#contact" class="nav-link">Contact</a>
+    </header>
+    <nav class="nav-mobile" id="navMobile" aria-hidden="true" aria-label="Menu">
+      <div class="nav-mobile-panel">
+        <div class="nav-mobile-top">
+          <div class="nav-mobile-brand">
+            <svg class="brand-logo" role="img" aria-label="Dustless Living"><use href="/images/logo.svg#logo"></use></svg>
           </div>
           <button
-            class="btn btn-primary btn-full"
-            onclick="window.location.href='quote.html'"
+            class="nav-mobile-close"
+            id="navClose"
+            aria-label="Close menu"
           >
-            Get My Free Quote
-          </button>
-          <button
-            class="btn btn-outline btn-full"
-            onclick="window.location.href='#home'"
-          >
-            Home
+            <span></span>
+            <span></span>
           </button>
         </div>
-      </nav>
-    </header>
+        <div class="nav-mobile-links">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="services.html" class="nav-link">Services</a>
+          <a href="gallery.html" class="nav-link">Gallery</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="faq.html" class="nav-link">FAQ</a>
+          <a href="index.html#serviceArea" class="nav-link">Contact</a>
+        </div>
+        <a class="btn btn-primary btn-full" href="quote.html">Get My Instant Estimate</a>
+        <a class="btn btn-outline btn-full" href="tel:+12896989281">
+          Call or text 289-698-9281
+        </a>
+      </div>
+    </nav>
 
     <!-- MAIN -->
     <main id="home">
@@ -181,10 +170,10 @@
                   Applies to all Dustless Living bookings
                 </span>
                 <span class="pill pill-soft">
-                  Hamilton • Burlington • Waterdown • Stoney Creek • Ancaster
+                  Hamilton and Burlington
                 </span>
                 <span class="policy-updated">
-                  Last updated: November 2025
+                  Last updated: January 2, 2027
                 </span>
               </div>
             </div>
@@ -200,36 +189,29 @@
                 <ul>
                   <li>
                     We clean
-                    <strong>surfaces that are accessible and safe</strong> to
-                    reach with a standard step stool. We do not use your ladders
-                    or climb on counters/furniture.
+                    <strong>surfaces we can safely reach</strong>. We don’t climb on ladders, counters or furniture, and areas we can’t reach aren’t included.
                   </li>
                   <li>
-                    We focus on
-                    <strong>light tidying + detailed cleaning</strong>. Heavy
-                    decluttering, organizing, or trash removal beyond regular
-                    household waste may require a separate quote.
+                    We clean the <strong>rooms and tasks in your quote</strong>. We don’t sort, organize or move piles of belongings, or haul away more than regular household waste.
                   </li>
                   <li>
-                    We do not move large or fragile furniture (e.g., full
-                    dressers, large TVs, aquariums, bunk beds). We clean around
-                    and under items we can safely slide.
+                    We don’t move furniture or large appliances, or lift heavy things. We clean around them.
                   </li>
                   <li>
-                    Biohazards (mold infestations, bodily fluids, pests, strong
-                    nicotine, animal waste) are
-                    <strong>not included</strong> and must be disclosed in
-                    advance. We may pause or refuse a clean if conditions are
-                    unsafe.
+                    We <strong>don’t take on</strong> hoarding cleanups, mould, pests, needles, bodily fluids, animal waste or other biohazards. Please tell us about any of these ahead of time. If an area isn’t safe, we’ll pause and talk with you about what to do next.
+                  </li>
+                  <li>
+                    We recommend a <strong>deep clean for your first visit</strong>, so weekly or every-two-weeks visits can keep it up. With noticeable buildup, the first visit needs to be a deep clean.
                   </li>
                   <li>
                     Access areas must be reasonably clear of belongings so we
                     can safely mop, vacuum, and wipe surfaces.
                   </li>
                   <li>
-                    To avoid cross-home contamination, please have your own
-                    vacuum and mop available. We’ll use your tools for all floor
-                    care and bring the remainder of the supplies.
+                    We bring our cleaning products, cloths and small tools. Please have a <strong>working vacuum and a clean mop</strong> ready, which limits equipment shared between homes. If you need us to bring either, it’s a set fee in your quote.
+                  </li>
+                  <li>
+                    <strong>Missed something?</strong> Tell us within 12 hours of the end of your visit, with a photo if you can. If we missed something on your agreed list, we’ll come back and fix it for free. This doesn’t cover new mess after we leave, permanent stains, areas we couldn’t reach, or work that wasn’t on your list.
                   </li>
                 </ul>
               </article>
@@ -246,23 +228,33 @@
                     completed, unless otherwise agreed in writing.
                   </li>
                   <li>
-                    We currently accept <strong>e-transfer and cash</strong>.
-                    Online card payments are processed securely via Stripe for
-                    deposits and shop orders.
+                    <strong>Cash is preferred.</strong> E-transfer is also accepted,
+                    including for deposits.
                   </li>
                   <li>
-                    A small deposit may be required to reserve your time.
+                    A small deposit is required to reserve your time.
                     Deposits apply to your final invoice.
                   </li>
                   <li>
-                    Quotes are estimates based on the information you provide.
-                    If the condition or size is significantly different on
-                    arrival, we will discuss options before continuing.
+                    Quotes are based on the information you provide, so please tell us about every area to clean, the condition, pets and anything unusual. Each visit starts with a short walkthrough. If it’s significantly different from what you told us, you can agree to a new flat total, have us clean what the agreed price covers, agree to leave something out, or cancel. We won’t charge more unless you approve it in writing first.
                   </li>
                   <li>
-                    If additional hours or add-ons are requested the day of the
-                    clean, the updated amount will be confirmed with you before
-                    we proceed.
+                    If you ask for something extra on the day, we’ll tell you whether we can fit it in. We confirm the task and the new total with you in writing before we start it.
+                  </li>
+                  <li>
+                    The instant estimate on this website is a starting point. Your price is the one in your <strong>written quote</strong>. If the work stays the same, so does the price, even if it takes us longer than we planned.
+                  </li>
+                  <li>
+                    All payments go to Dustless Living. A helper who comes along can’t take payment, change your price or arrange visits.
+                  </li>
+                  <li>
+                    If a visit has to stop partway, you pay a fair share of the price for the part we finished. Your deposit counts toward it.
+                  </li>
+                  <li>
+                    Prices for regular visits can change. We’ll tell you in writing at least 30 days ahead, and the new price starts only if you agree to it. If you say no, your regular visits end when the 30 days are up, at no charge.
+                  </li>
+                  <li>
+                    If you skip a regular visit, the next one may take longer and cost more. We’ll give you the price before we come, and you can say no.
                   </li>
                 </ul>
               </article>
@@ -288,9 +280,13 @@
                     cancellation.
                   </li>
                   <li>
+                    If the visit is cancelled because of something significant you knew about and didn’t tell us, it counts as a late cancellation and the deposit is kept. If you couldn’t have known, you get the deposit back.
+                  </li>
+                  <li>
                     In the rare event Dustless Living must reschedule (illness,
                     weather, emergencies), we will offer the soonest available
                     alternative and your deposit will be moved to the new date.
+                    If no new date works for you, you get it back in full.
                   </li>
                 </ul>
               </article>
@@ -309,15 +305,13 @@
                     before we start.
                   </li>
                   <li>
-                    We avoid cleaning inside cabinets/closets unless requested
-                    or included in your service plan. If you would like these
-                    areas cleaned, they should be emptied in advance.
+                    The inside of appliances, cabinets, drawers and closets is cleaned only if it’s listed in your quote. Please empty them before we arrive.
                   </li>
                   <li>
                     If accidental damage occurs, we will
-                    <strong>notify you immediately</strong> and work with you on
-                    a fair resolution, up to the value of the item or repair and
-                    in line with any insurance coverage.
+                    <strong>notify you immediately</strong> and
+                    cover the fair cost to repair it, or to replace it with a
+                    similar item if it can’t be repaired.
                   </li>
                   <li>
                     Dustless Living is not responsible for wear-and-tear issues
@@ -328,21 +322,22 @@
                     For security, please provide one clear method of access:
                     being home, a lockbox, or a door code shared privately.
                   </li>
+                  <li>
+                    Please put away cash, jewellery and breakables before we arrive, and tell us about any indoor cameras.
+                  </li>
                 </ul>
               </article>
 
               <!-- Eco Product & Safety -->
               <article class="card policy-card">
-                <h3>Eco Product Disclosure &amp; Safety</h3>
+                <h3>Products &amp; Safety</h3>
                 <p class="policy-tagline">
-                  Gentle on your home, firmer on grease and grime.
+                  What we use and how to tell us about sensitivities.
                 </p>
                 <ul>
                   <li>
-                    We primarily use
-                    <strong>low-tox, plant-leaning cleaners</strong> that are
-                    safe for typical homes with pets and children when used as
-                    directed.
+                    We use <strong>standard cleaning products</strong> as directed on
+                    the label. Please keep children and pets away from wet surfaces.
                   </li>
                   <li>
                     Some tasks (heavy grease, mineral buildup, grout, ovens)
@@ -362,10 +357,6 @@
                     In that case, Dustless Living is not responsible for results
                     or any adverse reactions to those products.
                   </li>
-                  <li>
-                    Our handmade eco products are not intended for ingestion.
-                    Keep them out of reach of children and pets at all times.
-                  </li>
                 </ul>
               </article>
 
@@ -382,43 +373,37 @@
                     <strong>provide and improve your cleaning services</strong>.
                   </li>
                   <li>
-                    <strong>Booking and payment data:</strong> Stored securely in
-                    Firebase, Stripe, and Google Calendar for scheduling,
-                    invoicing, and payment processing. We retain service records
-                    for at least 7 years for tax and legal compliance.
+                    <strong>Records:</strong> We keep booking and payment records
+                    for at least 7 years for tax and legal reasons.
                   </li>
                   <li>
-                    <strong>Cookies:</strong> We use cookies to remember your
-                    preferences and improve your browsing experience. Google
-                    Fonts and Stripe may also set cookies. You can control
-                    cookies in your browser settings.
+                    <strong>On this website:</strong> We don’t run advertising or
+                    visitor tracking tools.
                   </li>
                   <li>
-                    <strong>Third-party services:</strong> We use Stripe
-                    (payments), Firebase (database), Google Calendar
-                    (scheduling), Formspree (forms), and Google Fonts. These
-                    providers have their own privacy policies.
+                    <strong>Other companies:</strong> Formspree (quote form), Mapbox
+                    (maps and address suggestions), Google (email, saved requests
+                    and fonts) and Cloudflare (website hosting) help run this website. Each has its own
+                    privacy policy.
                   </li>
                   <li>
                     We <strong>never sell</strong> your personal information to
-                    anyone. We may send gentle updates or promotions; you can
-                    opt out anytime by clicking "unsubscribe" in emails.
+                    anyone. We only send offers if you ask for them, and you can stop them at any time.
                   </li>
                   <li>
                     <strong>Photos and documentation:</strong> Before/after
-                    photos are used only for quality assurance, training, and
-                    dispute resolution unless you give explicit written
-                    permission for marketing use. Photos are deleted after 30-90
-                    days unless a dispute is active.
+                    photos are used only for your visit recap, quality
+                    assurance, training, and dispute resolution unless you give explicit written
+                    permission for marketing use. If you’d rather we didn’t take any, tell us before the visit. Photos are kept for 30 to 90 days, or longer if there is an active dispute or you agreed to marketing use.
+                  </li>
+                  <li>
+                    <strong>Photos you send for a quote:</strong> We use them only to prepare your quote and plan your visit. They’re stored privately and deleted within 30 days.
                   </li>
                   <li>
                     <strong>Your rights:</strong> You may request access to your
                     personal information, correct inaccurate data, or request
-                    deletion. Contact us at
-                    <a href="mailto:hello@dustlessliving.com">
-                      hello@dustlessliving.com
-                    </a>
-                    for privacy requests.
+                    deletion. Call or text
+                    <a href="tel:+12896989281">289-698-9281</a> for privacy requests.
                   </li>
                   <li>
                     For complete details on how we handle your privacy, please
@@ -432,60 +417,43 @@
               <article class="card policy-card">
                 <h3>Service Areas &amp; Travel Fees</h3>
                 <p class="policy-tagline">
-                  Centered in Hamilton, with calm support to nearby cities.
+                  Based in Hamilton.
                 </p>
                 <ul>
                   <li>
-                    Our primary service area includes
-                    <strong
-                      >Hamilton, Burlington, Waterdown, Stoney Creek, and
-                      Ancaster</strong
-                    >.
+                    We clean in <strong>Hamilton and Burlington</strong>. For anywhere farther out, please ask. It depends on the distance and our schedule.
                   </li>
                   <li>
-                    A small <strong>travel fee</strong> may apply for locations
-                    that require longer transit or parking costs. This will be
-                    discussed up front during quoting.
+                    Nearby homes have no <strong>travel fee</strong>. Farther ones have one set fee per visit, confirmed in your quote. Once you accept, it doesn’t change with traffic.
                   </li>
                   <li>
                     Parking should be available within a reasonable distance of
-                    your home or building. Paid parking fees may be added to
-                    your invoice when applicable.
+                    your home or building. If there’s paid parking, we agree on the cost with you before the visit and put it in your quote.
                   </li>
                   <li>
-                    We currently operate mainly on weekdays with limited
-                    evenings/weekends. Weekend or rush requests may carry a
-                    small premium.
+                    We work mainly on weekdays, with limited evenings and weekends. A weekend or rush visit may cost a little more. If it does, the amount is in your quote before you agree to it.
                   </li>
                 </ul>
               </article>
 
               <!-- Employees & Future Team -->
               <article class="card policy-card">
-                <h3>Employees, Contractors &amp; Future Team</h3>
+                <h3>Who Comes to Your Home</h3>
                 <p class="policy-tagline">
-                  Growing into a calm, respectful cleaning company.
+                  You’ll know who’s coming before the visit.
                 </p>
                 <ul>
                   <li>
-                    Dustless Living is currently owner-operated with trusted
-                    helpers as needed. As we grow, cleaners will be
-                    <strong>carefully screened and trained</strong> to match our
-                    standards.
+                    Most visits take one person, and bigger jobs may take more.
+                    <strong>We’ll tell you ahead of time who’s coming.</strong>
                   </li>
                   <li>
-                    All team members are expected to follow safety guidelines,
+                    Anyone we send is expected to follow safety guidelines,
                     respect your home, and keep all client information
                     confidential.
                   </li>
                   <li>
-                    Where required, we will maintain appropriate business
-                    insurance and worker protection coverage (such as WSIB or
-                    similar).
-                  </li>
-                  <li>
-                    If you ever feel uncomfortable with a situation or team
-                    member, please contact us directly so we can review and
+                    If you ever feel uncomfortable with a situation or with someone we send, please contact us directly so we can review and
                     respond quickly.
                   </li>
                 </ul>
@@ -501,10 +469,7 @@
                 respectful, realistic solution that works for both of us.
               </p>
               <p class="policy-disclaimer">
-                These policies are meant for clarity and may evolve as the
-                business grows into a registered company and future team. They
-                are not formal legal advice. For anything urgent, please contact
-                us directly.
+                We may update these policies from time to time. Nothing here takes away your rights under Ontario’s Consumer Protection Act, 2002. For anything urgent, please contact us directly.
               </p>
             </div>
           </div>
@@ -517,16 +482,10 @@
       <div class="container footer-grid">
         <div class="footer-column footer-brand">
           <div class="footer-logo">
-            <img
-              src="/images/favicon.png"
-              alt="Dustless Living logo"
-              class="logo-icon"
-            />
+            <svg class="brand-logo" role="img" aria-label="Dustless Living"><use href="/images/logo.svg#logo"></use></svg>
             <div>
-              <span class="logo-text">Dustless Living</span>
               <p class="footer-tagline">
-                Boutique, eco-friendly cleaning care serving Hamilton &amp;
-                Burlington.
+                Flat-price house cleaning in Hamilton and Burlington.
               </p>
             </div>
           </div>
@@ -547,29 +506,19 @@
             <li><a href="index.html#service-addons">Thoughtful Add-Ons</a></li>
           </ul>
         </div>
-        <div class="footer-column">
+        <div class="footer-column footer-company">
           <h4>Company</h4>
           <ul class="footer-list">
             <li><a href="about.html">About</a></li>
-            <li><a href="quote.html">Request a quote</a></li>
+            <li><a href="quote.html">SmartQuote™</a></li>
             <li><a href="quote.html">Book a Visit</a></li>
+            <li><a href="policies.html">Service Policies</a></li>
+            <li><a href="terms.html">Terms &amp; Conditions</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
           </ul>
         </div>
       </div>
       <div class="container footer-social-row">
-        <a
-          href="https://www.instagram.com/"
-          class="social-btn"
-          aria-label="Instagram"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="18" rx="5" />
-            <circle cx="12" cy="12" r="4" />
-            <circle cx="17" cy="7" r="1.2" />
-          </svg>
-        </a>
         <a
           href="https://www.linkedin.com/company/dustlessliving"
           class="social-btn"
@@ -594,20 +543,9 @@
             <path d="M14 8h3V4h-3c-2.2 0-4 1.8-4 4v3H7v4h3v8h4v-8h3l1-4h-4V8c0-.6.4-1 1-1z" />
           </svg>
         </a>
-        <a
-          href="https://www.tiktok.com/"
-          class="social-btn"
-          aria-label="TikTok"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M15 4c.6 1.8 2 3.2 4 3.6V11c-1.6-.1-3.1-.7-4-1.7v6.3a5 5 0 1 1-4-4.9v3.1a2 2 0 1 0 1.5 1.9V4h2.5z" />
-          </svg>
-        </a>
       </div>
       <div class="container footer-bottom">
-        <p>© 2025 Dustless Living - All Rights Reserved.</p>
+        <p>© 2027 Dustless Living Cleaning Services. All rights reserved.</p>
       </div>
     </footer>
 
@@ -616,7 +554,7 @@
       <button
         class="chatbot-toggle"
         id="chatbotToggle"
-        aria-label="Open lead capture form"
+        aria-label="Get an instant estimate"
       >
         <span class="chat-icon" aria-hidden="true"></span>
       </button>
@@ -628,19 +566,16 @@
           </button>
         </div>
         <div class="chatbot-body">
-          <p>Tell me about your home for a flat-rate quote.</p>
-          <a class="btn btn-primary btn-full" href="quote.html">Request a quote</a>
-          <p>For office or rental inquiries, <a href="sms:+12896989281">text 289-698-9281</a>.</p>
+          <p>What would you like cleaned? See your price in a minute or two.</p>
+          <a class="btn btn-soft btn-full" href="/quote.html?service=regular">Regular cleaning</a>
+          <a class="btn btn-soft btn-full" href="/quote.html?service=deep">Deep clean</a>
+          <a class="btn btn-soft btn-full" href="/quote.html?service=move">Move-in or move-out</a>
+          <a class="btn btn-soft btn-full" href="/quote.html?service=commercial">Office or studio</a>
+          <p class="chatbot-hint">Something else? Text <a href="sms:+12896989281">289-698-9281</a>.</p>
         </div>
       </div>
     </div>
 
-    <!-- Scripts: Firebase (Compat) + Stripe -->
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
-    <script src="https://js.stripe.com/v3/"></script>
 
     <!-- Main JS -->
     <script src="/main.js"></script>

@@ -4,6 +4,40 @@
 (() => {
   const body = document.body;
 
+  // Maps load only when someone gets near them, to keep pages light on phones
+  const MAPBOX_TOKEN =
+    "pk.eyJ1IjoienluZXR0ZSIsImEiOiJjbWo3cWg2cWowMWphM2pxMDlsbGF6eHNkIn0.q2gsEknPoRMoJkUvZD0g3A";
+  const loadScript = (src) =>
+    new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = src;
+      script.onload = resolve;
+      script.onerror = () => reject(new Error(`Could not load ${src}`));
+      document.head.append(script);
+    });
+  window.whenMapIsNear = (el, showMap) => {
+    if (!el) return;
+    const base = "https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl";
+    const observer = new IntersectionObserver(
+      async (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        try {
+          const styles = document.createElement("link");
+          styles.rel = "stylesheet";
+          styles.href = `${base}.css`;
+          document.head.append(styles);
+          await loadScript(`${base}.js`);
+          showMap();
+        } catch (err) {
+          console.warn("The map is not available:", err);
+        }
+      },
+      { rootMargin: "400px" }
+    );
+    observer.observe(el);
+  };
+
   // ===============================
   // 1. Navigation & Smooth Scroll
   // ===============================
@@ -14,13 +48,6 @@
       window.history.replaceState(null, "", cleanUrl);
     } else {
       window.location.hash = "";
-    }
-  };
-
-  const setBookingOpen = (isOpen) => {
-    body.classList.toggle("booking-open", isOpen);
-    if (!isOpen) {
-      clearHash();
     }
   };
 
@@ -72,11 +99,6 @@
 
   const handleTargetScroll = (trigger, targetId) => {
     if (!targetId) return;
-    if (targetId === "bookingForm") {
-      setBookingOpen(true);
-    } else {
-      setBookingOpen(false);
-    }
     scrollToSection(targetId, { updateHash: false });
   };
 
@@ -403,97 +425,82 @@
     residential: {
       title: "Residential Cleaning",
       intro:
-        "Weekly, bi-weekly, monthly, or seasonal service that keeps your home consistently fresh.",
-      subcopy:
-        "Handled by a consistent team with eco-friendly products, low-moisture steam, and low-scent finishing.",
+        "A standard clean for homes in good shape: weekly, every 2 weeks, monthly or one time.",
+      subcopy: "Regular visits from $130. One-time from $165.",
       bullets: [
-        "Beds made and play areas reset as requested",
-        "Kitchen, bath, and main living areas detailed with gentle products",
-        "Steam touch-ups for grout and textiles when needed",
-        "Care notes or photos after the first visit if requested",
+        "Dusting the surfaces we can safely reach",
+        "Kitchen counters, sink, stovetop and the outside of appliances",
+        "Toilet, sink, tub or shower, and mirrors",
+        "Floors vacuumed and mopped",
       ],
-      note: "Kid-safe and pet-conscious products are standard. Happy to use your preferred supplies.",
-      bestFor: "busy households",
-      typicalTime: "2–4 hrs",
+      note: "We bring our products and cloths. Please have a working vacuum and a clean mop ready, or ask us to bring ours.",
+      bestFor: "homes that need upkeep",
     },
     commercial: {
       title: "Commercial & Studio Care",
       intro:
-        "After-hours or early-morning cleaning for boutiques, studios, clinics, and private offices.",
+        "After-hours or early-morning cleaning for small offices, studios and shops.",
       subcopy:
-        "Discreet service with careful detailing and fragrance-aware products.",
+        "We price these after a closer look. Tell us the type of space, the size and how often you need it.",
       bullets: [
-        "Reception, display, and waiting areas reset and polished",
-        "Treatment rooms sanitized, linens refreshed, amenities restocked",
-        "Floors, mirrors, and touchpoints cleaned without residue",
-        "Back-of-house areas tidied for a smooth open",
+        "Reception, display and waiting areas",
+        "Washrooms",
+        "Floors, mirrors and the spots people touch most",
       ],
-      note: "Need retail folding or inventory notes? Add them to your visit notes.",
       bestFor: "small teams & studios",
-      typicalTime: "1.5–3 hrs",
     },
     deep: {
       title: "Deep Cleaning Reset",
       intro:
-        "A detailed clean that lifts buildup, polishes fixtures, and reaches what routine visits miss.",
-      subcopy:
-        "Ideal before move-ins, renovations, or seasonal resets.",
+        "Everything in a standard clean, plus the buildup and detail regular visits don’t cover.",
+      subcopy: "From $235. We recommend it for your first visit.",
       bullets: [
-        "Stove, hood, backsplash, and kitchen finishes degreased",
-        "Grout, fixtures, glass, and chrome detailed by hand",
-        "Doors, trim, vents, and baseboards wiped clean",
-        "Interior fridge or oven detailing by request",
+        "Baseboards and trim we can reach",
+        "Doors, light switches and cabinet fronts",
+        "Extra time on grease, soap scum and other buildup in the kitchen and bathrooms",
+        "Inside the oven, fridge or cabinets, if you add it",
       ],
-      note: "Low-moisture steam and specialty tools used where safe for your surfaces.",
-      bestFor: "seasonal deep resets",
-      typicalTime: "3–5 hrs",
+      note: "Some stains and mineral marks are permanent. We’ll tell you when we think that’s the case.",
+      bestFor: "a first visit or a seasonal clean",
     },
     move: {
       title: "Move-In / Move-Out",
-      intro:
-        "Move-ready detailing that refreshes drawers, closets, vents, and appliances before keys change hands.",
-      subcopy:
-        "Trusted by landlords, renters, and Realtors preparing listings.",
+      intro: "A deep clean of an empty home before the keys change hands.",
+      subcopy: "From $325.",
       bullets: [
-        "Cabinets, closets, drawers, and shelving vacuumed and wiped",
-        "Appliance interiors, gaskets, and glass detailed",
-        "Walls, trim, switches, and vents dusted or spot-cleaned",
-        "Floors reset for inspections or staging",
+        "Everything in a deep clean",
+        "Edges, corners and reachable sills in the empty rooms",
+        "Inside the oven, fridge, cabinets and drawers, if you add them",
       ],
-      note: "Need proof-of-clean photos or key handoff support? Add it to your notes.",
-      bestFor: "transitions & staging",
-      typicalTime: "4–6 hrs",
+      note: "Please have the home empty and the power and water on.",
+      bestFor: "renters, landlords and sellers",
     },
     airbnb: {
       title: "Airbnb / Short-Term Rental",
-      intro:
-        "Fast turnovers that keep listings guest-ready between stays.",
-      subcopy:
-        "Ideal for hosts who need reliable resets and tidy staging.",
+      intro: "Turnovers between guest stays, depending on timing.",
+      subcopy: "We price these after a closer look.",
       bullets: [
-        "High-touch points sanitized between guests",
-        "Beds made, linens refreshed, and surfaces reset",
-        "Kitchen and bath polished for the next arrival",
-        "Quick photo-ready finishing touches",
+        "Kitchen and bathroom cleaned between guests",
+        "Beds made with the linens you leave out",
+        "Floors vacuumed and mopped",
       ],
-      note: "Share check-in windows and host notes so we match your turnover flow.",
+      note: "Share check-in windows and host notes so we can plan around them.",
       bestFor: "short-term rentals",
-      typicalTime: "1–2.5 hrs",
     },
     addons: {
       title: "Add-Ons & Specialty Care",
       intro:
-        "Add focused care to any visit: steam sanitizing, interior appliances, fabric care, and low-scent touch-ups.",
-      subcopy:
-        "Great for allergy-sensitive homes and high-touch studios. Professional carpet extraction coming soon.",
+        "Add these to any clean. Each has a set price, shown in your estimate.",
+      subcopy: "Please empty appliances, cabinets and drawers first.",
       bullets: [
-        "Steam detailing on grout, upholstery, or pet zones",
-        "Interior fridge, oven, and cabinet refreshes",
-        "Fragrance-free cleaning available on request",
+        "Inside the oven, fridge or microwave",
+        "Inside cabinets and drawers",
+        "Inside of windows we can reach",
+        "Extra pet hair in one area",
+        "Changing the bedsheets",
       ],
-      note: "Ask about carpet cleaning if you have high-traffic halls or studio rugs.",
-      bestFor: "targeted refreshes",
-      typicalTime: "0.5–2 hrs per add-on",
+      note: "Don’t see what you need? Ask us in your notes.",
+      bestFor: "one or two areas that need more",
     },
   };
 
@@ -517,11 +524,6 @@
         `<p class="modal-meta-line"><span class="modal-meta-label">Best for:</span> ${service.bestFor}</p>`
       );
     }
-    if (service.typicalTime) {
-      metaLines.push(
-        `<p class="modal-meta-line"><span class="modal-meta-label">Typical time:</span> ${service.typicalTime}</p>`
-      );
-    }
     const metaMarkup = metaLines.length
       ? `<div class="modal-meta">${metaLines.join("")}</div>`
       : "";
@@ -533,6 +535,7 @@
       ${service.subcopy ? `<p class="muted">${service.subcopy}</p>` : ""}
       ${bulletsMarkup}
       ${service.note ? `<p class="modal-note">${service.note}</p>` : ""}
+      <a class="btn btn-primary" href="quote.html?service=${key}">Get My Instant Estimate</a>
     `;
 
     serviceModal.classList.add("is-visible");
@@ -559,13 +562,13 @@
   }
 
   // ===============================
-  // 7. Testimonials Carousel
+  // 7. Client reviews
   // ===============================
 
   const testimonialsData = [
     {
       text:
-        "I was overwhelmed by the renovation mess and embarrassed to show anyone. Antonette made it easy and didn’t judge.",
+        "I was overwhelmed by the renovation mess and embarrassed to show anyone. [Dustless Living] made it easy and didn’t judge.",
       name: "Alyssa, West Harbour (Hamilton)",
       service: "3-bedroom condo · Deep Clean Reset + Laundry Fold",
     },
@@ -661,72 +664,64 @@
     },
   ];
 
+  const testimonialCard = document.getElementById("testimonialCard");
   const testimonialTextEl = document.getElementById("testimonialText");
   const testimonialNameEl = document.getElementById("testimonialName");
   const testimonialServiceEl = document.getElementById("testimonialService");
   const testimonialLocationEl = document.getElementById("testimonialLocation");
   const testimonialDotsEl = document.getElementById("testimonialDots");
 
-  if (
-    testimonialTextEl &&
-    testimonialNameEl &&
-    testimonialServiceEl &&
-    testimonialLocationEl &&
-    testimonialDotsEl &&
-    testimonialsData.length
-  ) {
+  if (testimonialCard && testimonialDotsEl) {
+    const block = testimonialCard.parentElement;
     let testimonialIndex = 0;
     let testimonialTimer = null;
 
     const renderTestimonial = (index) => {
       const item = testimonialsData[index];
-      testimonialTextEl.textContent = `“${item.text}”`;
       const [namePart, ...locationParts] = item.name.split(",");
-      const locationLabel = locationParts.join(",").trim();
-      testimonialNameEl.textContent = (namePart || "").trim();
-      testimonialLocationEl.textContent = locationLabel;
-      testimonialLocationEl.style.display = locationLabel ? "block" : "none";
-      testimonialServiceEl.textContent = item.service || "";
-      testimonialDotsEl.querySelectorAll("button").forEach((dot, dotIndex) => {
+      testimonialTextEl.textContent = `“${item.text}”`;
+      testimonialNameEl.textContent = namePart.trim();
+      testimonialLocationEl.textContent = locationParts.join(",").trim();
+      testimonialServiceEl.textContent = item.service;
+      [...testimonialDotsEl.children].forEach((dot, dotIndex) => {
         dot.classList.toggle("active", dotIndex === index);
         dot.setAttribute("aria-current", dotIndex === index ? "true" : "false");
       });
       testimonialIndex = index;
     };
 
-    testimonialsData.forEach((_, idx) => {
-      const dot = document.createElement("button");
-      dot.type = "button";
-      dot.className = "testimonial-dot";
-      dot.setAttribute(
-        "aria-label",
-        `Show testimonial ${idx + 1} of ${testimonialsData.length}`
-      );
-      dot.addEventListener("click", () => {
-        renderTestimonial(idx);
-        restartTestimonials();
-      });
-      testimonialDotsEl.appendChild(dot);
-    });
-
+    const stopTestimonials = () => window.clearInterval(testimonialTimer);
     const startTestimonials = () => {
+      stopTestimonials();
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       testimonialTimer = window.setInterval(() => {
-        const nextIndex = (testimonialIndex + 1) % testimonialsData.length;
-        renderTestimonial(nextIndex);
+        renderTestimonial((testimonialIndex + 1) % testimonialsData.length);
       }, 6000);
     };
 
-    const restartTestimonials = () => {
-      if (testimonialTimer) window.clearInterval(testimonialTimer);
-      startTestimonials();
-    };
+    testimonialsData.forEach((_, idx) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.setAttribute(
+        "aria-label",
+        `Show review ${idx + 1} of ${testimonialsData.length}`
+      );
+      dot.addEventListener("click", () => renderTestimonial(idx));
+      testimonialDotsEl.appendChild(dot);
+    });
+
+    // Hold still while someone is reading or choosing a review
+    block.addEventListener("pointerenter", stopTestimonials);
+    block.addEventListener("pointerleave", startTestimonials);
+    block.addEventListener("focusin", stopTestimonials);
+    block.addEventListener("focusout", startTestimonials);
 
     renderTestimonial(0);
     startTestimonials();
   }
 
   // ===============================
-  // 7. Accordion controls
+  // 8. Accordion controls
   // ===============================
 
   const accordions = document.querySelectorAll("[data-accordion]");
@@ -797,837 +792,57 @@
   }
 
   // ===============================
-  // 8. SmartQuote wizard
+  // 8. Address suggestions on the quote page
   // ===============================
 
-  const FORM_ENDPOINT = "https://formspree.io/f/xlgdjnzn";
-    const wizardForm = document.getElementById("smartquoteForm");
-    if (wizardForm) {
-      const extrasLabelMap = {
-        windows: "Windows (interior)",
-        baseboards: "Baseboards",
-        spotWalls: "Spot clean walls / doors",
-        dishes: "Dishes",
-        changeBedding: "Change bedding",
-        petHair: "Pet hair focus",
-        fragranceFree: "Fragrance-free / allergy friendly",
-        petSafeProducts: "Pet-safe products only",
-        fragranceSensitive: "Fragrance-sensitive / low-odor",
-      };
-      const normalizeExtras = (values) =>
-        values.map((value) => extrasLabelMap[value] || value);
-      const steps = Array.from(wizardForm.querySelectorAll(".wizard-step"));
-      const progressFill = document.getElementById("wizardProgressFill");
-      const stepLabel = document.getElementById("wizardStepLabel");
-    const stepTitle = document.getElementById("wizardStepTitle");
-    const backBtn = document.getElementById("wizardBackBtn");
-    const nextBtn = document.getElementById("wizardNextBtn");
-    const reviewBackLink = document.getElementById("reviewBackLink");
-    const thankYouCard = document.getElementById("smartquoteThankYou");
-    const summaryTarget = document.getElementById("smartquoteSummary");
-    const errorTarget = document.getElementById("smartquoteError");
-    const mediaOptions = Array.from(
-      wizardForm.querySelectorAll('input[name="mediaOption"]')
-    );
-    const photoUploadSection = document.getElementById("photoUploadSection");
-    const videoUploadSection = document.getElementById("videoUploadSection");
-    const descriptionSection = document.getElementById("descriptionSection");
-    const inPersonSection = document.getElementById("inPersonSection");
-    const describeSection = document.getElementById("describeSection");
-    const photoRoomUploads = document.getElementById("photoRoomUploads");
-    const conditionSlider = document.getElementById("conditionLevel");
-    const conditionValue = document.getElementById("conditionValue");
-    const roomCountInputs = Array.from(
-      wizardForm.querySelectorAll("[data-room-count]")
-    );
-    const commonAreaInputs = Array.from(
-      wizardForm.querySelectorAll('input[name="commonAreas"]')
-    );
-    const commonAreaOther = wizardForm.querySelector("#commonAreaOther");
-    const contactPreferenceInputs = Array.from(
-      wizardForm.querySelectorAll('input[name="contactPreference"]')
-    );
-    const contactPreferenceField = wizardForm.querySelector(
-      "[data-contact-preference]"
-    );
-    const termsAgree = wizardForm.querySelector("#termsAgree");
-    const termsAgreeError = document.getElementById("termsAgreeError");
-    const privacyConsent = wizardForm.querySelector("#privacyConsent");
-    const privacyConsentError = document.getElementById("privacyConsentError");
-
-    if (steps.length) {
-      const defaultNextLabel =
-        nextBtn?.textContent?.trim() || "Next step";
-      let currentStepIndex = -1;
-      let hasSubmitted = false;
-      let isSubmitting = false;
-
-      const escapeText = (value) => {
-        if (value === null || value === undefined) return "";
-        return String(value)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      };
-
-      const formatDateValue = (value) => {
-        if (!value) return "";
-        const parsed = new Date(value);
-        if (Number.isNaN(parsed.getTime())) {
-          return value;
-        }
-        return parsed.toLocaleDateString(undefined, {
-          month: "short",
-          day: "numeric",
-          year: "numeric",
+  // Address suggestions and a small map. The field still works as plain
+  // text if this can't load.
+  const addressInput = document.getElementById("clientAddress");
+  const addressMap = document.getElementById("addressMap");
+  if (addressInput && addressMap) {
+    const hideAddressMap = () => {
+      addressMap.hidden = true;
+      addressMap.replaceChildren();
+    };
+    const setUpAddress = async () => {
+      try {
+        await loadScript(
+          "https://api.mapbox.com/search-js/v1.6.0/web.js"
+        );
+        const collection = window.mapboxsearch.autofill({
+          accessToken: MAPBOX_TOKEN,
+          options: {
+            country: "ca",
+            language: "en",
+            proximity: [-79.87, 43.24],
+          },
         });
-      };
-
-      const setError = (message) => {
-        if (!errorTarget) return;
-        errorTarget.textContent = message || "";
-      };
-
-      const setTermsError = (message) => {
-        if (!termsAgreeError) return;
-        termsAgreeError.textContent = message || "";
-        const field = termsAgreeError.closest(".field");
-        if (field) {
-          field.classList.toggle("has-error", Boolean(message));
-        }
-        if (termsAgree) {
-          termsAgree.setAttribute("aria-invalid", message ? "true" : "false");
-        }
-      };
-
-      const isTermsAccepted = () => !termsAgree || termsAgree.checked;
-
-      const setPrivacyError = (message) => {
-        if (!privacyConsentError) return;
-        privacyConsentError.textContent = message || "";
-        const field = privacyConsentError.closest(".field");
-        if (field) {
-          field.classList.toggle("has-error", Boolean(message));
-        }
-        if (privacyConsent) {
-          privacyConsent.setAttribute("aria-invalid", message ? "true" : "false");
-        }
-      };
-
-      const isPrivacyConsented = () => !privacyConsent || privacyConsent.checked;
-
-      const setSubmittingState = (submitting) => {
-        isSubmitting = submitting;
-        if (nextBtn) {
-          nextBtn.disabled = submitting;
-          if (submitting) {
-            nextBtn.textContent = "Sending...";
-          } else {
-            refreshNavigation();
+        collection.addEventListener("retrieve", (event) => {
+          const feature = event.detail?.features?.[0];
+          if (!feature) return;
+          const address = feature.properties?.full_address;
+          // The library fills in the street first, so set the full address after it
+          if (address) {
+            setTimeout(() => {
+              addressInput.value = address;
+            }, 0);
           }
-          nextBtn.setAttribute("aria-busy", submitting ? "true" : "false");
-        }
-        if (backBtn) {
-          backBtn.disabled = submitting || currentStepIndex === 0 || hasSubmitted;
-        }
-        if (reviewBackLink) {
-          reviewBackLink.disabled = submitting;
-        }
-      };
-
-      const collectSmartQuoteData = () => {
-        const getValue = (name) =>
-          wizardForm.elements[name]?.value?.trim?.() || "";
-        const getChecked = (name) =>
-          wizardForm.querySelector(`input[name="${name}"]:checked`)?.value || "";
-        const isChecked = (name) =>
-          Boolean(wizardForm.querySelector(`input[name="${name}"]:checked`));
-        const commonAreas = Array.from(
-          wizardForm.querySelectorAll('input[name="commonAreas"]:checked')
-        ).map((input) => input.value);
-        const extras = Array.from(
-          wizardForm.querySelectorAll('input[name="extras"]:checked')
-        ).map((input) => input.value);
-        const normalizedExtras = normalizeExtras(extras);
-        const contactPreference = Array.from(
-          wizardForm.querySelectorAll('input[name="contactPreference"]:checked')
-        ).map((input) => input.value);
-        const otherCommonArea = commonAreaOther?.value?.trim() || "";
-        if (otherCommonArea) {
-          commonAreas.push(otherCommonArea);
-        }
-
-        return {
-          name: getValue("name"),
-          email: getValue("email"),
-          phone: getValue("phone"),
-          contactPreference: contactPreference.join(", "),
-          marketingConsent: isChecked("marketing_consent") ? "Yes" : "No",
-          privacyConsent: isChecked("privacy_consent") ? "Yes" : "No",
-          address: getValue("address"),
-          homeType: getValue("homeType"),
-          serviceType: getValue("serviceType"),
-          preferredDate: formatDateValue(getValue("preferredDate")),
-          urgency: getChecked("urgency"),
-          bedrooms: getValue("bedrooms"),
-          fullBaths: getValue("fullBaths"),
-          halfBaths: getValue("halfBaths"),
-          commonAreas: commonAreas.join(", "),
-          commonAreaOther: otherCommonArea,
-          livingLength: getChecked("livingLength"),
-          mediaOption: getChecked("mediaOption"),
-          mediaDescription: getValue("mediaDescription"),
-          conditionLevel: getValue("conditionLevel"),
-          extras: normalizedExtras.join(", "),
-          hasPets: getChecked("hasPets"),
-          hasKids: getChecked("hasKids"),
-          referral_code: getValue("referral_code"),
-          quote_notes: getValue("quote_notes"),
-        };
-      };
-
-      const buildSummaryMessage = (data) => {
-        const lines = [
-          `Name: ${data.name}`,
-          `Email: ${data.email}`,
-          `Phone: ${data.phone}`,
-          `Contact preference: ${data.contactPreference}`,
-          `Marketing consent: ${data.marketingConsent}`,
-          `Privacy consent: ${data.privacyConsent}`,
-          `Address: ${data.address}`,
-          `Space type: ${data.homeType}`,
-          `Service type: ${data.serviceType}`,
-          `Preferred date: ${data.preferredDate}`,
-          `Urgency: ${data.urgency}`,
-          `Bedrooms: ${data.bedrooms}`,
-          `Full bathrooms: ${data.fullBaths}`,
-          `Half bathrooms: ${data.halfBaths}`,
-          `Common areas: ${data.commonAreas}`,
-          `How long here: ${data.livingLength}`,
-          `Media option: ${data.mediaOption}`,
-          `Media description: ${data.mediaDescription}`,
-          `Condition level: ${data.conditionLevel}`,
-          `Extras: ${data.extras}`,
-          `Pets on site: ${data.hasPets}`,
-          `Kids/guests on site: ${data.hasKids}`,
-          `Referral code: ${data.referral_code}`,
-          `Notes: ${data.quote_notes}`,
-          "Accurate pricing requires photos/videos of the space or a brief in-person visit.",
-        ];
-
-        return lines.filter((line) => !line.endsWith(": ")).join("\n");
-      };
-
-      const updateSummary = () => {
-        if (!summaryTarget) return;
-        const populate = (label, rawValue) => {
-          if (
-            rawValue === null ||
-            rawValue === undefined ||
-            (typeof rawValue === "string" && rawValue.trim() === "")
-          ) {
-            return null;
-          }
-          return `<p><strong>${label}:</strong> ${escapeText(rawValue)}</p>`;
-        };
-
-        const summaryParts = [];
-        summaryParts.push(populate("Name", wizardForm.elements.name?.value));
-        summaryParts.push(populate("Email", wizardForm.elements.email?.value));
-        summaryParts.push(populate("Phone", wizardForm.elements.phone?.value));
-        const contactPrefs = Array.from(
-          wizardForm.querySelectorAll('input[name="contactPreference"]:checked')
-        ).map((input) => input.value);
-        if (contactPrefs.length) {
-          summaryParts.push(
-            `<p><strong>Contact preference:</strong> ${escapeText(
-              contactPrefs.join(", ")
-            )}</p>`
-          );
-        }
-        summaryParts.push(
-          `<p><strong>Marketing consent:</strong> ${
-            wizardForm.querySelector('input[name="marketing_consent"]:checked')
-              ? "Yes"
-              : "No"
-          }</p>`
-        );
-        summaryParts.push(
-          `<p><strong>Privacy consent:</strong> ${
-            wizardForm.querySelector('input[name="privacy_consent"]:checked')
-              ? "Yes"
-              : "No"
-          }</p>`
-        );
-        summaryParts.push(
-          populate("Address", wizardForm.elements.address?.value)
-        );
-        summaryParts.push(
-          populate("Space type", wizardForm.elements.homeType?.value)
-        );
-        summaryParts.push(
-          populate(
-            "Preferred date",
-            formatDateValue(wizardForm.elements.preferredDate?.value)
-          )
-        );
-        summaryParts.push(
-          populate(
-            "Urgency",
-            wizardForm.querySelector('input[name="urgency"]:checked')?.value
-          )
-        );
-        summaryParts.push(
-          populate("Bedrooms", wizardForm.elements.bedrooms?.value)
-        );
-        summaryParts.push(
-          populate("Full bathrooms", wizardForm.elements.fullBaths?.value)
-        );
-        summaryParts.push(
-          populate("Half bathrooms", wizardForm.elements.halfBaths?.value)
-        );
-        summaryParts.push(
-          populate(
-            "How long here",
-            wizardForm.querySelector('input[name="livingLength"]:checked')?.value
-          )
-        );
-        const mediaSelection = wizardForm.querySelector(
-          'input[name="mediaOption"]:checked'
-        )?.value;
-        const mediaLabelMap = {
-          photos: "Photos per room",
-          video: "Walkthrough video",
-          "in-person": "In-person check for estimate",
-          describe: "Skip — describe in detail",
-        };
-        summaryParts.push(
-          populate("Media option", mediaLabelMap[mediaSelection] || mediaSelection)
-        );
-        summaryParts.push(
-          populate("Condition level", wizardForm.elements.conditionLevel?.value)
-        );
-        const commonAreas = Array.from(
-          wizardForm.querySelectorAll('input[name="commonAreas"]:checked')
-        ).map((input) => input.value);
-        if (commonAreas.length) {
-          summaryParts.push(
-            `<p><strong>Common areas:</strong> ${escapeText(
-              commonAreas.join(", ")
-            )}</p>`
-          );
-        }
-        const extras = Array.from(
-          wizardForm.querySelectorAll('input[name="extras"]:checked')
-        ).map((input) => input.value);
-        if (extras.length) {
-          const normalizedExtras = normalizeExtras(extras);
-          summaryParts.push(
-            `<p><strong>Extras:</strong> ${escapeText(
-              normalizedExtras.slice(0, 5).join(", ")
-            )}${normalizedExtras.length > 5 ? "..." : ""}</p>`
-          );
-        }
-        summaryParts.push(
-          populate("Referral code", wizardForm.elements.referral_code?.value)
-        );
-        summaryParts.push(
-          populate("Notes", wizardForm.elements.quote_notes?.value)
-        );
-
-        const filtered = summaryParts.filter(Boolean);
-        if (!filtered.length) {
-          summaryTarget.innerHTML =
-            '<p class="muted">I’ll summarize your details here when you reach this step.</p>';
-        } else {
-          summaryTarget.innerHTML = filtered.join("");
-        }
-      };
-
-      const updateMediaVisibility = () => {
-        const selected =
-          wizardForm.querySelector('input[name="mediaOption"]:checked')?.value ||
-          "photos";
-        if (photoUploadSection) {
-          photoUploadSection.classList.toggle(
-            "hidden",
-            selected !== "photos"
-          );
-        }
-        if (videoUploadSection) {
-          videoUploadSection.classList.toggle(
-            "hidden",
-            selected !== "video"
-          );
-        }
-        if (inPersonSection) {
-          inPersonSection.classList.toggle(
-            "hidden",
-            selected !== "in-person"
-          );
-        }
-        if (describeSection) {
-          describeSection.classList.toggle(
-            "hidden",
-            selected !== "describe"
-          );
-        }
-      };
-
-      const buildRoomUploads = () => {
-        if (!photoRoomUploads) return;
-        const rooms = [];
-        const toNumber = (value) => {
-          const parsed = Number.parseInt(value, 10);
-          return Number.isNaN(parsed) ? 0 : parsed;
-        };
-        const addNumbered = (label, count) => {
-          for (let i = 1; i <= count; i += 1) {
-            rooms.push(`${label} ${i}`);
-          }
-        };
-        addNumbered("Bedroom", toNumber(wizardForm.elements.bedrooms?.value));
-        addNumbered(
-          "Full bath",
-          toNumber(wizardForm.elements.fullBaths?.value)
-        );
-        addNumbered(
-          "Half bath",
-          toNumber(wizardForm.elements.halfBaths?.value)
-        );
-        const commonAreas = commonAreaInputs
-          .filter((input) => input.checked)
-          .map((input) => input.value);
-        rooms.push(...commonAreas);
-        const otherValue = commonAreaOther?.value?.trim();
-        if (otherValue) {
-          rooms.push(otherValue);
-        }
-
-        if (!rooms.length) {
-          photoRoomUploads.innerHTML =
-            '<p class="muted">Add rooms and common areas to create upload slots.</p>';
-          return;
-        }
-
-        photoRoomUploads.innerHTML = rooms
-          .map(
-            (room, idx) => `
-              <div class="room-upload">
-                <h4>${escapeText(room)}</h4>
-                <label class="field">
-                  <span>Photos (optional)</span>
-                  <input
-                    type="file"
-                    id="roomPhoto${idx}"
-                    name="roomPhoto${idx}"
-                    accept="image/*"
-                    multiple
-                  />
-                </label>
-                <label class="field">
-                  <span>Notes for this area</span>
-                  <textarea
-                    name="roomNote${idx}"
-                    rows="2"
-                    placeholder="Optional notes for this area"
-                  ></textarea>
-                </label>
-              </div>
-            `
-          )
-          .join("");
-      };
-
-      if (mediaOptions.length) {
-        mediaOptions.forEach((option) => {
-          option.addEventListener("change", updateMediaVisibility);
+          const map = new window.mapboxsearch.MapboxAddressMinimap();
+          map.accessToken = MAPBOX_TOKEN;
+          map.satelliteToggle = true;
+          // The map has to be on the page before it gets the address
+          addressMap.hidden = false;
+          addressMap.replaceChildren(map);
+          map.feature = feature;
         });
-        updateMediaVisibility();
+      } catch (err) {
+        console.warn("Address suggestions are not available:", err);
       }
-
-      if (roomCountInputs.length || commonAreaInputs.length || commonAreaOther) {
-        const handleRoomChange = () => {
-          buildRoomUploads();
-        };
-        roomCountInputs.forEach((input) => {
-          input.addEventListener("input", handleRoomChange);
-          input.addEventListener("change", handleRoomChange);
-        });
-        commonAreaInputs.forEach((input) => {
-          input.addEventListener("change", handleRoomChange);
-        });
-        if (commonAreaOther) {
-          commonAreaOther.addEventListener("input", handleRoomChange);
-        }
-        buildRoomUploads();
-      }
-
-      if (conditionSlider && conditionValue) {
-        const syncConditionValue = () => {
-          conditionValue.textContent = conditionSlider.value;
-        };
-        conditionSlider.addEventListener("input", syncConditionValue);
-        conditionSlider.addEventListener("change", syncConditionValue);
-        syncConditionValue();
-      }
-
-      if (contactPreferenceInputs.length && contactPreferenceField) {
-        const errorEl = contactPreferenceField.querySelector(".field-error");
-        contactPreferenceInputs.forEach((input) => {
-          input.addEventListener("change", () => {
-            const hasPreference = contactPreferenceInputs.some(
-              (item) => item.checked
-            );
-            if (hasPreference) {
-              contactPreferenceField.classList.remove("has-error");
-              if (errorEl) errorEl.textContent = "";
-            }
-          });
-        });
-      }
-
-      if (termsAgree) {
-        termsAgree.addEventListener("change", () => {
-          setTermsError("");
-          refreshNavigation();
-        });
-      }
-
-      if (privacyConsent) {
-        privacyConsent.addEventListener("change", () => {
-          setPrivacyError("");
-          refreshNavigation();
-        });
-      }
-
-      const updateProgress = (index) => {
-        if (!progressFill) return;
-        const ratio =
-          steps.length > 1
-            ? index / (steps.length - 1)
-            : index === 0
-            ? 0
-            : 1;
-        progressFill.style.width = `${(ratio * 100).toFixed(2)}%`;
-      };
-
-      const refreshNavigation = () => {
-        if (backBtn) {
-          backBtn.disabled = currentStepIndex === 0 || hasSubmitted;
-        }
-        if (nextBtn) {
-          if (currentStepIndex === steps.length - 1) {
-            nextBtn.textContent = "Submit request";
-            nextBtn.disabled = hasSubmitted || isSubmitting || !isTermsAccepted();
-          } else {
-            nextBtn.textContent = defaultNextLabel;
-            nextBtn.disabled = hasSubmitted || isSubmitting;
-          }
-        }
-      };
-
-      const goToStep = (targetIndex) => {
-        const nextIndex = Math.min(
-          Math.max(targetIndex, 0),
-          steps.length - 1
-        );
-        if (nextIndex === currentStepIndex) return;
-        currentStepIndex = nextIndex;
-        setTermsError("");
-        steps.forEach((step, idx) =>
-          step.classList.toggle("active", idx === currentStepIndex)
-        );
-        if (stepLabel) {
-          stepLabel.textContent = `Step ${currentStepIndex + 1} of ${steps.length}`;
-        }
-        if (stepTitle) {
-          stepTitle.textContent =
-            steps[currentStepIndex].dataset.title ||
-            steps[currentStepIndex].querySelector("h3")?.textContent ||
-            "";
-        }
-        updateProgress(currentStepIndex);
-        refreshNavigation();
-        if (currentStepIndex === steps.length - 1) {
-          updateSummary();
-        }
-      };
-
-      const validateCurrentStep = () => {
-        const activeStep = steps[currentStepIndex];
-        if (!activeStep) return true;
-        
-        // Check Terms
-        if (activeStep.contains(termsAgree) && !isTermsAccepted()) {
-          setTermsError("Please agree to the Terms & Conditions to continue.");
-          termsAgree?.focus();
-          return false;
-        }
-        setTermsError("");
-        
-        // Check Privacy Consent
-        if (activeStep.contains(privacyConsent) && !isPrivacyConsented()) {
-          setPrivacyError("Please consent to the Privacy Policy to continue.");
-          privacyConsent?.focus();
-          return false;
-        }
-        setPrivacyError("");
-        
-        // Check all required fields in the active step
-        const requiredFields = activeStep.querySelectorAll("[required]");
-        for (const field of requiredFields) {
-          // Skip terms and privacy checkboxes as they're handled above
-          if (field.id === "termsAgree" || field.id === "privacyConsent") continue;
-          
-          // Get the field container
-          const fieldContainer = field.closest(".field");
-          if (!fieldContainer) continue;
-          
-          const errorEl = fieldContainer.querySelector(".field-error");
-          let isValid = true;
-          let errorMsg = "";
-          
-          if (field.type === "checkbox") {
-            // Checkbox validation
-            if (!field.checked) {
-              isValid = false;
-              errorMsg = "This field is required.";
-            }
-          } else if (field.type === "email") {
-            // Email validation
-            if (!field.value.trim()) {
-              isValid = false;
-              errorMsg = "Email is required.";
-            } else if (!field.validity.valid) {
-              isValid = false;
-              errorMsg = "Please enter a valid email address.";
-            }
-          } else if (field.type === "tel") {
-            // Phone validation
-            if (!field.value.trim()) {
-              isValid = false;
-              errorMsg = "Phone number is required.";
-            }
-          } else if (field.tagName === "SELECT") {
-            // Select validation
-            if (!field.value) {
-              isValid = false;
-              errorMsg = "Please select an option.";
-            }
-          } else if (field.tagName === "TEXTAREA") {
-            // Textarea validation
-            if (!field.value.trim()) {
-              isValid = false;
-              errorMsg = "This field is required.";
-            }
-          } else {
-            // Text input validation
-            if (!field.value.trim()) {
-              isValid = false;
-              errorMsg = "This field is required.";
-            }
-          }
-          
-          if (!isValid) {
-            fieldContainer.classList.add("has-error");
-            if (errorEl) {
-              errorEl.textContent = errorMsg;
-            }
-            field.focus();
-            return false;
-          } else {
-            fieldContainer.classList.remove("has-error");
-            if (errorEl) {
-              errorEl.textContent = "";
-            }
-          }
-        }
-        
-        // Check contact preference if in this step
-        const contactPrefField = activeStep.querySelector(
-          "[data-contact-preference]"
-        );
-        if (contactPrefField) {
-          const contactChecks = Array.from(
-            contactPrefField.querySelectorAll(
-              'input[name="contactPreference"]'
-            )
-          );
-          const hasPreference = contactChecks.some((input) => input.checked);
-          const errorEl = contactPrefField.querySelector(".field-error");
-          if (!hasPreference) {
-            contactPrefField.classList.add("has-error");
-            if (errorEl) {
-              errorEl.textContent = "Please choose at least one contact method.";
-            }
-            contactChecks[0]?.focus();
-            return false;
-          }
-          contactPrefField.classList.remove("has-error");
-          if (errorEl) errorEl.textContent = "";
-        }
-        return true;
-      };
-
-      const handleBack = () => {
-        if (currentStepIndex === 0 || hasSubmitted) return;
-        goToStep(currentStepIndex - 1);
-      };
-
-      const handleFormSubmit = () => {
-        const submit = async () => {
-          if (hasSubmitted || isSubmitting) return;
-          if (!isTermsAccepted()) {
-            setTermsError("Please agree to the Terms & Conditions to continue.");
-            return;
-          }
-          if (!isPrivacyConsented()) {
-            setPrivacyError("Please consent to the Privacy Policy to continue.");
-            return;
-          }
-          if (!wizardForm.checkValidity()) {
-            wizardForm.reportValidity();
-            return;
-          }
-          const emailInput = wizardForm.elements.email;
-          if (emailInput && !emailInput.checkValidity()) {
-            emailInput.reportValidity();
-            emailInput.focus();
-            return;
-          }
-          if (wizardForm.elements._gotcha?.value) {
-            return;
-          }
-
-          setError("");
-          setSubmittingState(true);
-
-          const submitPayload = async (formData) => {
-            const response = await fetch(FORM_ENDPOINT, {
-              method: "POST",
-              headers: {
-                Accept: "application/json",
-              },
-              body: formData,
-            });
-            if (response.ok) {
-              return { ok: true, status: response.status };
-            }
-            let message = "";
-            try {
-              const data = await response.json();
-              if (Array.isArray(data?.errors)) {
-                message = data.errors.map((item) => item.message).join(" ");
-              }
-            } catch {
-              try {
-                message = await response.text();
-              } catch {
-                /* ignore */
-              }
-            }
-            return { ok: false, message, status: response.status };
-          };
-
-          try {
-            const data = collectSmartQuoteData();
-            const summaryMessage = buildSummaryMessage(data);
-            const formData = new FormData();
-            Object.entries(data).forEach(([key, value]) => {
-              formData.append(key, value);
-            });
-            formData.append("_replyto", data.email);
-            formData.append("summary_message", summaryMessage);
-            formData.append("message", summaryMessage);
-
-            const result = await submitPayload(formData);
-            if (!result.ok) {
-              const fallbackMessage = result.message?.trim();
-              if (result.status === 403) {
-                throw new Error(
-                  "Formspree blocked the request (403). Verify this form allows your domain or that you are testing from the live site."
-                );
-              }
-              if (!fallbackMessage) {
-                throw new Error("submit_failed");
-              }
-              throw new Error(fallbackMessage);
-            }
-
-            hasSubmitted = true;
-            wizardForm.reset();
-            updateMediaVisibility();
-            buildRoomUploads();
-            goToStep(0);
-            wizardForm.hidden = true;
-            wizardForm.setAttribute("aria-hidden", "true");
-            if (thankYouCard) {
-              thankYouCard.removeAttribute("hidden");
-              thankYouCard.scrollIntoView({ behavior: "smooth" });
-            }
-          } catch (err) {
-            const message = err instanceof Error ? err.message : "";
-            setError(
-              message
-                ? `Sorry - ${message}`
-                : "Sorry - something went wrong sending your request. Please try again."
-            );
-          } finally {
-            setSubmittingState(false);
-          }
-        };
-
-        submit();
-      };
-
-      const handleNext = async () => {
-        if (hasSubmitted) return;
-        if (!validateCurrentStep()) return;
-        if (currentStepIndex === steps.length - 1) {
-          if (!isTermsAccepted()) {
-            setTermsError("Please agree to the Terms & Conditions to continue.");
-            return;
-          }
-          if (!isPrivacyConsented()) {
-            setPrivacyError("Please consent to the Privacy Policy to continue.");
-            return;
-          }
-          await handleFormSubmit();
-          return;
-        }
-        goToStep(currentStepIndex + 1);
-      };
-
-      goToStep(0);
-      wizardForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-        if (currentStepIndex === steps.length - 1) {
-          handleFormSubmit();
-        } else {
-          handleNext();
-        }
-      });
-      if (backBtn) {
-        backBtn.addEventListener("click", (event) => {
-          event.preventDefault();
-          handleBack();
-        });
-      }
-      if (nextBtn) {
-        nextBtn.addEventListener("click", (event) => {
-          event.preventDefault();
-          handleNext();
-        });
-      }
-      if (reviewBackLink) {
-        reviewBackLink.addEventListener("click", (event) => {
-          event.preventDefault();
-          handleBack();
-        });
-      }
-    }
+    };
+    addressInput.addEventListener("focus", setUpAddress, { once: true });
+    addressInput.addEventListener("input", (event) => {
+      if (event.isTrusted) hideAddressMap();
+    });
   }
 
   // ===============================

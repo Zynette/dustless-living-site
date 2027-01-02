@@ -3,64 +3,43 @@
   <head>
     <!-- Basic Meta -->
     <meta charset="UTF-8" />
-    <script>
-      if (["#booking", "#bookingForm"].includes(location.hash)) {
-        location.replace("quote.html");
-      }
-    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>
-      Dustless Living Cleaning Services | Hamilton & Burlington Cleaning
-    </title>
+    <title>Dustless Living | House Cleaning in Hamilton and Burlington, Ontario</title>
     <meta
       name="description"
-      content="Dustless Living Cleaning Services provides residential and commercial cleaning in Hamilton, Burlington, and nearby towns. Deep cleans, move-in/move-out, office, studio, Airbnb, and rental turnover cleaning with steam-first, low-tox care."
+      content="Regular, deep and move-in or move-out cleaning in Hamilton and Burlington, from $130 a visit. See your flat price in a minute or two, then we confirm it in writing."
     />
     <meta
       name="keywords"
-      content="Hamilton cleaning service, Burlington cleaning service, house cleaning Hamilton, house cleaning Burlington, residential cleaning Hamilton, residential cleaning Burlington, deep cleaning Hamilton, deep cleaning Burlington, move out cleaning Hamilton, move in cleaning Burlington, office cleaning Hamilton, office cleaning Burlington, studio cleaning Hamilton, studio cleaning Burlington, Airbnb cleaning Hamilton, Airbnb cleaning Burlington, short-term rental cleaning Hamilton, rental turnover cleaning Burlington, commercial cleaning Hamilton, commercial cleaning Burlington, janitorial cleaning Hamilton, cleaning company Hamilton, cleaning company Burlington, steam cleaning Hamilton, eco-friendly cleaning Hamilton, Dustless Living Cleaning Services"
+      content="Hamilton cleaning service, Burlington cleaning service, house cleaning Hamilton, house cleaning Burlington, residential cleaning Hamilton, residential cleaning Burlington, deep cleaning Hamilton, deep cleaning Burlington, move out cleaning Hamilton, move in cleaning Burlington, office cleaning Hamilton, office cleaning Burlington, studio cleaning Hamilton, studio cleaning Burlington, Airbnb cleaning Hamilton, Airbnb cleaning Burlington, short-term rental cleaning Hamilton, rental turnover cleaning Burlington, commercial cleaning Hamilton, commercial cleaning Burlington, janitorial cleaning Hamilton, cleaning company Hamilton, cleaning company Burlington, Dustless Living"
     />
-    <meta name="author" content="Dustless Living Cleaning Services" />
-    <link rel="canonical" href="https://dustlessliving.com/" />
+    <meta name="author" content="Dustless Living" />
+    <link rel="canonical" href="https://dustless-living-site.vercel.app/" />
 
     <!-- Open Graph -->
     <meta
       property="og:title"
-      content="Dustless Living Cleaning Services | Hamilton & Burlington Cleaning"
+      content="Dustless Living | House Cleaning in Hamilton and Burlington, Ontario"
     />
     <meta
       property="og:description"
-      content="Owner-managed, steam-first cleaning for homes, offices, studios, and rentals across Hamilton, Burlington, and nearby towns."
+      content="Regular, deep and move-in or move-out cleaning in Hamilton and Burlington, from $130 a visit. See your flat price in a minute or two, then we confirm it in writing."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://dustlessliving.com/" />
+    <meta property="og:url" content="https://dustless-living-site.vercel.app/" />
     <meta
       property="og:image"
-      content="https://dustlessliving.com/images/favicon.png"
+      content="https://dustless-living-site.vercel.app/images/share-card.png"
     />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Dustless Living, flat-price house cleaning in Hamilton, Ontario" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <!-- Favicon -->
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="/images/favicon.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="48x48"
-      href="/images/favicon.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="192x192"
-      href="/images/favicon.png"
-    />
-    <link rel="apple-touch-icon" href="/images/favicon.png" />
-    <link rel="shortcut icon" href="/images/favicon.png" />
+    <link rel="icon" href="/images/icon-48.png" sizes="48x48" type="image/png" />
+    <link rel="icon" href="/images/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/images/icon-180.png" />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -70,10 +49,6 @@
       rel="stylesheet"
     />
 
-    <link
-      href="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css"
-      rel="stylesheet"
-    />
 
     <!-- Styles -->
     <link rel="stylesheet" href="/styles.css" />
@@ -82,9 +57,17 @@
       {
         "@context": "https://schema.org",
         "@type": "LocalBusiness",
-        "name": "Dustless Living Cleaning Services",
+        "name": "Dustless Living",
+        "legalName": "Dustless Living Cleaning Services",
+        "logo": "https://dustless-living-site.vercel.app/images/icon-512.png",
         "telephone": "+1-289-698-9281",
-        "email": "hello@dustlessliving.com",
+        "priceRange": "From $130 CAD per visit",
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "10:00",
+          "closes": "19:00"
+        },
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Hamilton",
@@ -118,11 +101,11 @@
           "Rental turnover cleaning",
           "Airbnb cleaning"
         ],
-        "url": "https://dustlessliving.com/",
+        "url": "https://dustless-living-site.vercel.app/",
         "potentialAction": {
-          "@type": "ReserveAction",
-          "target": "https://dustlessliving.com/quote.html",
-          "name": "Get a free cleaning quote"
+          "@type": "QuoteAction",
+          "target": "https://dustless-living-site.vercel.app/quote.html",
+          "name": "Get an instant cleaning estimate"
         }
       }
     </script>
@@ -135,25 +118,19 @@
     <header class="header" id="header">
       <div class="container header-inner">
         <div class="logo">
-          <img
-            src="/images/favicon.png"
-            alt="Dustless Living logo"
-            class="logo-icon"
-          />
-          <span class="logo-text">Dustless Living</span>
-          <span class="app-label" id="appLabel">Portal</span>
+          <svg class="brand-logo" role="img" aria-label="Dustless Living"><use href="/images/logo.svg#logo"></use></svg>
         </div>
-        <nav class="nav nav-primary">
-          <a href="#home" class="nav-link">Home</a>
-          <a href="#services" class="nav-link">Services</a>
-          <a href="#serviceArea" class="nav-link">Service Area</a>
-          <a href="#reviews" class="nav-link">Reviews</a>
-          <a href="#faq" class="nav-link">FAQ</a>
-          <a href="#contact" class="nav-link">Contact</a>
+        <nav class="nav nav-primary" aria-label="Main">
+          <a href="#home" class="nav-link" aria-current="page">Home</a>
+          <a href="services.html" class="nav-link">Services</a>
+          <a href="gallery.html" class="nav-link">Gallery</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="faq.html" class="nav-link">FAQ</a>
+          <a href="#serviceArea" class="nav-link">Contact</a>
         </nav>
         <div class="header-actions">
-          <a class="btn btn-primary nav-cta" href="tel:+1-289-698-9281">
-            +1 (289) 698-9281
+          <a class="btn btn-primary nav-cta" href="quote.html">
+            Get My Instant Estimate
           </a>
           <div class="header-icons">
             <button
@@ -203,16 +180,11 @@
         </button>
       </div>
     </header>
-    <nav class="nav-mobile" id="navMobile" aria-hidden="true">
+    <nav class="nav-mobile" id="navMobile" aria-hidden="true" aria-label="Menu">
       <div class="nav-mobile-panel">
         <div class="nav-mobile-top">
           <div class="nav-mobile-brand">
-            <img
-              src="/images/favicon.png"
-              alt="Dustless Living logo"
-              class="logo-icon"
-            />
-            <span>Dustless Living</span>
+            <svg class="brand-logo" role="img" aria-label="Dustless Living"><use href="/images/logo.svg#logo"></use></svg>
           </div>
           <button
             class="nav-mobile-close"
@@ -223,22 +195,18 @@
             <span></span>
           </button>
         </div>
-        <div class="nav-mobile-cta">
-          <a class="btn btn-outline btn-full" href="tel:+1-289-698-9281">
-            Call Now
-          </a>
-        </div>
         <div class="nav-mobile-links">
-          <a href="#home" class="nav-link">Home</a>
-          <a href="#services" class="nav-link">Services</a>
-          <a href="#about" class="nav-link">About</a>
-          <a href="#process" class="nav-link">Our Process</a>
-          <a href="#service-addons" class="nav-link">Add-Ons</a>
-          <a href="#serviceArea" class="nav-link">Service Area</a>
-          <a href="#faq" class="nav-link">FAQs</a>
+          <a href="#home" class="nav-link" aria-current="page">Home</a>
+          <a href="services.html" class="nav-link">Services</a>
+          <a href="gallery.html" class="nav-link">Gallery</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="faq.html" class="nav-link">FAQ</a>
           <a href="#serviceArea" class="nav-link">Contact</a>
         </div>
-        <a class="btn btn-outline btn-full" href="#home">Back to top</a>
+        <a class="btn btn-primary btn-full" href="quote.html">Get My Instant Estimate</a>
+        <a class="btn btn-outline btn-full" href="tel:+12896989281">
+          Call or text 289-698-9281
+        </a>
       </div>
     </nav>
 
@@ -256,10 +224,14 @@
               muted
               loop
               playsinline
-              preload="auto"
+              preload="metadata"
               poster="/images/about-bg.jpg"
             >
-              <!--<source src="/videos/cleanarea.mp4" type="video/mp4" />-->
+              <source
+                src="/videos/cleaningvideo-small.mp4"
+                type="video/mp4"
+                media="(max-width: 768px)"
+              />
               <source src="/videos/cleaningvideo.mp4" type="video/mp4" />
               Your browser does not support the video tag.
             </video>
@@ -268,15 +240,15 @@
           <div class="container hero-inner">
             <div class="hero-copy">
               <div class="hero-text">
-                <p class="eyebrow">Serving Hamilton & Burlington</p>
+                <p class="eyebrow">Hamilton &amp; Burlington</p>
                 <h1>
-                  Sanitization-first cleaning <br />
-                  without harsh chemicals
+                  A clean home, <br />
+                  planned around you
                 </h1>
                 <div class="hero-trust-line">
-                  <span>Non-toxic, kid & pet-safe products</span>
-                  <span>No cross-contamination</span>
-                  <span>Trained &amp; fully insured</span>
+                  <span>One flat price in writing</span>
+                  <span>See your estimate in a minute or two</span>
+                  <span>Weekly, every 2 weeks or one time</span>
                 </div>
               </div>
               <div class="hero-actions">
@@ -284,7 +256,7 @@
                   class="btn btn-primary"
                   href="quote.html"
                 >
-                  Get My Free Quote
+                  Get My Instant Estimate
                 </a>
                 <a class="btn btn-outline" href="#services">
                   View Services →
@@ -294,7 +266,57 @@
           </div>
         </section>
 
-        <!-- Meet Your Cleaner -->
+        <!-- Starting prices -->
+        <section
+          id="booking"
+          class="section section--card price-section"
+          data-reveal
+        >
+          <div class="container price-layout">
+            <div class="price-intro">
+              <p class="eyebrow">Dustless Living SmartQuote™</p>
+              <h2>What a clean costs</h2>
+              <p>
+                You get one flat price, never an hourly rate. It depends on the size of your home and what you’d like done.
+              </p>
+              <a class="btn btn-primary" href="quote.html">Get My Instant Estimate</a>
+              <p class="price-assure">No account required. No phone call necessary.</p>
+            </div>
+            <div>
+              <ul class="price-list">
+                <li>
+                  <a href="quote.html?service=regular">
+                    <span><strong>Recurring cleaning</strong><small>Weekly, every 2 weeks or monthly</small></span>
+                    <em>from $130</em>
+                  </a>
+                </li>
+                <li>
+                  <a href="quote.html?service=once">
+                    <span><strong>One-time cleaning</strong><small>A standard clean when you need it</small></span>
+                    <em>from $165</em>
+                  </a>
+                </li>
+                <li>
+                  <a href="quote.html?service=deep">
+                    <span><strong>Deep cleaning</strong><small>For a first visit, or when grime has built up</small></span>
+                    <em>from $235</em>
+                  </a>
+                </li>
+                <li>
+                  <a href="quote.html?service=move">
+                    <span><strong>Move-in/move-out cleaning</strong><small>For an empty home</small></span>
+                    <em>from $325</em>
+                  </a>
+                </li>
+              </ul>
+              <p class="price-fine">
+                Canadian dollars, per visit, before any applicable tax. Travel, extras and equipment you’d like us to bring are listed in your estimate. We confirm the final price in writing before you book.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- About the business -->
         <section
           id="about"
           class="section meet-cleaner section--tint desktop-only"
@@ -303,42 +325,40 @@
           <div class="container meet-cleaner-grid">
             <div class="meet-cleaner-media">
               <img
-                src="/images/antonette.JPG"
-                alt="Antonette arranging eco-friendly cleaning supplies"
+                src="/images/residential.jpg"
+                  loading="lazy"
+                alt="A bright, clean kitchen"
               />
               <span class="meet-tag"
-                >Owner-Managed • Hamilton &amp; Burlington</span
+                >Locally run • Hamilton</span
               >
             </div>
             <div class="meet-cleaner-copy">
-              <h2>Meet Antonette,<br />Founder of Dustless Living</h2>
+              <h2>Meet Dustless Living,<br />cleaning homes in Hamilton</h2>
               <p class="meet-lede">
-                Dustless Living is founder-led. We keep your quotes, scheduling,
-                and care notes in-house so every visit is consistent and
-                discreet.
+                We look after the quote, the cleaning and the final check, so what you tell us doesn’t get lost along the way.
               </p>
               <p class="meet-method">
-                We prioritize high-temperature steam and gentle, low-odor
-                products for a thorough, low-residue clean.
+                We bring our cleaning products, cloths and small tools. To limit equipment shared between homes, please have a working vacuum and a clean mop ready. If you need us to bring either, we can add it to your quote.
               </p>
               <p class="meet-method">
-                Designed for families, pets, and sensitive spaces.
+                Bigger jobs may take more than one person. We’ll tell you ahead of time who’s coming.
               </p>
-              <div class="meet-cleaning-badges" aria-label="How I clean">
+              <div class="meet-cleaning-badges" aria-label="How we clean">
                 <span class="trust-pill"
-                  >Steam-sanitized high-touch surfaces</span
+                  >Lived-in homes welcome</span
                 >
-                <span class="trust-pill">Microfiber color-coded system</span>
+                <span class="trust-pill">Quiet and discreet</span>
               </div>
               <ul class="meet-credits">
                 <li>
-                  Notes reviewed before each visit (your priorities are
-                  followed).
+                  We read your notes before each visit, so your priorities come first.
                 </li>
-                <li>A clear recap after the clean.</li>
+                <li>We ask you before doing any extra work.</li>
+                <li>You get a short recap with photos after every visit.</li>
               </ul>
               <div class="meet-actions">
-                <a class="btn btn-primary" href="quote.html">Request a quote</a>
+                <a class="btn btn-primary" href="quote.html">Get My Instant Estimate</a>
                 <button class="link-btn" data-scroll-target="services">
                   Explore Services
                 </button>
@@ -356,12 +376,10 @@
             <div class="section-header align-center prose">
               <h2>Services</h2>
               <p class="muted prose">
-                Services are tailored for homes, studios, offices, and
-                short-term rentals that value discreet, eco-safe care with
-                consistent standards and an unrushed finish.
+                Regular, deep and move-in or move-out cleaning for homes. We also take on some offices, studios and short-term rentals.
               </p>
               <p class="muted prose">
-                After-hours and recurring office care available.
+                You get one flat price in writing before you book. Service photos are for illustration.
               </p>
             </div>
             <div class="service-snapshot-grid">
@@ -372,10 +390,11 @@
                 <img
                   class="service-thumb"
                   src="/images/residential.jpg"
+                  loading="lazy"
                   alt="Residential cleaning refresh"
                 />
                 <h3>Residential Cleaning</h3>
-                <p class="card-lede">Recurring care for lived-in homes.</p>
+                <p class="card-lede">Weekly, every 2 weeks, monthly or one time.</p>
                 <button
                   class="link-btn"
                   onclick="openServiceModal('residential')"
@@ -387,10 +406,11 @@
                 <img
                   class="service-thumb"
                   src="/images/deepclean.jpg"
+                  loading="lazy"
                   alt="Deep clean reset detail"
                 />
                 <h3>Deep Clean Reset</h3>
-                <p class="card-lede">A top-to-bottom reset for busy seasons.</p>
+                <p class="card-lede">For a first visit, or when grease, soap scum or dust has built up.</p>
                 <button class="link-btn" onclick="openServiceModal('deep')">
                   Read details
                 </button>
@@ -399,10 +419,11 @@
                 <img
                   class="service-thumb"
                   src="/images/moving.jpg"
+                  loading="lazy"
                   alt="Move-in or move-out prep"
                 />
                 <h3>Move-In / Move-Out</h3>
-                <p class="card-lede">Move-ready prep for smooth handoffs.</p>
+                <p class="card-lede">For an empty home, before or after the keys change hands.</p>
                 <button class="link-btn" onclick="openServiceModal('move')">
                   Read details
                 </button>
@@ -414,12 +435,12 @@
                 <img
                   class="service-thumb"
                   src="/images/office.jpg"
+                  loading="lazy"
                   alt="Office and studio cleaning"
                 />
                 <h3>Office &amp; Studio</h3>
                 <p class="card-lede">
-                  Low-odor, non-toxic care for shared spaces with discreet,
-                  respectful visits.
+                  After-hours visits for small offices and studios.
                 </p>
                 <button
                   class="link-btn"
@@ -432,12 +453,12 @@
                 <img
                   class="service-thumb"
                   src="/images/airbnb.jpg"
+                  loading="lazy"
                   alt="Short-term rental refresh"
                 />
                 <h3>Airbnb / Short-Term Rental</h3>
                 <p class="card-lede">
-                  Fast, guest-ready resets with steam sanitization between
-                  stays.
+                  Resets between guest stays. Ask us about timing.
                 </p>
                 <button class="link-btn" onclick="openServiceModal('airbnb')">
                   Read details
@@ -450,6 +471,7 @@
                 <img
                   class="service-thumb"
                   src="/images/ovenclean.jpg"
+                  loading="lazy"
                   alt="Add-on and specialty care"
                 />
                 <h3>Add-Ons &amp; Specialty Care</h3>
@@ -460,59 +482,8 @@
               </article>
             </div>
             <p class="muted prose service-after-note">
-              Every service includes eco-friendly products, steam detailing, and
-              low-moisture techniques so kids, pets, and sensitive clients stay
-              comfortable. Professional carpet extraction for high-traffic homes
-              and studios is launching soon.
+              Not sure which one fits? Tell us what’s bothering you most and we’ll suggest one.
             </p>
-          </div>
-        </section>
-
-        <section
-          id="growth"
-          class="section section--sage growth-section growth-section--spacious desktop-only"
-          data-reveal
-        >
-          <div class="growth-bg" aria-hidden="true">
-            <video autoplay muted loop playsinline>
-              <source src="/videos/clean_transition.mp4" type="video/mp4" />
-            </video>
-          </div>
-          <div class="container">
-            <div class="growth-block">
-              <div class="growth-grid">
-                <div class="growth-card">
-                  <h2>Growing Carefully, Same Standards</h2>
-                  <p class="growth-subhead">
-                    Dustless Living stays intentionally small to keep standards
-                    consistent. Every booking includes:
-                  </p>
-                  <ul class="growth-list">
-                    <li>Care notes reviewed before each visit</li>
-                    <li>Detailed checklists so nothing is missed</li>
-                    <li>Steam-first, low-tox approach for sensitive homes</li>
-                    <li>Calm, respectful visits with a tidy recap after</li>
-                    <li>
-                      You’ll know who’s coming and what to expect before your
-                      appointment.
-                    </li>
-                  </ul>
-                </div>
-                <div class="growth-card">
-                  <h2>Why Clients Choose Dustless Living</h2>
-                  <p class="growth-subhead">Clear standards, calmer visits</p>
-                  <ul class="growth-list">
-                    <li>Consistent standards at every visit.</li>
-                    <li>Visits are calm, unrushed, and detail-focused.</li>
-                    <li>Steam-first, low-tox cleaning for sensitive homes.</li>
-                    <li>Clear care notes and checklists guide every clean.</li>
-                    <li>
-                      Respectful communication and tidy recaps every time.
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
           </div>
         </section>
 
@@ -525,7 +496,7 @@
             <div class="section-header align-center prose">
               <h2>Your First Dustless Visit, Step by Step</h2>
               <p class="prose">
-                Exactly what happens from arrival to the final calm walkthrough.
+                What happens from arrival to the final walkthrough.
               </p>
             </div>
             <div class="timeline">
@@ -535,27 +506,25 @@
                 </div>
                 <h3>Arrival &amp; Walkthrough</h3>
                 <p>
-                  A quick review of requests and care notes before we begin.
+                  We go over the plan together before we begin. If nothing has changed, neither has your price.
                 </p>
               </article>
               <article class="timeline-step glass">
                 <div class="timeline-icon">
                   <span>02</span>
                 </div>
-                <h3>Prep &amp; Declutter</h3>
+                <h3>Getting Set Up</h3>
                 <p>
-                  Surfaces cleared and trouble spots pre-treated for focused
-                  work.
+                  We set out our products and treat trouble spots first, so they have time to soak.
                 </p>
               </article>
               <article class="timeline-step glass">
                 <div class="timeline-icon">
                   <span>03</span>
                 </div>
-                <h3>Deep Clean Focus Zones</h3>
+                <h3>Kitchen &amp; Bathrooms First</h3>
                 <p>
-                  High-touch surfaces are steam-sanitized with professional
-                  equipment and eco-safe methods.
+                  They get the most time, plus any areas you asked us to focus on.
                 </p>
               </article>
               <article class="timeline-step glass">
@@ -563,7 +532,7 @@
                   <span>04</span>
                 </div>
                 <h3>Detail &amp; Finishing Touches</h3>
-                <p>Floors reset, chrome polished, and textiles fluffed.</p>
+                <p>Floors vacuumed and mopped, taps and mirrors polished.</p>
               </article>
               <article class="timeline-step glass timeline-step--emphasis">
                 <div class="timeline-icon">
@@ -571,7 +540,7 @@
                 </div>
                 <h3>Final Walkthrough &amp; Care Tips</h3>
                 <p>
-                  Photos, notes, and next-visit planning arrive in your inbox.
+                  We check the work against your quote, send you a short recap with photos, and plan the next visit if you’d like one.
                 </p>
               </article>
             </div>
@@ -588,268 +557,6 @@
           </div>
         </div>
 
-        <!-- Terms & Conditions Modal -->
-        <div class="terms-modal-backdrop" id="termsModal" aria-hidden="true">
-          <div
-            class="terms-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="termsModalTitle"
-          >
-            <div class="terms-modal-header">
-              <div>
-                <p class="terms-modal-eyebrow">Service Agreement</p>
-                <h3 id="termsModalTitle">Terms &amp; Conditions</h3>
-                <p class="terms-modal-updated">Last updated: January 2, 2026</p>
-              </div>
-              <button
-                class="terms-modal-close"
-                type="button"
-                data-terms-close
-                aria-label="Close terms"
-              >
-                ×
-              </button>
-            </div>
-            <div class="terms-modal-body">
-              <p class="terms-intro">
-                These terms apply to all Dustless Living services and bookings
-                for residential and commercial cleaning in Hamilton and
-                Burlington, Ontario.
-              </p>
-
-              <h4>1) Service Scope</h4>
-              <ul>
-                <li>Services include residential and commercial cleaning.</li>
-                <li>
-                  What is included depends on the selected package, add-ons, and
-                  what is listed in the booking confirmation.
-                </li>
-                <li>
-                  Exclusions include mold remediation, pest removal, biohazards,
-                  hoarding or extreme unsanitary conditions, construction or
-                  renovation debris unless explicitly agreed, and lifting or
-                  moving heavy furniture over 25 lb (11 kg) unless arranged in
-                  advance.
-                </li>
-              </ul>
-
-              <h4>2) Access &amp; Safety</h4>
-              <ul>
-                <li>
-                  Clients must provide safe access, entry instructions, and
-                  parking information if needed.
-                </li>
-                <li>
-                  Pets must be secured, walkways cleared, and utilities (water
-                  and electricity) working.
-                </li>
-                <li>
-                  We may refuse or stop service if unsafe conditions exist,
-                  including aggressive pets, hazardous materials, severe
-                  clutter, or strong smoke or fumes.
-                </li>
-              </ul>
-
-              <h4>3) Before/After Photos &amp; Documentation</h4>
-              <ul>
-                <li>
-                  We may take before-and-after photos for quality checks,
-                  training, and dispute resolution.
-                </li>
-                <li>
-                  We avoid personal or identifying items as much as possible.
-                </li>
-                <li>
-                  Photos are not used for marketing unless you give clear
-                  permission.
-                </li>
-              </ul>
-
-              <h4>Before &amp; After Photos and Video Documentation</h4>
-              <ul>
-                <li>
-                  Dustless Living may take before photos, after photos, and
-                  short video clips during cleaning.
-                </li>
-                <li>
-                  Documentation is limited to quality assurance, training, and
-                  dispute resolution.
-                </li>
-                <li>
-                  We do not intentionally capture faces, personal photos, mail,
-                  documents, or identifying items.
-                </li>
-                <li>
-                  Media is not used publicly or for marketing without separate
-                  written consent.
-                </li>
-                <li>
-                  You may request that documentation not be used for promotional
-                  purposes at any time.
-                </li>
-                <li>
-                  Media is stored securely and kept for 30 to 90 days unless
-                  needed for an active dispute.
-                </li>
-                <li>
-                  Booking and agreement to these terms constitutes consent for
-                  documentation only.
-                </li>
-              </ul>
-
-              <h4>4) Pre-existing Damage</h4>
-              <ul>
-                <li>
-                  We are not responsible for pre-existing damage, normal wear
-                  and tear, improper installation, or delicate or unstable items
-                  and surfaces.
-                </li>
-                <li>
-                  Please point out fragile or sensitive areas before the clean.
-                </li>
-              </ul>
-
-              <h4>5) Breakage &amp; Damage Limits</h4>
-              <ul>
-                <li>
-                  If we cause accidental damage, we will notify the client as
-                  soon as possible.
-                </li>
-                <li>
-                  Our liability is limited to the cost to repair or replace the
-                  damaged item, or the amount paid for that cleaning visit,
-                  whichever is lower.
-                </li>
-                <li>
-                  We are not liable for indirect or consequential losses,
-                  including lost income or downtime.
-                </li>
-              </ul>
-
-              <h4>6) Results / No Guarantee on Permanent Stains</h4>
-              <ul>
-                <li>
-                  Some stains, buildup, discoloration, scratches, rust, and
-                  etching may be permanent.
-                </li>
-                <li>
-                  We do not guarantee full removal of permanent stains or
-                  restoration outcomes.
-                </li>
-              </ul>
-
-              <h4>7) Client-Provided Products</h4>
-              <ul>
-                <li>
-                  If a client requests use of their products or equipment, we
-                  are not responsible for damage caused by those items or
-                  incorrect product and surface compatibility.
-                </li>
-              </ul>
-
-              <h4>8) Scheduling, Cancellations, and Deposits</h4>
-              <ul>
-                <li>Appointment windows and arrival times may vary.</li>
-                <li>
-                  A small deposit may be required to reserve your time. Deposits
-                  apply to your final invoice.
-                </li>
-                <li>
-                  Reschedule/cancel with 48 hours’ notice: full deposit refund.
-                </li>
-                <li>
-                  Less than 48 hours: deposit is kept to cover reserved time.
-                </li>
-              </ul>
-
-              <h4>Deposits, Cancellations, and Rescheduling</h4>
-              <ul>
-                <li>
-                  A small deposit may be required to reserve your time. Deposits
-                  apply to your final invoice.
-                </li>
-                <li>
-                  Reschedule/cancel with 48 hours’ notice: full deposit refund.
-                </li>
-                <li>
-                  Less than 48 hours: deposit is kept to cover reserved time.
-                </li>
-              </ul>
-
-              <h4>9) Pricing &amp; Quotes</h4>
-              <ul>
-                <li>
-                  Quotes are based on the information provided, including photos
-                  or videos if supplied.
-                </li>
-                <li>
-                  If the actual condition is significantly different, price or
-                  time may change.
-                </li>
-                <li>
-                  If no photos or videos are provided, we may require a quick 5
-                  to 10 minute in-person visit before confirming the final
-                  quote.
-                </li>
-              </ul>
-
-              <h4>10) Payment</h4>
-              <ul>
-                <li>Deposits are paid by e-transfer to reserve your time.</li>
-                <li>
-                  The remaining balance is invoiced after service with online
-                  payment options, including debit and credit.
-                </li>
-                <li>
-                  Recurring clients can opt into recurring invoicing or
-                  auto-pay.
-                </li>
-                <li>
-                  Late payment may pause future bookings until the balance is
-                  paid.
-                </li>
-              </ul>
-
-              <h4>11) Right to Refuse Service</h4>
-              <ul>
-                <li>
-                  We may refuse service for unsafe, abusive, or discriminatory
-                  behavior, or for conditions outside our scope.
-                </li>
-              </ul>
-
-              <h4>12) Force Majeure</h4>
-              <ul>
-                <li>
-                  We are not responsible for delays or cancellations due to
-                  events beyond our control, including severe weather, power
-                  outages, and emergencies.
-                </li>
-                <li>
-                  If travel is unsafe due to weather, we will reschedule your
-                  visit. Your deposit remains on file and applies to the
-                  rescheduled appointment.
-                </li>
-              </ul>
-
-              <h4>13) Contact</h4>
-              <p>
-                For questions about these terms, contact Dustless Living via the
-                Contact page.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <section class="section section--tint">
-          <div class="container">
-            <h2>What would a visit cost?</h2>
-            <p>Share a few details by text, email or Kijiji. I’ll confirm your flat price before you book.</p>
-            <a class="btn btn-primary" href="quote.html">Get my free quote</a>
-          </div>
-        </section>
-
         <!-- Testimonials + FAQ -->
         <section
           id="reviews"
@@ -859,23 +566,14 @@
           <div class="container testimonials-faq-layout">
             <div class="testimonials-block">
               <h2>What Clients Around Hamilton &amp; Burlington Are Saying</h2>
-              <div class="testimonial-card glass">
-                <div class="testimonial-rating" aria-label="5 star rating">
-                  <span aria-hidden="true">★</span>
-                  <span aria-hidden="true">★</span>
-                  <span aria-hidden="true">★</span>
-                  <span aria-hidden="true">★</span>
-                  <span aria-hidden="true">★</span>
-                </div>
-                <p id="testimonialText"></p>
+              <div class="testimonial-card glass" id="testimonialCard">
+                <p id="testimonialText">
+                  “I was overwhelmed by the renovation mess and embarrassed to show anyone. [Dustless Living] made it easy and didn’t judge.”
+                </p>
                 <div class="testimonial-meta">
-                  <p class="testimonial-service" id="testimonialService"></p>
-                  <p class="testimonial-location" id="testimonialLocation"></p>
-                  <p class="testimonial-name" id="testimonialName"></p>
-                  <span class="testimonial-verified"
-                    >Verified local client</span
-                  >
-                  <span class="before-after-pill">Before / After Care</span>
+                  <p class="testimonial-service" id="testimonialService">3-bedroom condo · Deep Clean Reset + Laundry Fold</p>
+                  <p class="testimonial-location" id="testimonialLocation">West Harbour (Hamilton)</p>
+                  <p class="testimonial-name" id="testimonialName">Alyssa</p>
                 </div>
               </div>
               <div class="testimonial-dots" id="testimonialDots"></div>
@@ -886,13 +584,10 @@
               <div class="accordion" id="faqAccordion" data-accordion>
                 <div class="accordion-item">
                   <button class="accordion-header">
-                    Is it just you, or do you have a team?
+                    Who will clean my home?
                   </button>
                   <div class="accordion-body">
-                    Dustless Living is owner-managed. I handle quoting,
-                    scheduling, care notes, and quality standards, and every
-                    visit follows the same checklist. You’ll know who’s coming
-                    and what to expect before your appointment.
+                    Someone from Dustless Living. Most visits take one person, and bigger jobs may take more. We’ll tell you ahead of time who’s coming.
                   </div>
                 </div>
                 <div class="accordion-item">
@@ -900,8 +595,7 @@
                     Will you judge the mess?
                   </button>
                   <div class="accordion-body">
-                    No. Let me know which areas need the most attention.
-                    I’ll confirm what I can safely handle before booking.
+                    No. Your home doesn’t have to be tidy first. Tell us which areas need the most attention and we’ll plan for it.
                   </div>
                 </div>
                 <div class="accordion-item">
@@ -909,9 +603,7 @@
                     What if I’m not home during the clean?
                   </button>
                   <div class="accordion-body">
-                    That’s perfectly fine. We can work with a lockbox,
-                    concierge, or simple entry instructions. We review your
-                    notes before we arrive and send a recap when we’re done.
+                    That’s perfectly fine. We can arrange a lockbox, concierge or another way in once the visit is booked. Please don’t put door codes in the quote form. We’ll send you a recap with photos when we’re done.
                   </div>
                 </div>
                 <div class="accordion-item">
@@ -919,29 +611,23 @@
                     What should I budget for a visit?
                   </button>
                   <div class="accordion-body">
-                    I quote a flat price based on the size of your home, the
-                    work involved and any extras. I may ask for photos or a
-                    walkthrough first. I’ll confirm the price before you book
-                    and check with you before changing the scope or cost.
+                    Regular cleaning starts at $130 a visit, a one-time clean at $165, a deep clean at $235 and a move-in or move-out clean at $325, before any applicable tax. Your <a href="quote.html">instant estimate</a> shows the price for your home. We confirm it in writing before you book, and we check with you before changing the work or the cost.
                   </div>
                 </div>
                 <div class="accordion-item">
                   <button class="accordion-header">
-                    Do you bring supplies and steam equipment?
+                    What if something was missed?
                   </button>
                   <div class="accordion-body">
-                    I bring my own standard supplies and equipment. Tell me about
-                    special surfaces or product preferences when you request a quote.
+                    Tell us within 12 hours of the end of your visit, with a photo if you can. If we missed something on your agreed list, we’ll come back and fix it for free.
                   </div>
                 </div>
                 <div class="accordion-item">
                   <button class="accordion-header">
-                    Is steam safe for my surfaces?
+                    Do you bring supplies and equipment?
                   </button>
                   <div class="accordion-body">
-                    Yes. We use controlled, professional steam on approved
-                    surfaces, test a small area when needed, and adjust the
-                    approach for wood, stone, and delicate finishes.
+                    We bring our own cleaning products, cloths and small tools. To limit equipment shared between homes, we ask you to have a working vacuum and a clean mop ready. If you don’t have one, we can bring ours for a small set fee. Tell us before the visit if a surface needs special care, or if there’s a product you’d like us to use or avoid.
                   </div>
                 </div>
                 <div class="accordion-item">
@@ -949,8 +635,7 @@
                     Do you clean offices and rentals regularly?
                   </button>
                   <div class="accordion-body">
-                    Yes. Recurring schedules are welcome for offices, studios,
-                    and rentals.
+                    We take on some. Tell us the type of space, the size and how often you need it. We price these after a closer look, and we’ll let you know if we can fit it in.
                   </div>
                 </div>
                 <div class="accordion-item">
@@ -958,24 +643,23 @@
                     How do reschedules or cancellations work?
                   </button>
                   <div class="accordion-body">
-                    We may require a small deposit to reserve your time.
+                    A small deposit is required to reserve your time.
                     Deposits apply to your final invoice. Reschedule/cancel with
                     48 hours’ notice: full deposit refund. Less than 48 hours:
-                    deposit is kept to cover reserved time.
+                    deposit is kept to cover reserved time. If we have to cancel
+                    and no new date works for you, you get it back in full.
                   </div>
                 </div>
                 <div class="accordion-item">
                   <button class="accordion-header">
-                    Will you travel outside Hamilton?
+                    Where do you clean, and is there a travel fee?
                   </button>
                   <div class="accordion-body">
-                    We regularly service Hamilton, Burlington, Stoney Creek, and
-                    nearby towns. If you’re farther out, mention it in your
-                    quote form and we’ll let you know if a small travel fee
-                    applies.
+                    We clean in Hamilton and Burlington. Nearby homes have no travel fee. Farther ones have one set fee per visit, shown in your estimate and confirmed in your quote before you book. If you’re outside both cities, ask us.
                   </div>
                 </div>
               </div>
+              <a class="faq-all" href="faq.html">See all questions</a>
             </div>
           </div>
         </section>
@@ -990,26 +674,35 @@
             <h2>Contact & Service Area</h2>
         </div>
           <div id="contact" class="container contact-layout">
-            <div>
-              <div style="padding: 0;">
-                <iframe
-                  src="https://forms.zohopublic.ca/hellodustles1/form/contactdustlessliving/formperma/wZXeJO9rhsfvHYuhoV8v38KmcOVpmpZTHtrq7cjHL1U"
-                  width="100%"
-                  height="620"
-                  frameborder="0"
-                  allowfullscreen
-                  title="Dustless Living Contact Zoho Form"
-                ></iframe>
+            <div class="card contact-card">
+              <h3>Have a question? Text us.</h3>
+              <p>
+                You can send photos too. They help us understand the job.
+              </p>
+              <a class="contact-number" href="tel:+12896989281">289-698-9281</a>
+              <div class="contact-actions">
+                <a class="btn btn-primary" href="sms:+12896989281">Text us</a>
+                <a class="btn btn-outline" href="tel:+12896989281">Call us</a>
               </div>
+              <ul class="contact-list">
+                <li><strong>Hours:</strong> Monday to Friday, 10am to 7pm</li>
+                <li>
+                  <strong>Area:</strong> Hamilton and Burlington. Ask us about anywhere farther out.
+                </li>
+              </ul>
+              <p class="contact-more">
+                Looking for a price?
+                <a href="quote.html">Get your instant estimate</a>.
+              </p>
             </div>
             <div class="map-wrapper">
               <div class="map-card">
                 <div
                   id="contactMap"
-                  aria-label="Map highlighting Hamilton and Burlington"
+                  role="region" aria-label="Map of Hamilton and Burlington"
                 ></div>
                 <p class="map-label">
-                  Hamilton, Burlington & Surrounding Areas, Ontario
+                  Hamilton and nearby areas, Ontario
                 </p>
               </div>
             </div>
@@ -1017,101 +710,7 @@
         </section>
       </div>
 
-      <!-- Employee Dashboard (Private) -->
-      <section id="employeeDashboard" class="section dashboard hidden">
-        <div class="container">
-          <div class="section-header prose">
-            <h2>Team Dashboard</h2>
-            <p class="section-subtitle prose">
-              View your assigned jobs, update statuses, and upload before/after
-              photos.
-            </p>
-          </div>
-          <div class="dashboard-card glass">
-            <div class="dashboard-header">
-              <p id="employeeWelcome"></p>
-              <button class="btn btn-sm btn-outline" id="logoutBtnEmp">
-                Logout
-              </button>
-            </div>
-            <div id="employeeJobsList" class="jobs-list"></div>
-            <p class="dashboard-note">
-              Please mark jobs accurately and upload photos only with client
-              consent.
-            </p>
-          </div>
-        </div>
-      </section>
 
-      <!-- Admin Dashboard (Private) -->
-      <section id="adminDashboard" class="section dashboard hidden">
-        <div class="container">
-          <div class="section-header prose">
-            <h2>
-              Admin Control Panel
-              <button
-                class="btn btn-sm btn-outline"
-                id="logoutBtnAdmin"
-                style="display: inline"
-              >
-                Logout
-              </button>
-            </h2>
-            <p class="section-subtitle prose">
-              Centralize bookings, assignments, job tracking, deposits,
-              products, and calendar sync for Dustless Living.
-            </p>
-          </div>
-
-          <!-- Top grid -->
-          <div class="dashboard-grid">
-            <div class="dashboard-card glass">
-              <div class="dashboard-header">
-                <h3>Bookings Overview</h3>
-              </div>
-              <div id="adminBookings"></div>
-            </div>
-
-            <div class="dashboard-card glass">
-              <h3>Team &amp; Roles</h3>
-              <div id="adminEmployees"></div>
-            </div>
-
-            <div class="dashboard-card glass">
-              <h3>Completed Jobs</h3>
-              <div id="adminCompletedJobs"></div>
-            </div>
-
-            <div class="dashboard-card glass">
-              <h3>Revenue Snapshot</h3>
-              <div id="adminRevenueSummary"></div>
-            </div>
-            <!-- DUSTLESS ASSISTANT: Leads -->
-            <div class="dashboard-card glass">
-              <div class="dashboard-header">
-                <h3>New Leads</h3>
-                <p class="admin-subtitle">
-                  Review existing inquiries. Update status as you
-                  follow up.
-                </p>
-              </div>
-              <div id="adminLeads"></div>
-            </div>
-
-            <!-- DUSTLESS ASSISTANT: Clients -->
-            <div class="dashboard-card glass">
-              <div class="dashboard-header">
-                <h3>Clients</h3>
-                <p class="admin-subtitle">
-                  Quick view of people who have booked with you or were
-                  converted from leads.
-                </p>
-              </div>
-              <div id="adminClients"></div>
-            </div>
-          </div>
-        </div>
-      </section>
     </main>
 
     <!-- Mobile Sticky CTA Bar -->
@@ -1123,7 +722,7 @@
       <a
         class="btn btn-primary"
         href="quote.html"
-        >Get a Quote</a
+        >Instant Estimate</a
       >
       <a class="mobile-cta-number" href="tel:+1-289-698-9281">
         <span class="mobile-cta-number__value">289-698-9281</span>
@@ -1136,33 +735,14 @@
       <div class="container footer-grid">
         <div class="footer-column footer-brand">
           <div class="footer-logo">
-            <img
-              src="/images/favicon.png"
-              alt="Dustless Living logo"
-              class="logo-icon"
-            />
+            <svg class="brand-logo" role="img" aria-label="Dustless Living"><use href="/images/logo.svg#logo"></use></svg>
             <div>
-              <span class="logo-text">Dustless Living</span>
               <p class="footer-tagline">
-                Professional, eco-friendly &amp; pet-safe cleaning services,
-                serving Hamilton &amp; Burlington Ontario
+                Flat-price house cleaning in Hamilton and Burlington.
               </p>
             </div>
           </div>
           <div class="footer-social-row" aria-label="Social links">
-            <a
-              href="https://www.instagram.com/"
-              class="social-btn"
-              aria-label="Instagram"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="5" />
-                <circle cx="12" cy="12" r="4" />
-                <circle cx="17" cy="7" r="1.2" />
-              </svg>
-            </a>
             <a
               href="https://www.linkedin.com/company/dustlessliving"
               class="social-btn"
@@ -1191,19 +771,6 @@
                 />
               </svg>
             </a>
-            <a
-              href="https://www.tiktok.com/"
-              class="social-btn"
-              aria-label="TikTok"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M15 4c.6 1.8 2 3.2 4 3.6V11c-1.6-.1-3.1-.7-4-1.7v6.3a5 5 0 1 1-4-4.9v3.1a2 2 0 1 0 1.5 1.9V4h2.5z"
-                />
-              </svg>
-            </a>
           </div>
         </div>
         <div class="footer-column">
@@ -1220,11 +787,11 @@
             <li><a href="#service-addons">Thoughtful Add-Ons</a></li>
           </ul>
         </div>
-        <div class="footer-column">
+        <div class="footer-column footer-company">
           <h4>Company</h4>
           <ul class="footer-list">
             <li><a href="about.html">About</a></li>
-            <li><a href="quote.html">Request a quote</a></li>
+            <li><a href="quote.html">SmartQuote™</a></li>
             <li><a href="quote.html">Book a Visit</a></li>
             <li><a href="policies.html">Service Policies</a></li>
             <li><a href="terms.html">Terms &amp; Conditions</a></li>
@@ -1233,7 +800,7 @@
         </div>
       </div>
       <div class="container footer-bottom">
-        <p>© 2025 Dustless Living - All Rights Reserved.</p>
+        <p>© 2027 Dustless Living Cleaning Services. All rights reserved.</p>
       </div>
     </footer>
 
@@ -1242,7 +809,7 @@
       <button
         class="chatbot-toggle"
         id="chatbotToggle"
-        aria-label="Open lead capture form"
+        aria-label="Get an instant estimate"
       >
         <span class="chat-icon" aria-hidden="true"></span>
       </button>
@@ -1254,20 +821,16 @@
           </button>
         </div>
         <div class="chatbot-body">
-          <p>Tell me about your home for a flat-rate quote.</p>
-          <a class="btn btn-primary btn-full" href="quote.html">Request a quote</a>
-          <p>For office or rental inquiries, <a href="sms:+12896989281">text 289-698-9281</a>.</p>
+          <p>What would you like cleaned? See your price in a minute or two.</p>
+          <a class="btn btn-soft btn-full" href="/quote.html?service=regular">Regular cleaning</a>
+          <a class="btn btn-soft btn-full" href="/quote.html?service=deep">Deep clean</a>
+          <a class="btn btn-soft btn-full" href="/quote.html?service=move">Move-in or move-out</a>
+          <a class="btn btn-soft btn-full" href="/quote.html?service=commercial">Office or studio</a>
+          <p class="chatbot-hint">Something else? Text <a href="sms:+12896989281">289-698-9281</a>.</p>
         </div>
       </div>
     </div>
 
-    <!-- Scripts: Firebase (Compat) + Stripe -->
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
-    <script src="https://js.stripe.com/v3/"></script>
-    <script src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"></script>
     <script>
       document.addEventListener("DOMContentLoaded", () => {
         const visitToggleButtons = document.querySelectorAll(".visit-toggle");
@@ -1291,71 +854,66 @@
     <script>
       document.addEventListener("DOMContentLoaded", () => {
         const mapEl = document.getElementById("contactMap");
-        if (!mapEl || typeof mapboxgl === "undefined") {
-          return;
-        }
+        window.whenMapIsNear?.(mapEl, () => {
+          mapboxgl.accessToken =
+            "pk.eyJ1IjoienluZXR0ZSIsImEiOiJjbWo3cWg2cWowMWphM2pxMDlsbGF6eHNkIn0.q2gsEknPoRMoJkUvZD0g3A";
 
-        mapboxgl.accessToken =
-          "pk.eyJ1IjoienluZXR0ZSIsImEiOiJjbWo3cWg2cWowMWphM2pxMDlsbGF6eHNkIn0.q2gsEknPoRMoJkUvZD0g3A";
+          const mapBounds = [
+            [-79.95, 43.22],
+            [-79.74, 43.35],
+          ];
+          const getMapPadding = () => (window.innerWidth <= 768 ? 18 : 32);
 
-        const mapBounds = [
-          [-79.95, 43.22],
-          [-79.74, 43.35],
-        ];
-        const getMapPadding = () => (window.innerWidth <= 768 ? 18 : 32);
+          const map = new mapboxgl.Map({
+            container: mapEl,
+            style: "mapbox://styles/mapbox/streets-v12",
+            bounds: mapBounds,
+            fitBoundsOptions: { padding: getMapPadding() },
+            maxBounds: mapBounds,
+          });
 
-        const map = new mapboxgl.Map({
-          container: mapEl,
-          style: "mapbox://styles/mapbox/streets-v12",
-          bounds: mapBounds,
-          fitBoundsOptions: { padding: getMapPadding() },
-          maxBounds: mapBounds,
-        });
+          const fitMapToBounds = () => {
+            map.fitBounds(mapBounds, { padding: getMapPadding() });
+          };
 
-        const fitMapToBounds = () => {
-          map.fitBounds(mapBounds, { padding: getMapPadding() });
-        };
+          map.on("load", fitMapToBounds);
 
-        map.on("load", fitMapToBounds);
+          window.resizeContactMap = () => {
+            map.resize();
+            fitMapToBounds();
+          };
 
-        window.resizeContactMap = () => {
-          map.resize();
-          fitMapToBounds();
-        };
+          const zones = [
+            { title: "Hamilton", coords: [-79.866, 43.255] },
+            { title: "Burlington", coords: [-79.801, 43.325] },
+          ];
 
-        const zones = [
-          { title: "Hamilton", coords: [-79.866, 43.255] },
-          { title: "Burlington", coords: [-79.801, 43.325] },
-        ];
-
-        zones.forEach(({ coords, title }) => {
-          new mapboxgl.Marker({ color: "#c0392b", scale: 1.1 })
-            .setLngLat(coords)
-            .setPopup(new mapboxgl.Popup({ offset: 18 }).setText(title))
-            .addTo(map);
+          zones.forEach(({ coords, title }) => {
+            new mapboxgl.Marker({ color: "#c0392b", scale: 1.1 })
+              .setLngLat(coords)
+              .setPopup(new mapboxgl.Popup({ offset: 18 }).setText(title))
+              .addTo(map);
+          });
         });
       });
     </script>
 
     <!-- Cookie Consent Banner -->
-    <div id="cookieConsent" class="cookie-consent-banner" role="dialog" aria-label="Cookie consent notification">
+    <div id="cookieConsent" class="cookie-consent-banner" role="dialog" aria-label="Privacy notice">
       <div class="cookie-consent-content">
         <div>
           <p class="cookie-consent-text">
-            <strong>Privacy &amp; Cookies:</strong> We use cookies to enhance your experience and understand how you use our site. Our service providers (Google Fonts, Stripe, Firebase) may also collect data. By continuing to use our site, you consent to our
-            <a href="/privacy.html" target="_blank">Privacy Policy</a>
-            and cookie usage.
+            <strong>Your privacy:</strong> We don’t use advertising or visitor tracking tools. Google Fonts and Mapbox receive basic details, such as your IP address, when they load.
           </p>
         </div>
         <div class="cookie-consent-actions">
-          <button id="acceptCookies" class="btn btn-sm btn-primary">Accept</button>
-          <a href="/privacy.html" class="btn btn-sm btn-outline">Learn More</a>
+          <button id="acceptCookies" class="btn btn-sm btn-primary">OK</button>
+          <a href="/privacy.html" class="btn btn-sm btn-outline">Privacy Policy</a>
         </div>
       </div>
     </div>
 
     <!-- Main JS -->
     <script src="/main.js"></script>
-    <script src="/js/terms-modal.js"></script>
   </body>
 </html>
